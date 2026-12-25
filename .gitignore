@@ -1,0 +1,26 @@
+# Lean / Lake build artifacts and local package junctions
+lean/.lake/
+*.olean
+*.ilean
+*.trace
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+
+# LaTeX auxiliary files
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/sec_*.tex
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

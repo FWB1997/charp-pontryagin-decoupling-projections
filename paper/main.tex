@@ -1,0 +1,2372 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\OK}{\mathcal{O}_K}
+\newcommand{\Cart}{\mathcal{C}}
+\newcommand{\HS}[1]{D^{(#1)}}
+\newcommand{\WHS}{W_{\mathrm{HS}}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dimH}{\dim_{\mathrm{H}}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Dec}{\operatorname{Dec}}
+
+\title[Pontryagin--Cartier Shears, Decoupling Collapse, and Restricted Projections]{Pontryagin--Cartier Frobenius Shears, $\ell^2$-Decoupling Collapse, Characteristic-$2$ Quadratic Hypersurface Isometries, and Restricted Projections over $\mathbb{F}_q((t))^d$}
+
+\author{FWB1997}
+\thanks{AI authorship and verification disclosure: the mathematical proofs, Lean~4.36.0 formalization, deterministic finite-ring verification suite, and manuscript drafting were developed predominantly by Gemini~4 Neon under the problem formulation, methodological direction, and adversarial review protocol of FWB1997. See Table~\ref{tab:verification} for the exact boundary between machine-verified finite-ring theorems and paper-verified continuous analytic theorems.}
+
+\subjclass[2020]{Primary 42B10, 42B20; Secondary 11S80, 11T55, 28A78}
+\keywords{Positive-characteristic local fields, Cartier operator, Frobenius shear, Fourier decoupling, Artin--Schreier paraboloid, Hasse--Schmidt Wronskian, restricted projections, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+Over positive-characteristic local fields $K = \mathbb{F}_q((t))$ ($q = p^f$), the $k$-th iterate of the Cartier operator $\mathcal{C}^k$ under the residue pairing acts as a Pontryagin--Cartier dual Frobenius shear satisfying $\psi(w s^{p^k}) = \psi(\mathcal{C}^k(w) s)$ and the sharp ultrametric valuation bound $v_t(\mathcal{C}^k(w)) \ge \lfloor v_t(w)/p^k \rfloor$. Consequently, $\mathcal{C}^k$ maps every ultrametric ball $B_R$ ($R = q^M \ge 1$) into itself and generates Haar-measure-preserving triangular shears and finite-quotient nilpotent bijections acting by exact $L^r(B_R^d)$-isometries on Fourier extension operators. We establish four sharp structural consequences:
+(1)~an Arf-independent classification of all characteristic-$2$ quadratic hypersurfaces $z = Q(x_1,\dots,x_n)$ over $\mathbb{F}_{2^f}((t))^{n+1}$ ($Q \in \mathcal{O}_K[x_1,\dots,x_n]$), proving via symplectic Smith Normal Form ($0 \le a_1 \le \dots \le a_k$) that every such hypersurface of alternating rank $2k$ is $L^r(B_R^{n+1})$-isometric to the weighted split hyperbolic saddle $z = \sum_{j=1}^k t^{a_j} y_{2j-1} y_{2j}$ and violates elliptic $\ell^2 L^r$-decoupling by at least $R^{\beta(n-k)(1/2-1/r)}$ with exact constant~$1$---in particular, the strictly anisotropic Artin--Schreier elliptic paraboloid $z = x^2 + xy + \alpha y^2$ (containing no affine lines, $\det \mathrm{Hess}(Q) = 1$, non-additive) is $L^r(B_R^3)$-isometric to $z = xy$ and fails canonical $\ell^2 L^4$-decoupling by $R^{1/8}$;
+(2)~an exact constant-$1$ $\ell^2 L^r$-decoupling collapse $\delta^{-(1/2 - D_{\mathrm{red}}/r)}$ for the moment curve across all $p \le d$, all $R = q^M \ge \delta^{-d}$, and all real $r \in [1,\infty)$ (giving $\delta^{-S_{\mathrm{kill}}(d,p)/(d(d+1))} \ge \delta^{-p/(d(d+1))}$ at $r = d(d+1)$);
+(3)~universal analytic plane-curve collapse in characteristic~$2$ (covering both $D^{(1)}\gamma \not\equiv 0$ via finite-quotient nilpotency and $D^{(1)}\gamma \equiv 0$) together with an exact Hasse--Schmidt Wronskian non-degeneracy dichotomy for $p > d$, refuted as an $\mathbb{F}_p$-additive-independence criterion by the infinite non-additive family $\gamma_{d,p}(s) = (s,\dots,s^{d-1},s^{p+1})$ (starting with $(s,s^4)$ in characteristic~$3$, which collapses by $\delta^{-1/6} = R^{1/12}$ at every basepoint); and
+(4)~in the tame regime, a self-contained positive-characteristic proof of $p > d$ moment-curve decoupling, $p \ge 3$ curved-cone $\ell^2 L^6$ decoupling without $\mathrm{SO}(3)$ symmetry, unconditional sharp exceptional-set bounds for quotient-plane restricted projections ($\max(0, 1+u-\alpha)$) and unconditional $\ell^2 L^6$ bounds for line projections ($\max(0, \frac{2}{3}(2+u-\alpha))$, upgraded to sharp $\max(0, 1+(u-\alpha)/2)$ conditionally on the $3$D non-Archimedean curved-cone wave-envelope estimate), $100\%$-direction projection collapses for $p = 2$ and $(1,\theta,\theta^{p+1})$, and limiting pointwise sharpness on subfield cubes $\mathcal{O}_F^3$.
+The finite-ring Cartier-shear, characteristic-$2$ quadric isometry, moment- and curve-collapse (including non-graph nilpotent curves), Hasse--Schmidt Wronskian, and projection-obstruction core is machine-verified in Lean~4.36.0 with zero \texttt{sorry} and zero custom axioms, corroborated by ten deterministic finite-ring controls.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $K = \F_q((t))$ be the local field of formal Laurent series over $\F_q$ of characteristic $p$ ($q = p^f$, $p$ prime, $f \ge 1$),
+with ring of integers $\OK = \F_q[[t]]$, valuation $v_t : K \to \Z \cup \{\infty\}$, absolute value $|x| = q^{-v_t(x)}$ ($|0| = 0$),
+and Haar measure $\mu$ normalized by $\mu(\OK) = 1$. Equip $K$ with the canonical additive character
+\[
+\psi(x) = \exp\!\left(\frac{2\pi i}{p}\Tr_{\F_q/\F_p}(\Res(x\,dt))\right), \qquad \Res\!\left(\sum_{n \in \Z} a_n t^n\,dt\right) = a_{-1},
+\]
+which has conductor $\OK$ (trivial on $\OK$, non-trivial on $t^{-1}\OK$). For each integer $M \ge 0$ and radius $R = q^M \ge 1$, let
+$B_R = t^{-M}\OK = \{x \in K : |x| \le R\}$ be the ultrametric ball of Haar measure $R$, let $R_M = \OK/(t^M)$ be the truncated ring,
+and let $G_M = t^{-M}\OK/\OK$ be the finite Pontryagin dual group of $R_M$ under $(w,s) \mapsto \psi(ws)$.
+
+For a measurable map $\Phi : \OK^m \to \OK^d$ and $g \in L^1(\OK^m)$, define the Fourier extension operator
+\[
+E_\Phi g(\xi) = \int_{\OK^m} g(x)\,\psi(\xi \cdot \Phi(x))\,dx, \qquad \xi \in K^d.
+\]
+Since $\Phi(\OK^m) \subseteq \OK^d$ and $\psi$ has conductor $\OK$, $E_\Phi g$ is constant on $\OK^d$-cosets, so $\|E_\Phi
+g\|_{L^r(B_R^d)}^r = \sum_{\xi \in G_M^d} |E_\Phi g(\xi)|^r$ for every $R = q^M \ge 1$. For the partition $\mathcal{P}_\delta$ of
+$\OK^m$ into ultrametric balls (caps) $\theta$ of radius $\delta \in q^{-\Z_{\ge 0}}$, write $E_{\Phi,\theta} g = E_\Phi(g
+\mathbf{1}_\theta)$, and let $\Dec_\Phi(r,\delta,R)$ be the optimal constant $C > 0$ such that
+\[
+\|E_\Phi g\|_{L^r(B_R^d)} \le C \left(\sum_{\theta \in \mathcal{P}_\delta} \|E_{\Phi,\theta} g\|_{L^r(B_R^d)}^2\right)^{1/2}
+\]
+for all $g \in L^1(\OK^m)$. We write $E_Q = E_{\Phi_Q}$ for the graph $\Phi_Q(x) = (x, Q(x)) : \OK^n \to \OK^{n+1}$ of a polynomial
+$Q$, and $E_\gamma$ for a curve $\gamma : \OK \to \OK^d$.
+
+Over $\R$ and $\Q_p$, $\ell^2$-decoupling for paraboloids, moment curves, and curved cones is controlled by curvature and
+non-degeneracy of derivatives \cite{BourgainDemeter2015,BourgainDemeterGuth2016,HickmanWright2022,JohnsrudeLin2024}, and in three
+dimensions curved-cone decoupling drives sharp restricted projection theorems
+\cite{PramanikYangZahl2022,GanGuoGuthHarrisMaldagueWang2025,GanGuthMaldague2024}. Over $K = \F_q((t))$, however, the Frobenius
+endomorphism $s \mapsto s^{p^k}$ introduces an analytic obstruction absent in characteristic zero. The unifying mechanism of this paper
+is that the classical Cartier operator $\Cart$ \cite{Cartier1957,Tate1968}, viewed under the residue--trace pairing of $\psi$, acts as
+a \emph{Pontryagin--Cartier dual Frobenius shear}: its exact valuation bound $v_t(\Cart^k(w)) \ge \lfloor v_t(w)/p^k \rfloor$ generates
+Haar-measure-preserving triangular shears on $B_R^d$ that govern (1) the complete Arf-independent classification of characteristic-$2$
+quadratic hypersurfaces, (2) exact $p \le d$ moment-curve and analytic-curve collapse versus $p > d$ Hasse--Schmidt Wronskian
+non-degeneracy, and (3) the sharp phase transition into $p > d$ decoupling and $p \ge 3$ restricted projections in $K^3$.
+
+\subsection{Main results}\label{subsec:main-results}
+
+\begin{theorem}[Pontryagin--Cartier dual Frobenius shear and finite-quotient nilpotency]\label{thm:cartier-shear}
+Let $K = \F_q((t))$ with $q = p^f$.
+\begin{enumerate}
+\item[(i)] For each integer $k \ge 1$, there exists a unique $\F_p$-linear ($\mathrm{Frob}_p^{-k}$-semilinear over $\F_q$) operator
+$\Cart^k : K \to K$, given for $w = \sum_{n \in \Z} w_n t^n$ by
+\[
+\Cart^k(w) = \sum_{m \in \Z} w_{-1 - p^k m}^{p^{-k}}\,t^{-1-m},
+\]
+such that $\psi(w s^{p^k}) = \psi(\Cart^k(w) s)$ for all $w, s \in K$.
+\item[(ii)] For every $w \in K$ and $k \ge 1$,
+\[
+v_t(\Cart^k(w)) \ge \left\lfloor \frac{v_t(w)}{p^k} \right\rfloor, \qquad |\Cart^k(w)| \le q^{1 - 1/p^k}|w|^{1/p^k} < q |w|^{1/p^k},
+\]
+with equality in both the valuation bound and the first norm bound whenever $w \neq 0$ and $v_t(w) \equiv -1 \pmod{p^k}$.
+\item[(iii)] For every $M \ge 0$ ($R = q^M \ge 1$) and $k \ge 1$, $\Cart^k(B_R) \subseteq B_{q^{\lceil M/p^k \rceil}} \subseteq B_R$.
+Consequently, triangular Cartier shears with $\OK$-bounded coefficients are Haar-measure-preserving bijections $B_R^d \to B_R^d$
+descending to $\F_p$-linear bijections on $G_M^d$.
+\item[(iv)] Let $d \ge 1$, let $J_{\mathrm{red}} \subseteq \{1,\dots,d\}$ have cardinality $r$, and for each $m \in J_{\mathrm{red}}$
+and $\ell \ge 1$ with $m p^\ell \le d$, let $c_{m,\ell} : K^r \to K$ be a $K$-linear functional of operator norm $\le 1$ and let
+$b_{m,\ell} \in K$ satisfy $|b_{m,\ell}| \le q^{c_0}$ ($c_0 \in \Z_{\ge 0}$). Set the floor $e := 2c_0 + 2$, and suppose $L \ge e$ and
+$R = q^M \ge q^L$. Then the $\F_p$-linear perturbation $T = (T_m)_{m \in J_{\mathrm{red}}} : K^r \to K^r$ given by
+\[
+T_m(y) = t^{-mL} \sum_{\substack{\ell \ge 1 \\ m p^\ell \le d}} b_{m,\ell}\,\Cart^\ell\!\left(c_{m,\ell}(y)\,t^{m p^\ell L}\right)
+\]
+preserves $B_{q^e}^r$ and $B_R^r$, and induces a strictly nilpotent endomorphism $\overline{T}$ on the finite $\F_p$-vector space $V =
+(B_R / B_{q^e})^r$. Hence $\mathrm{Id}_V + \overline{T}$ is an exact bijection on $V$, and $\mathrm{Id} + T$ preserves integrals over
+$B_R^r$ of functions constant on $B_{q^e}^r$-cosets with constant $1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Arf-independent classification of characteristic-$2$ quadratic hypersurfaces]\label{thm:char2-quadrics}
+Let $K = \F_{2^f}((t))$ and let $Q(x_1,\dots,x_n) = \sum_{i=1}^n c_i x_i^2 + \sum_{1 \le i < j \le n} b_{ij} x_i x_j \in
+\OK[x_1,\dots,x_n]$ be any characteristic-$2$ quadratic polynomial whose alternating polar form $B_Q(x,y) = Q(x+y) + Q(x) + Q(y)$
+has symplectic rank $2k$ ($0 \le 2k \le n$) and symplectic Smith Normal Form invariant-factor valuations $0 \le a_1 \le \dots \le a_k$
+over the PID $\OK$ (with $a_1 = \dots = a_k = 0$ precisely when the non-degenerate block is unimodular over $\OK$).
+\begin{enumerate}
+\item[(a)] \emph{Exact $L^r(B_R^{n+1})$ isometry.} The Cartier shear $\Sigma_Q(u,w) = (u_1 + \Cart(c_1 w), \dots, u_n + \Cart(c_n w),
+w)$, followed by a symplectic normal form $T \in \GL_n(\OK)$ and a second diagonal-annihilating Cartier shear $\Sigma_d$, induces an
+exact $L^r(B_R^{n+1})$-isometry for all $R = q^M \ge 1$, all $g \in L^1(\OK^n)$, all measurable $\theta \subseteq \OK^n$, and all
+$r \in (0,\infty]$ between $E_Q$ and the weighted split hyperbolic saddle $H_{k,\mathbf{a}}(y) = \sum_{j=1}^k t^{a_j} y_{2j-1} y_{2j}$
+(equal to $H_k(y) = y_1 y_2 + \dots + y_{2k-1} y_{2k}$ in the unimodular case $a_k = 0$), completely annihilating all diagonal squares
+and the Arf invariant.
+\item[(b)] \emph{Exact constant-$1$ $\ell^2 L^r$ breakdown.} On $B_R^{n+1}$ ($R = q^{2N}$, $N \ge 1$) with $\beta$-small square caps
+($\beta \in [1/2, 1]$, $2\beta N \in \Z$), writing $m_j := \max(0, 2N - a_j)$, the flat-subspace test function
+$g = \mathbf{1}_{\OK^{n-k} \times \prod_{j=1}^k t^{m_j}\OK}$ (in symplectic coordinates) achieves the exact decoupling ratio
+\[
+\Bigl(R^{\beta(n-k)}\,q^{\sum_{j=1}^k \max(0,\, 2\beta N - m_j)}\Bigr)^{1/2 - 1/r}
+\]
+identically for all $r \in (0,\infty)$. In particular, this equals $R^{\beta(n-k)(1/2 - 1/r)}$ identically whenever $2(1-\beta)N \ge
+a_k$ (for all $N \ge 1$ in the unimodular case and all $N \ge a_k$ at $\beta = 1/2$), and is unconditionally $\ge R^{\beta(n-k)(1/2 -
+1/r)}$ for every $N \ge 1$ and $r \ge 2$. At the critical elliptic exponent $r = 2(n+2)/n$ ($\beta = 1/2$), this yields at least
+$R^{(n-k)/(2(n+2))} \ge R^{\lceil n/2 \rceil / (2(n+2))}$; hence no quadratic hypersurface $Q \in \OK[x_1,\dots,x_n]$ over
+$\F_{2^f}((t))^{n+1}$ satisfies elliptic $\ell^2$-decoupling.
+\item[(c)] \emph{Flagship case $n = 2$, $k = 1$, $a_1 = 0$.} For $\alpha \in \OK$ with constant term $\alpha_0 \in \F_{2^f}$ satisfying
+$\Tr_{\F_{2^f}/\F_2}(\alpha_0) = 1$, the strictly anisotropic Artin--Schreier elliptic paraboloid $Q(x,y) = x^2 + xy + \alpha y^2$
+satisfies $|Q(x,y)| = \max(|x|,|y|)^2$ (zero affine lines), $\det\mathrm{Hess}(Q) = 1 \neq 0$, and is not an additive polynomial, yet
+is $L^r(B_R^3)$-isometric to $z = xy$. It therefore yields exact $\ell^2 L^4$ blow-up $R^{1/8}$ on canonical $R^{-1/2}$-caps (matching
+\cite[Theorem~2]{BourgainDemeter2017}) and $R^{1/4}$ on $R^{-1}$-small caps, while preserving exact $\ell^4 L^4$ scaling $R^{1/4}$
+(matching \cite[Theorem~1]{BourgainDemeter2017})---in contrast both with additive $x^2 + y^2$ ($R^{1/4}$ on canonical caps) and with
+odd-characteristic anisotropic paraboloids (e.g.\ over $\F_3((t))$), which exhibit zero collapse.
+\end{enumerate}
+\end{theorem}
+
+For a convergent analytic curve $\gamma : \OK \to \OK^d$, let $\HS{k}\gamma : \OK \to \OK^d$ denote its $k$-th Hasse--Schmidt
+derivative, defined by $\gamma(s+h) = \sum_{k=0}^\infty \HS{k}\gamma(s)\,h^k$, and define the Hasse--Schmidt Wronskian $\WHS(\gamma)(s)
+= \det(\HS{1}\gamma(s), \dots, \HS{d}\gamma(s))$.
+
+\begin{theorem}[All-$p \le d$ curve collapse and $p > d$ Hasse--Schmidt Wronskian dichotomy]\label{thm:curve-classification}
+Let $K = \F_q((t))$ of characteristic $p$, and let $d \ge 2$.
+\begin{enumerate}
+\item[(a)] \emph{Moment curve for $p \le d$.} Let $\gamma(s) = (s, \dots, s^d)$ with $p \le d$. Set $J_{\mathrm{kill}} = \{j \in
+\{1,\dots,d\} : p \mid j\}$, $J_{\mathrm{red}} = \{1,\dots,d\} \setminus J_{\mathrm{kill}}$, $k = \lfloor d/p \rfloor$,
+$S_{\mathrm{kill}}(d,p) = p k(k+1)/2 \ge p$, and $D_{\mathrm{red}} = d(d+1)/2 - S_{\mathrm{kill}}(d,p)$. Then for every $\delta =
+q^{-L} \le 1$, $R = q^M \ge \delta^{-d}$, and real $r \in [1,\infty)$, $g = \mathbf{1}_{\OK}$ gives the exact constant-$1$ lower bound
+$\Dec_\gamma(r,\delta,R) \ge \delta^{-(1/2 - D_{\mathrm{red}}/r)}$. At $r = d(d+1)$, this equals
+$\delta^{-S_{\mathrm{kill}}(d,p)/(d(d+1))} \ge \delta^{-p/(d(d+1))}$ (yielding $\delta^{-1/3}$ for $(p,d)=(2,2)$, $\delta^{-1/4}$ for
+$(3,3)$, $\delta^{-1/6}$ for $(2,3)$, and $\delta^{-3/10}$ for $(2,4)$). Whereas qualitative failure at the even integer $r = d(d+1)$
+also follows from Freshman's Dream in the Vinogradov system, the Cartier-shear proof yields exact constant $1$ across all real $r \in
+[1,\infty)$ without exponential-sum bounds.
+\item[(b)] \emph{Universal analytic-curve collapse for $p \le d$.} When $p = 2, d = 2$, no non-constant convergent analytic curve
+$\gamma : \OK \to \OK^2$ satisfies canonical $\ell^2 L^6$ decoupling at scale $\delta = R^{-1/2}$ on $B_R^2$: at any regular point
+$s_0$ with $v_t(\HS{1}\gamma(s_0)) = c_0 < \infty$, finite-quotient nilpotency yields the exact constant-$1$ bound
+$\Dec_\gamma(6,\delta,R) \ge \delta^{-1/9}$ for all $M \ge c_0 + 1$ ($\delta = q^{-3M}$, $R = q^{6M}$); if $\HS{1}\gamma \equiv 0$,
+factoring out the maximal Frobenius power $s^{2^k}$ ($k \ge 1$) yields $\gtrsim_{s_0} \delta^{-1/6}$ along even scales $N = 2M$ for $k
+= 1$ (exact constant $1$ when $v_t(\HS{1}\tilde{\gamma}(s_0^2)) = 0$), and $\ge q^{-1/2}\delta^{-(1 - 2^{1-k})/2}$ for $k \ge 2$ (exact
+constant $1$, $\ge \delta^{-1/4}$, whenever $2^{k-1} \mid N$). More generally, for any $p \le d$, every convergent analytic curve
+$\gamma : \OK \to \OK^d$ with a point $s_0 \in \OK$ where the non-Frobenius jet matrix $[\HS{m}\gamma(s_0)]_{m \in J_{\mathrm{red}}}$
+has full rank $|J_{\mathrm{red}}|$ (Smith Normal Form defect $c_0$) violates canonical $\ell^2 L^{d(d+1)}$ decoupling with exact
+constant $1$ by $\delta^{-S_{\mathrm{kill}}(d,p)/(d(d+1)^2)}$ for all $M \ge c_0 + 1$ ($\delta = q^{-(d+1)M}$, $R = q^{d(d+1)M}$).
+\item[(c)] \emph{$p > d$ Hasse--Schmidt Wronskian dichotomy and the non-additive family $\gamma_{d,p}$.} Assume $p > d \ge 2$.
+\begin{enumerate}
+\item[(i)] Adding any convergent $\F_p$-additive perturbation $A(\gamma_i(s)) = \sum_{k \ge 1} c_k \gamma_i(s)^{p^k}$ ($c_k \in \OK$,
+$|c_k| \to 0$) to $\gamma_j$ ($j \neq i$) preserves both $\|E_\gamma g\|_{L^r(B_R^d)}$ (for all $g$, $R \ge 1$, $r \in (0,\infty]$) and
+$\WHS(\gamma)$ identically.
+\item[(ii)] For any convergent analytic curve $\gamma : \OK \to \OK^d$ whose $(d-1)$-osculating frame $(\HS{1}\gamma(s), \dots,
+\HS{d-1}\gamma(s))$ has rank $d-1$ everywhere on $\OK$ (in particular every immersed curve when $d = 2$), uniform canonical $\ell^2
+L^{d(d+1)}$-decoupling holds on $\OK$ if and only if $\inf_{s \in \OK} |\WHS(\gamma)(s)| > 0$.
+\item[(iii)] One has $\WHS(\gamma) \equiv 0$ if and only if $1, \gamma_1, \dots, \gamma_d$ are linearly dependent over $K((s^p))$ (for
+$d = 2, p \ge 3$, $\HS{2}\phi \equiv 0 \iff \phi(s) = F(s^p) + s G(s^p)$). Refuting naive $\F_p$-additive independence, for every $p >
+d \ge 2$ the curve $\gamma_{d,p}(s) = (s, \dots, s^{d-1}, s^{p+1})$ (starting with $(s, s^4)$ at $p = 3, d = 2$) is both linearly
+non-degenerate over $K$ and $\F_p$-additive-polynomial independent, yet has $\WHS(\gamma_{d,p}) \equiv 0$ and fails $\ell^2
+L^{d(d+1)}$-decoupling at every basepoint $s_0 \in \OK$ via Cartier shear of $s_0 h^p$, with exact constant-$1$ blow-up
+$\delta^{-(p+1-d)/((p+1)(d+1))}$ (for $(s, s^4)$ in characteristic $3$: exact $\delta^{-1/6} = R^{1/12}$ at $r = 6$, $\delta =
+R^{-1/2}$).
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+Let $\mathbb{S}_K^2 = \{v \in \OK^3 : \|v\|_\infty = 1\}$. To avoid isotropic degeneracy of the bilinear dot product in positive
+characteristic, define the orthogonal plane projection intrinsically as the quotient map $\pi_\theta : K^3 \to K^3 / K\Gamma(\theta)$
+(with the quotient ultrametric norm), alongside the line projection $\rho_\theta(x) = x \cdot \Gamma(\theta)$. For a Borel set $A
+\subseteq \OK^3$, set $E_u^{\mathrm{plane}}(A) = \{\theta \in \OK : \dimH(\pi_\theta(A)) < u\}$ and $E_u^{\mathrm{line}}(A) = \{\theta
+\in \OK : \dimH(\rho_\theta(A)) < u\}$.
+
+\begin{theorem}[$p > d$ decoupling, $p \ge 3$ curved-cone decoupling, and $\F_q((t))^3$ restricted projections]\label{thm:restricted-projections}
+Let $K = \F_q((t))$ of characteristic $p$.
+\begin{enumerate}
+\item[(a)] \emph{$p > d$ moment-curve decoupling and $p \ge 3$ curved-cone $\ell^2 L^6$ decoupling.} For $p > d \ge 2$, the moment
+curve $\gamma(s) = (s, \dots, s^d)$ satisfies $\Dec_\gamma(d(d+1), \delta, \delta^{-d}) \le C_{d,q,\varepsilon}\delta^{-\varepsilon}$
+for every $\varepsilon > 0$. For $p \ge 3$ and any convergent analytic curve $\Gamma : \OK \to \mathbb{S}_K^2$ with $\inf_{\theta \in
+\OK} |\det(\Gamma(\theta), \HS{1}\Gamma(\theta), \HS{2}\Gamma(\theta))| > 0$, the curved cone $\mathcal{C}_\Gamma$ satisfies
+canonical $\ell^2 L^6$-decoupling over $K^3$ with constant $C_{\Gamma,\varepsilon}\delta^{-\varepsilon}$. Moreover, conditionally on
+the $3$D non-Archimedean curved-cone wave-envelope hypothesis~\textup{(WE)} (Proposition~\ref{prop:curved-cone-wave-env}(ii)),
+$\mathcal{C}_\Gamma$ satisfies the $\tau$-spaced fractal small-cap $L^4$ estimate~\eqref{eq:fractal-smallcap}.
+\item[(b)] \emph{Restricted plane and line projections for $p \ge 3$.} Let $p \ge 3$, let $\Gamma : \OK \to \mathbb{S}_K^2$ be
+non-degenerate as in~(a), and let $A \subseteq \OK^3$ be Borel with $\alpha = \dimH(A) \in (0,3)$. Then:
+\begin{itemize}
+\item \emph{Quotient planes (unconditional):} For $0 < u < \min(\alpha, 2)$, $\dimH(E_u^{\mathrm{plane}}(A)) \le \max(0, 1 + u -
+\alpha)$, strictly beating both Kaufman ($\min(u,1)$) and Falconer--Mattila ($\min(1, 2(1+u-\alpha))$) across $\alpha \in (1,3)$,
+$\max(0,\alpha-1) < u < \min(\alpha,2)$; hence $\dimH(\pi_\theta(A)) = \min(2,\alpha)$ for Haar-a.e.\ $\theta \in \OK$.
+\item \emph{Lines (unconditional $\ell^2 L^6$ bound):} For $0 < u \le \min(\alpha, 1)$, $\dimH(E_u^{\mathrm{line}}(A)) \le \max(0,
+\frac{2}{3}(2 + u - \alpha))$, strictly beating both Kaufman ($\min(1, 2u)$) and Falconer--Mattila ($\min(1, 2 + u - \alpha)$) across
+$\alpha \in (1, 3)$, $\max(0, 1 - \alpha/2, \alpha - 2) < u < \min(\alpha - 1/2, 1)$; in particular $\dimH(\rho_\theta(A)) = 1$ for
+Haar-a.e.\ $\theta \in \OK$ whenever $\alpha > 3/2$.
+\item \emph{Lines (conditional on~\textup{(WE)}):} Assuming the $3$D curved-cone wave-envelope hypothesis~\textup{(WE)}, for every
+$0 < u \le \min(\alpha, 1)$ one obtains the sharp bound $\dimH(E_u^{\mathrm{line}}(A)) \le \max(0, 1 + (u-\alpha)/2)$, strictly beating
+both baselines across $\alpha \in (1/2, 3)$, $\max(0, (2-\alpha)/3, \alpha - 2) < u < \min(\alpha, 1)$, and yielding
+$\dimH(\rho_\theta(A)) = \min(1, \alpha)$ for Haar-a.e.\ $\theta \in \OK$ across all $\alpha \in (0, 3)$.
+\end{itemize}
+\item[(c)] \emph{Sharp characteristic and subfield dichotomy.}
+\begin{enumerate}
+\item[(i)] For $p = 2$ and $\Gamma(\theta) = (1, \theta, \theta^2)$, $A_1 = \mathcal{O}_{K^2} \times \{0\} \times \mathcal{O}_{K^2}$
+($\dimH 1 \to 1/2$) and $A_2 = \mathcal{O}_{K^2} \times \OK \times \mathcal{O}_{K^2}$ ($\dimH 2 \to 3/2$) collapse for $100\%$ of
+$\theta \in \OK$.
+\item[(ii)] For $p \ge 3$, the non-additive curve $(1, \theta, \theta^{p+1})$ collapses lines on $\{0\} \times \mathcal{O}_{K^p}^2$
+($\dimH 2/p \to \le 1/p$) and planes on $\OK \times \mathcal{O}_{K^p}^2$ ($\dimH 1 + 2/p \to \le 1 + 1/p$) for $100\%$ of $\theta \in
+\OK$, and every curve $(1, \theta, \phi(\theta))$ with $\phi(\theta) = F(\theta^p) + \theta G(\theta^p)$ collapses lines on
+$\mathcal{O}_{K^p}^3$ ($\dimH 3/p \to \le 2/p$) for $100\%$ of $\theta \in \OK$.
+\item[(iii)] For every $p \ge 3$, on the subfield cube $A = \mathcal{O}_F^3$ with $F = \F_q((t^2))$ ($\alpha = 3/2$), one has
+$\mathcal{O}_F \subseteq E_{1+\varepsilon}^{\mathrm{plane}}(A)$ and $\mathcal{O}_F \subseteq E_{1/2+\varepsilon}^{\mathrm{line}}(A)$
+for every $\varepsilon > 0$, attaining the unconditional limiting plane bound $1 + 1 - 3/2 = 1/2$ and the conditional limiting line bound
+$1 + (1/2 - 3/2)/2 = 1/2$ in~(b) with zero slack.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Sub-half boundary $\alpha \in (0, 1/2]$]\label{rem:subhalf-bourgain}
+Curved-cone decoupling does not improve upon Kaufman on $\alpha \in (0, 1/2]$. For the specific model curve $\Gamma(\theta) = (1,
+\theta, \theta^2)$ and sets $A \subseteq \OK^3$ whose projection $\Pi_{12}(A)$ admits a $\sigma$-Frostman measure ($\sigma \in (0,
+1/2]$), whenever $\Theta \subseteq \OK$ is locally $\mathcal{P}$-avoiding of dimension $\tau \le \sigma/2$, the upstream
+two-dimensional Bourgain projection theorem over $\F_q((t))$ \cite{CharpProjections2026} (built on \cite{CharpSumProduct2026}) yields
+$\dimH(\pi_\theta(A)) \ge \sigma/2 + c(\sigma,\tau)$ for $\theta \in \Theta$, strictly beating Kaufman only in the $\tau \le \sigma/2$
+sub-regime. Unconditional $\dimH(E_u^{\mathrm{line}}(A)) \le u$ without Euclidean Jordan-curve lens cutting is left as Open Problem~1(a) in Section~\ref{sec:numerics-lean}.
+\end{remark}
+
+\subsection{Relation to prior work}\label{subsec:literature}
+
+Over $\R$, $\ell^2$-decoupling for paraboloids, hyperbolic paraboloids, and moment curves was proved by Bourgain--Demeter
+\cite{BourgainDemeter2015,BourgainDemeter2017} and Bourgain--Demeter--Guth \cite{BourgainDemeterGuth2016}. In non-archimedean local
+fields, Hickman--Wright \cite{HickmanWright2022} initiated restriction and decoupling over $\Q_p$ and $\F_q((t))$ (identifying the role
+of $p > d$ in bilinear restriction), while Johnsrude \cite{Johnsrude2024,Johnsrude2025} and Johnsrude--Lin \cite{JohnsrudeLin2024}
+developed $p$-adic decoupling over $\Q_p$, including $\Q_2$ anomalies where $2$-adic valuation losses remain bounded constants. Over
+$\F_q((t))$, by contrast, the exact Frobenius map allows the Cartier operator $\Cart$ \cite{Cartier1957,Tate1968} to act globally on
+$B_R^d$, yielding exact power-law blow-ups (Theorems~\ref{thm:char2-quadrics}--\ref{thm:curve-classification}). Arithmetically,
+Liu--Wooley \cite{LiuWooley2010} noted Vinogradov-system degeneracies in $\F_q[t]$ for $p \le d$ via Freshman's Dream;
+Theorem~\ref{thm:curve-classification}(a)--(b) upgrades this to exact constant-$1$ decoupling blow-ups for all real $r \in [1,\infty)$
+and arbitrary convergent analytic curves, while Theorem~\ref{thm:curve-classification}(c) refutes naive $\F_p$-additive independence
+for $p > d$ and identifies $\WHS(\gamma)$ and $K((s^p))$-dependence as the exact invariant.
+
+For restricted projections in $\R^3$, Pramanik--Yang--Zahl \cite{PramanikYangZahl2022} proved $\dimH(E_u^{\mathrm{line}}) \le u$ via
+Euclidean lens cutting, while Gan--Guo--Guth--Harris--Maldague--Wang \cite{GanGuoGuthHarrisMaldagueWang2025} and Gan--Guth--Maldague
+\cite{GanGuthMaldague2024} developed curved-cone decoupling and wave-envelope bounds. Discrete $\F_q^3$ analogues were studied by
+Ham--Hoang--Hung--Koh--Pham \cite{HamHoangHungKohPham2025}, and $\F_q((t))^2$ sum--product and Bourgain projection theorems were
+established in \cite{CharpSumProduct2026,CharpProjections2026}. Theorem~\ref{thm:restricted-projections} lifts the decoupling and
+wave-envelope projection framework to $\F_q((t))^3$ for $p \ge 3$ via quotient plane projections and establishes the matching
+characteristic-$2$, non-additive, and subfield barriers.
+
+\subsection{Verification architecture and organization}\label{subsec:organization}
+
+Table~\ref{tab:verification} delineates our two-tier verification architecture: Tier~1 comprises machine-checked Lean~4.36.0 proofs
+(6 files, 6{,}057 lines, 64 \texttt{\#print axioms}-audited declarations, zero \texttt{sorry}, zero custom axioms) of the exact
+finite-ring Cartier-shear, quadric, moment/curve-collapse (including non-graph nilpotent curves), Wronskian, and obstruction
+identities, while Tier~2 comprises the continuous analytic proofs in Sections~\ref{sec:cartier}--\ref{sec:decoupling-projections}.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact sub-item boundary between Tier~1 (Lean~4.36.0 finite-ring modules, 6{,}057 lines, 64 audited theorems) and Tier~2
+(continuous analytic proofs) across Theorems~\ref{thm:cartier-shear}--\ref{thm:restricted-projections}.}
+\label{tab:verification}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{2.2cm}p{5.8cm}p{5.6cm}@{}}
+\toprule
+Result & Tier~1: Machine-Verified in Lean~4.36.0 & Tier~2: Continuous Analytic Proof \\
+\midrule
+Thm.~\ref{thm:cartier-shear}(i)--(iii) &
+  \texttt{CartierShear.lean} (850 lines): $\mathrm{Frob}^{-k}$ trace duality, $\psi(ws^{p^k}) = \psi(\Cart^k(w)s)$, ideal containment
+  and valuation bound on $R_m = \F_q[t]/(t^m)$ &
+  Sec.~\ref{sec:cartier}: $K = \F_q((t))$ Laurent uniqueness, exact equality at $v_t(w) \equiv -1 \pmod{p^k}$, Haar-measure Fubini
+  bijection on $B_R^d$ \\
+Thm.~\ref{thm:cartier-shear}(iv) &
+  \texttt{CartierShear.lean}: abstract level-dropping bijection \texttt{finiteQuotient\_nilpotent\_add\_bijective} on any finite group
+  $V$; 1-variable weighted Cartier quotient bijections on $R_{m-e}$ (instantiated on non-graph curves in \texttt{MomentAndCurveCollapse.lean}) &
+  Sec.~\ref{sec:cartier}: $r$-dimensional outer-weighted perturbation ($|b_{m,\ell}| \le q^{c_0}$, floor $e = 2c_0 + 2$) and
+  $B_{q^e}^r$-locally constant Haar integral invariance \\
+Thm.~\ref{thm:char2-quadrics}(a)--(c) &
+  \texttt{Char2Quadrics.lean} (1{,}286 lines): diagonal-square Cartier shear $L^r$ isometry for arbitrary $B(x)$ and all $r \in \R$;
+  exact $(n,k)$ blow-up for unimodular $\sum c_i x_i^2 + H_k(x)$ ($r > 0$); Artin--Schreier strict anisotropy on $R_m$, zero affine
+  lines ($a=b=c=0$) over finite $F$ with $|F| > 2$, symbolic \texttt{MvPolynomial.pderiv} Hessian $\det H_Q = 1$, non-additivity, exact
+  $z = xy$ isometry, and exact $R^{1/8}$ / $R^{1/4}$ ratios &
+  Sec.~\ref{sec:char2-quadrics}: PID symplectic Smith Normal Form $T \in \GL_n(\OK)$ reducing arbitrary (including non-unimodular)
+  $B_Q$ to $H_{k,\mathbf{a}}$, general weighted blow-up $A(N,\beta,\mathbf{a})^{1/2-1/r}$, zero affine lines over infinite $K$
+  including $q = 2$, and continuous $L^r(B_R^{n+1})$ isometry for $g \in L^1(\OK^n)$, $r \in (0,\infty]$ \\
+Thm.~\ref{thm:curve-classification}(a) &
+  \texttt{MomentAndCurveCollapse.lean} (2{,}634 lines): $2(D_{\mathrm{red}} + S_{\mathrm{kill}}) = d(d+1)$, $S_{\mathrm{kill}} \ge p$,
+  global Cartier reduction, cap inequality, exact constant-$1$ $\ell^2 L^r$ collapse for all $p \le d$, $r > 0$, and both critical
+  $S_{\mathrm{kill}}(d,p)$ and $p$ bounds at $r = d(d+1)$ &
+  Sec.~\ref{sec:curves}: continuous $L^r(B_R^d)$ Haar formulation for all $R = q^M \ge \delta^{-d}$ and all real $r \in [1,\infty)$ \\
+Thm.~\ref{thm:curve-classification}(b) &
+  \texttt{MomentAndCurveCollapse.lean}: exact constant-$1$ $p=2, d=2$ regular-point collapse for both graphs $(s,\phi(s))$ and
+  non-graph self-coupled curves $(\gamma_1,\gamma_2)$ via \texttt{truncPoly\_cartier\_weighted\_quotient\_bijective} ($\delta^{-1/9}$
+  at $r=6$), plus $\HS{1}\gamma \equiv 0$ model curve $(s^2, s^4)$ ($\delta^{-1/6}$ at $r=6$) &
+  Sec.~\ref{sec:curves}: arbitrary regular defect $c_0 > 0$, general $\HS{1}\gamma \equiv 0$ maximal $s^{2^k}$ extraction ($k \ge 1$),
+  and general $p \le d$ ($d \ge 3$) full-rank jet collapse with SNF defect $c_0$ \\
+Thm.~\ref{thm:curve-classification}(c) &
+  \texttt{HasseWronskian.lean} (452 lines) + \texttt{MomentAndCurveCollapse.lean}: $\HS{n}(f^{p^k}) = 0$ ($n < p$), finite-sum additive
+  invariance of $\WHS$, $d=2$ $\HS{2}\phi = 0$ Frobenius-module iff, $\WHS(\gamma_{d,p}) = 0$ and $\F_p$-additive independence for all
+  $2 \le d < p$, and exact all-basepoint collapse for $\gamma_{2,p}$ ($p \ge 3$) and char-$3$ $(s,s^4)$ ($\delta^{-1/6}$) &
+  Sec.~\ref{sec:curves}--\ref{sec:decoupling-projections}: convergent infinite additive sums, general $d \ge 3$ Bostan--Dumas
+  $K((s^p))$-dependence, general $d \ge 3$ $\gamma_{d,p}$ blow-up, and the $p > d$ uniform decoupling iff equivalence (necessity +
+  dual-side Pramanik--Seeger sufficiency) \\
+Thm.~\ref{thm:restricted-projections}(a)--(b) &
+  \texttt{ProjectionObstructions.lean} (740 lines): auxiliary finite-ring $3$D Plancherel/Parseval frequency-partition identities (not
+  continuous cone decoupling) and real-analytic strict-beat inequalities over Kaufman and Falconer--Mattila for planes, unconditional
+  $\ell^2 L^6$ lines, and conditional~\textup{(WE)} lines &
+  Sec.~\ref{sec:decoupling-projections}: self-contained $p > d$ moment-curve decoupling, $p \ge 3$ curved-cone $\ell^2 L^6$ decoupling,
+  conditional~\textup{(WE)} small-cap $L^4$ bridge, and Hausdorff-dimension exceptional-set estimates for quotient planes and lines \\
+Thm.~\ref{thm:restricted-projections}(c) &
+  \texttt{ProjectionObstructions.lean}: exact finite-ring $100\%$-direction cardinality collapses for $p = 2$, $(1,\theta,\theta^{p+1})$,
+  $F(\theta^p)+\theta G(\theta^p)$, and exact image-cardinality equalities on subfield cubes $\mathcal{O}_F^3$ &
+  Sec.~\ref{sec:decoupling-projections}: continuous Hausdorff-dimension evaluation of all collapse and subfield sets in $\OK^3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Section~\ref{sec:cartier} proves Theorem~\ref{thm:cartier-shear}. Section~\ref{sec:char2-quadrics} proves
+Theorem~\ref{thm:char2-quadrics}. Section~\ref{sec:curves} proves Theorem~\ref{thm:curve-classification} (using tame $p > d$
+moment-curve decoupling from Section~\ref{sec:decoupling-projections} for the sufficiency and necessity steps of
+Theorem~\ref{thm:curve-classification}(c)(ii)). Section~\ref{sec:decoupling-projections} gives a self-contained proof of tame $p > d$
+moment-curve decoupling, establishes unconditional $p \ge 3$ curved-cone $\ell^2 L^6$ decoupling without $\mathrm{SO}(3)$ symmetry and
+the conditional wave-envelope bridge~\textup{(WE)}, and proves the restricted projection and obstruction dichotomy
+(Theorem~\ref{thm:restricted-projections} and Remark~\ref{rem:subhalf-bourgain}). Section~\ref{sec:numerics-lean} presents the
+Lean~4.36.0 formalization architecture, the ten deterministic finite-ring controls, and open problems.
+
+\section{Pontryagin--Cartier Dual Frobenius Shears and Finite-Quotient Nilpotency}\label{sec:cartier}
+
+We prove Theorem~\ref{thm:cartier-shear} in three lemmas: residue--trace duality and valuation bounds (Lemma~\ref{lem:cartier-val}),
+Haar-measure-preserving triangular shears (Lemma~\ref{lem:triangular-bijection}), and finite-quotient nilpotency for non-triangular
+analytic perturbations (Lemma~\ref{lem:nilpotent-quotient}).
+
+First note the exact identification with the classical Cartier operator on K\"ahler $1$-forms $\Omega^1_{K/\F_q}$
+\cite{Cartier1957,Tate1968}: expanding $w = \sum_{n \in \Z} w_n t^n \in K$ in the $p$-basis $\{1, t, \dots, t^{p-1}\}$ over $K^p$ as $w
+= \sum_{j=0}^{p-1} w_{(j)}^p t^j$, the classical Cartier operator acts by $C(w\,dt) = w_{(p-1)}\,dt$. Comparing coefficients of
+$t^{p(r+1)-1}$ ($r \in \Z$) and substituting $m = -1 - r$ yields
+\[
+w_{(p-1)} = \sum_{r \in \Z} w_{p(r+1)-1}^{p^{-1}}\,t^r = \sum_{m \in \Z} w_{-1 - pm}^{p^{-1}}\,t^{-1-m} = \Cart(w),
+\]
+so $\Cart$ is literally the coordinate action of $C$ on $\Omega^1_{K/\F_q}$.
+
+\begin{lemma}[Residue--trace duality, exact valuation bound, and ball containment]\label{lem:cartier-val}
+Let $K = \F_q((t))$ with $q = p^f$, and for $k \ge 1$ define
+\[
+\Cart^k(w) = \sum_{m \in \Z} w_{-1 - p^k m}^{p^{-k}}\,t^{-1-m} = \sum_{r \in \Z} w_{p^k(r+1) - 1}^{p^{-k}}\,t^r, \qquad w = \sum_{n \in \Z} w_n t^n \in K.
+\]
+Then:
+\begin{enumerate}
+\item[(a)] $\Cart^k : K \to K$ is well-defined, $\F_p$-linear, and $\mathrm{Frob}_p^{-k}$-semilinear over $\F_q$ (satisfying
+$\Cart^k(a^{p^k} w) = a\,\Cart^k(w)$ for all $a, w \in K$, and coinciding with the $k$-fold iterate of $\Cart := \Cart^1$).
+\item[(b)] $\Cart^k(w)$ is the unique element of $K$ satisfying $\psi(w s^{p^k}) = \psi(\Cart^k(w) s)$ for all $s \in K$.
+\item[(c)] For every $w \in K$,
+\[
+v_t(\Cart^k(w)) \ge \left\lfloor \frac{v_t(w)}{p^k} \right\rfloor, \qquad |\Cart^k(w)| \le q^{1 - 1/p^k}|w|^{1/p^k} < q |w|^{1/p^k},
+\]
+with equality in both $v_t(\Cart^k(w)) = \lfloor v_t(w)/p^k \rfloor$ and $|\Cart^k(w)| = q^{1 - 1/p^k}|w|^{1/p^k}$ whenever $w \neq 0$
+and $v_t(w) \equiv -1 \pmod{p^k}$.
+\item[(d)] For every integer $M \ge 0$ and $R = q^M \ge 1$, $\Cart^k(B_R) \subseteq B_{q^{\lceil M/p^k \rceil}} \subseteq B_R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first prove~(c), which simultaneously shows that $\Cart^k(w) \in K$ is well-defined. If $w = 0$ then $\Cart^k(0) = 0$ and all claims
+are trivial. Assume $w \neq 0$ and set $v = v_t(w) \in \Z$. Any index $r \in \Z$ with $w_{p^k(r+1)-1} \neq 0$ satisfies $p^k(r+1) - 1
+\ge v$, equivalently $r + 1 \ge (v + 1)/p^k$. Since $r + 1 \in \Z$, this reads
+\[
+r \ge \left\lceil \frac{v+1}{p^k} \right\rceil - 1.
+\]
+Writing $v = p^k q_0 + a$ with $q_0 = \lfloor v/p^k \rfloor \in \Z$ and $0 \le a \le p^k - 1$, we have $(v+1)/p^k = q_0 + (a+1)/p^k \in
+(q_0, q_0 + 1]$, hence $\lceil (v+1)/p^k \rceil - 1 = q_0 = \lfloor v/p^k \rfloor$. Thus $\Cart^k(w)$ is supported on exponents $r \ge
+\lfloor v/p^k \rfloor$, so $\Cart^k(w) \in K$ and $v_t(\Cart^k(w)) \ge \lfloor v/p^k \rfloor$. Since $\lfloor v/p^k \rfloor = (v -
+a)/p^k \ge v/p^k - (1 - 1/p^k)$ (with equality iff $a = p^k - 1$, i.e., $v \equiv -1 \pmod{p^k}$), we deduce
+\[
+|\Cart^k(w)| = q^{-v_t(\Cart^k(w))} \le q^{-\lfloor v/p^k \rfloor} \le q^{1 - 1/p^k} q^{-v/p^k} = q^{1 - 1/p^k}|w|^{1/p^k} < q |w|^{1/p^k}.
+\]
+When $v \equiv -1 \pmod{p^k}$, setting $r_0 := \lfloor v/p^k \rfloor$ gives $p^k(r_0 + 1) - 1 = v$, so the $t^{r_0}$-coefficient of
+$\Cart^k(w)$ is $w_v^{p^{-k}} \neq 0$, yielding exact equality in both bounds.
+
+For~(d), if $M \ge 0$ and $w \in B_R = t^{-M}\OK$, then $v_t(w) \ge -M$. By~(c),
+\[
+v_t(\Cart^k(w)) \ge \left\lfloor \frac{-M}{p^k} \right\rfloor = -\left\lceil \frac{M}{p^k} \right\rceil \ge -M,
+\]
+since $\lceil 0 \rceil = 0$, $\lceil 1/p^k \rceil = 1$, and $M/p^k \le M/2 \le M - 1$ for $M \ge 2$. Hence $\Cart^k(B_R) \subseteq
+B_{q^{\lceil M/p^k \rceil}} \subseteq B_R$.
+
+For~(b), let $w = \sum_n w_n t^n$ and $s = \sum_m s_m t^m$ in $K$. Because $\mathrm{char}(K) = p$, we have $s^{p^k} = \sum_m s_m^{p^k}
+t^{p^k m}$, so $\Res(w s^{p^k}\,dt) = \sum_{m \in \Z} w_{-1 - p^k m} s_m^{p^k}$ (a finite sum). Since the Frobenius automorphism $x
+\mapsto x^{p^k}$ of $\F_q$ fixes $\F_p$, we have $\Tr_{\F_q/\F_p}(b) = \Tr_{\F_q/\F_p}(b^{p^{-k}})$ for all $b \in \F_q$. By
+$\F_p$-linearity of $b \mapsto b^{p^{-k}}$,
+\[
+\Tr_{\F_q/\F_p}(\Res(w s^{p^k}\,dt)) = \Tr_{\F_q/\F_p}\!\left(\sum_{m \in \Z} w_{-1 - p^k m}^{p^{-k}}\,s_m\right) = \Tr_{\F_q/\F_p}(\Res(\Cart^k(w) s\,dt)),
+\]
+so $\psi(w s^{p^k}) = \psi(\Cart^k(w) s)$ for all $w, s \in K$. For uniqueness, if $u, u' \in K$ satisfy $\psi((u - u')s) = 1$ for all
+$s \in K$ and $u \neq u'$, choosing $c \in \F_q$ with $\Tr_{\F_q/\F_p}(c) \neq 0$ (by separability of $\F_q/\F_p$) and setting $s = c(u
+- u')^{-1} t^{-1}$ yields $\Res((u - u')s\,dt) = c$ and $\psi((u - u')s) \neq 1$, a contradiction.
+
+Finally, (a) follows from~(b) and uniqueness: for all $a, w, s \in K$, $\psi(\Cart^k(a^{p^k} w) s) = \psi(a^{p^k} w s^{p^k}) = \psi(w
+(as)^{p^k}) = \psi(\Cart^k(w) a s)$, so $\Cart^k(a^{p^k} w) = a\,\Cart^k(w)$. Taking $a = c^{p^{-k}} \in \F_q$ gives $\Cart^k(cw) =
+c^{p^{-k}}\Cart^k(w)$ (hence $\F_p$-linearity), and iterating $\psi(\Cart(\Cart^{k-1}(w))s) = \psi(\Cart^{k-1}(w)s^p) = \psi(w
+s^{p^k})$ shows that $\Cart^k$ is the $k$-fold iterate of $\Cart$.
+\end{proof}
+
+\begin{lemma}[Haar-measure-preserving triangular shears]\label{lem:triangular-bijection}
+Let $M \ge 0$, $R = q^M \ge 1$, and $d \ge 2$. Let $\Phi : B_R^d \to B_R^d$ be a triangular map
+\[
+\Phi(\xi_1, \dots, \xi_d) = \bigl(\xi_1 + F_1(\xi_2, \dots, \xi_d),\, \dots,\, \xi_{d-1} + F_{d-1}(\xi_d),\, \xi_d\bigr),
+\]
+where each $F_j : B_R^{d-j} \to B_R$ is measurable (e.g.\ any finite sum of maps $\xi_i \mapsto \Cart^k(c \xi_i)$ with $c \in \OK$, $k
+\ge 1$). Then $\Phi$ is a Haar-measure-preserving bijection $B_R^d \to B_R^d$. If in addition each $F_j$ is additive and satisfies
+$F_j(\OK^{d-j}) \subseteq \OK$ (automatic for Cartier shears with $c \in \OK$), then $\Phi$ descends to an $\F_p$-linear bijection
+$\overline{\Phi} : G_M^d \to G_M^d$.
+\end{lemma}
+
+\begin{proof}
+Since $B_R$ is an additive group and $F_j(B_R^{d-j}) \subseteq B_R$, $\Phi$ has the measurable inverse $\xi_d = \eta_d$, $\xi_j =
+\eta_j - F_j(\xi_{j+1}, \dots, \xi_d) \in B_R$ ($j = d-1, \dots, 1$). Factoring $\Phi = \Phi_1 \circ \dots \circ \Phi_{d-1}$ into
+elementary shears $\Phi_j(\xi) = (\xi_1, \dots, \xi_j + F_j(\xi_{j+1},\dots,\xi_d), \dots, \xi_d)$, it suffices to verify
+$\mu^d$-invariance of each $\Phi_j$. For any measurable $f \ge 0$ on $B_R^d$, Fubini--Tonelli's theorem and translation invariance of
+$\mu$ on the compact abelian group $B_R$ yield
+\[
+\int_{B_R^d} f(\Phi_j(\xi))\,d\mu^d(\xi) = \int_{B_R^{d-1}} \left(\int_{B_R} f(\xi_1, \dots, \xi_j + F_j(\xi_{j+1},\dots,\xi_d), \dots, \xi_d)\,d\mu(\xi_j)\right) \prod_{i \neq j} d\mu(\xi_i) = \int_{B_R^d} f(\xi)\,d\mu^d(\xi).
+\]
+For Cartier shears with $c \in \OK$, Lemma~\ref{lem:cartier-val}(d) gives $\Cart^k(c B_R) \subseteq B_R$ and $\Cart^k(c \OK) \subseteq
+\OK$. Whenever each $F_j$ is additive with $F_j(\OK^{d-j}) \subseteq \OK$, we have $\Phi(\xi + \OK^d) = \Phi(\xi) + \OK^d$, so $\Phi$
+induces an $\F_p$-linear bijection $\overline{\Phi}$ on $G_M^d = (B_R/\OK)^d$.
+\end{proof}
+
+For general analytic curves, Frobenius cross terms couple coordinates non-triangularly. Crucially, the perturbation $T$ in
+Theorem~\ref{thm:cartier-shear}(iv) is \emph{not} a metric contraction on small balls of $B_R^r$: because $\Cart^\ell$ is only
+$1/p^\ell$-H\"older continuous near $0$, $|\Cart^\ell(t^n)| / |t^n| = q^{(n+1)(1 - 1/p^\ell)} \to \infty$ along $n \equiv -1
+\pmod{p^\ell}$, and $\mathrm{Id} + T$ can fail to be injective on $\OK^r$ (for $r = 1$ and $T = \Cart$, the nonzero series $y =
+\sum_{k=0}^\infty (-1)^k t^{p^k - 1} \in \OK$ satisfies $\Cart(y) = -y$ and $y + \Cart(y) = 0$ in every characteristic $p$). Passing to
+the finite quotient $V = (B_R / B_{q^e})^r$ bypasses small balls completely.
+
+\begin{lemma}[Finite-quotient nilpotency]\label{lem:nilpotent-quotient}
+Under the hypotheses of Theorem~\ref{thm:cartier-shear}(iv) (with $\|c_{m,\ell}\| \le 1$, $|b_{m,\ell}| \le q^{c_0}$, and floor $e =
+2c_0 + 2$), write $\|y\|_\infty = \max_{m \in J_{\mathrm{red}}} |y_m|$ on $K^r$. Then:
+\begin{enumerate}
+\item[(a)] $T_m(y) = \sum_{\ell \ge 1,\, m p^\ell \le d} b_{m,\ell}\,\Cart^\ell(c_{m,\ell}(y))$ is independent of $L$.
+\item[(b)] $T(B_{q^e}^r) \subseteq B_{q^{e-1}}^r \subseteq B_{q^e}^r$, and $\|T(y)\|_\infty \le q^{-1}\|y\|_\infty$ for all $y \in K^r
+\setminus B_{q^e}^r$. In particular, $T(B_R^r) \subseteq B_R^r$ for all $R = q^M \ge q^e$.
+\item[(c)] The induced $\F_p$-linear endomorphism $\overline{T}$ on $V = (B_R / B_{q^e})^r$ satisfies $\overline{T}^{\max(1, M - e)} =
+0$, so $\mathrm{Id}_V + \overline{T}$ is an exact bijection on $V$. Hence for every integrable $f : B_R^r \to \C$ that is constant on
+$B_{q^e}^r$-cosets,
+\[
+\int_{B_R^r} f(y + T(y))\,d\mu^r(y) = \int_{B_R^r} f(y)\,d\mu^r(y).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(a), Lemma~\ref{lem:cartier-val}(a) with $a = t^{mL}$ gives $t^{-mL}\Cart^\ell(c_{m,\ell}(y)\,t^{m p^\ell L}) =
+\Cart^\ell(c_{m,\ell}(y))$.
+
+For~(b), if $y = 0$ then $T(0) = 0 \in B_{q^{e-1}}^r$. Assume $y \neq 0$ and set $v = \min_{m \in J_{\mathrm{red}}} v_t(y_m) \in \Z$,
+so $\|y\|_\infty = q^{-v}$. Since $|c_{m,\ell}(y)| \le \|y\|_\infty$ and $|b_{m,\ell}| \le q^{c_0}$, we have $v_t(c_{m,\ell}(y)) \ge
+v$, $v_t(b_{m,\ell}) \ge -c_0$, and Lemma~\ref{lem:cartier-val}(c) gives
+\[
+v_t\bigl(b_{m,\ell}\,\Cart^\ell(c_{m,\ell}(y))\bigr) \ge -c_0 + \left\lfloor \frac{v}{p^\ell} \right\rfloor.
+\]
+If $y \in B_{q^e}^r$, then $v \ge -e = -(2c_0 + 2)$. Because $p^\ell \ge 2$ and $-(2c_0 + 2) < 0$,
+\[
+-c_0 + \frac{v}{p^\ell} \ge -c_0 + \frac{-(2c_0 + 2)}{p^\ell} \ge -c_0 - (c_0 + 1) = -(2c_0 + 1) = -e + 1,
+\]
+so $v_t(b_{m,\ell}\,\Cart^\ell(c_{m,\ell}(y))) \ge -e + 1$ for every $(m,\ell)$ and the ultrametric triangle inequality gives $T(y) \in
+B_{q^{e-1}}^r \subseteq B_{q^e}^r$. If instead $y \notin B_{q^e}^r$, then $v \le -e - 1 = -(2c_0 + 3)$. For every $\ell \ge 1$, since
+$p^\ell \ge 2$ and $c_0 \ge 0$,
+\[
+v - p^\ell(v + 1 + c_0) = (p^\ell - 1)(-v) - p^\ell(c_0 + 1) \ge (p^\ell - 1)(2c_0 + 3) - p^\ell(c_0 + 1) = (p^\ell - 2)c_0 + 2p^\ell - 3 \ge 1 > 0.
+\]
+Thus $v/p^\ell > v + 1 + c_0$, whence $-c_0 + \lfloor v/p^\ell \rfloor \ge v + 1$ and $\|T(y)\|_\infty \le q^{-(v+1)} =
+q^{-1}\|y\|_\infty$. (Note that allowing an inner norm $\le q^{c_0}$ with $|b_{m,\ell}| \le 1$ is strictly weaker, since $\lfloor
+(v - c_0)/p^\ell \rfloor \ge -c_0 + \lfloor v/p^\ell \rfloor$.) Combining both cases shows $T(B_R^r) \subseteq B_R^r$ whenever $R =
+q^M \ge q^e$.
+
+For~(c), since $T$ is $\F_p$-linear and preserves $B_R^r$ and $B_{q^e}^r$, it induces an $\F_p$-linear endomorphism $\overline{T}$ on
+$V = (B_R/B_{q^e})^r$. If $M = e$, then $V = \{0\}$ and $\overline{T} = 0$. If $M > e$, induction on $j \ge 1$ via~(b) shows that every
+$y \in B_R^r$ satisfies either $T^j(y) \in B_{q^e}^r$ or $\|T^j(y)\|_\infty \le q^{-j}\|y\|_\infty \le q^{M-j}$; taking $j = M - e$
+yields $T^{M-e}(B_R^r) \subseteq B_{q^e}^r$, i.e., $\overline{T}^{M-e} = 0$. Hence $\mathrm{Id}_V + \overline{T}$ is bijective on $V$
+with inverse $\sum_{j=0}^{M-e-1} (-\overline{T})^j$. Finally, if $f : B_R^r \to \C$ is constant on $B_{q^e}^r$-cosets, write $f(y) =
+\bar{f}(y + B_{q^e}^r)$ with $\bar{f} : V \to \C$. Because $T(B_{q^e}^r) \subseteq B_{q^e}^r$, $y \mapsto f(y + T(y))$ descends to
+$\bar{f} \circ (\mathrm{Id}_V + \overline{T})$, and since every $B_{q^e}^r$-coset has Haar measure $q^{re}$ and $\mathrm{Id}_V +
+\overline{T}$ is a bijection on $V$,
+\[
+\int_{B_R^r} f(y + T(y))\,d\mu^r(y) = q^{re} \sum_{v \in V} \bar{f}(v + \overline{T}(v)) = q^{re} \sum_{w \in V} \bar{f}(w) = \int_{B_R^r} f(y)\,d\mu^r(y). \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cartier-shear}]
+Parts~(i) and~(ii) are Lemma~\ref{lem:cartier-val}(a)--(c); part~(iii) combines Lemma~\ref{lem:cartier-val}(d) and
+Lemma~\ref{lem:triangular-bijection}; part~(iv) is Lemma~\ref{lem:nilpotent-quotient}(b)--(c), since $R = q^M \ge q^L \ge q^e$
+guarantees $B_{q^e}^r \subseteq B_R^r$.
+\end{proof}
+
+\section{Characteristic-$2$ Quadratic Hypersurfaces and Exact $L^r$ Isometries}\label{sec:char2-quadrics}
+
+In odd characteristic, elliptic paraboloids over non-archimedean local fields are
+characterized by anisotropy of the defining quadratic form: absence of isotropic vectors
+prevents the hypersurface from containing affine lines. In characteristic~$2$, this
+geometric criterion fails completely. We first construct a strictly anisotropic,
+non-additive quadratic form over $K = \F_{2^f}((t))$ with non-vanishing Hessian
+determinant whose graph contains zero affine lines, and then prove that the Cartier
+shear and symplectic normal form induce an exact $L^r$ isometry between any quadratic
+hypersurface over $\OK^n$ and its canonical split hyperbolic-plus-flat model,
+establishing Theorem~\ref{thm:char2-quadrics}.
+
+\begin{proposition}[Strict anisotropy via Artin--Schreier trace]\label{prop:artin-schreier-aniso}
+Let $K = \F_{2^f}((t))$ ($f \ge 1$) and let $\alpha = \sum_{m=0}^{\infty} \alpha_m t^m \in \OK$
+satisfy $\Tr_{\F_{2^f}/\F_2}(\alpha_0) = 1$. Define
+$Q(x,y) = x^2 + xy + \alpha y^2 \in \OK[x,y]$. Then:
+\begin{enumerate}
+  \item $|Q(x,y)| = \max(|x|,|y|)^2$ for all $(x,y) \in K^2$.
+  \item The graph $S_Q = \{(x,y,Q(x,y)) : (x,y) \in K^2\} \subset K^3$ contains zero
+        affine lines.
+  \item The Hessian matrix $H_Q$ of $Q$ satisfies $\det H_Q = 1 \neq 0$.
+  \item $Q$ is not an additive polynomial: its cross-term
+        $Q(x_1+x_2,y_1+y_2) - Q(x_1,y_1) - Q(x_2,y_2) = x_1 y_2 + x_2 y_1$ does not
+        vanish identically.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), the claim is trivial if $(x,y) = (0,0)$. Assume $M = \max(|x|,|y|) > 0$.
+Since $\Tr_{\F_{2^f}/\F_2}(\alpha_0) = 1$, we have $\alpha_0 \neq 0$, hence
+$\alpha \in \OK^\times$ and $|\alpha| = 1$. If $|x| > |y|$, then $|x^2| = M^2$ while
+$|xy| < M^2$ and $|\alpha y^2| = |y|^2 < M^2$, so the strong triangle inequality gives
+$|Q(x,y)| = |x^2| = M^2$. If $|y| > |x|$, then $|\alpha y^2| = M^2$ while $|x^2| < M^2$
+and $|xy| < M^2$, so again $|Q(x,y)| = |\alpha y^2| = M^2$. Finally, if $|x| = |y| = M$,
+write $u = x/y \in \OK^\times$ with constant term $u_0 \in \F_{2^f}^\times$, so
+$Q(x,y) = y^2(u^2 + u + \alpha)$. The reduction of $u^2 + u + \alpha$ modulo $t\OK$ is
+$u_0^2 + u_0 + \alpha_0 \in \F_{2^f}$. Since Frobenius $z \mapsto z^2$ preserves
+$\Tr_{\F_{2^f}/\F_2}$ and $\mathrm{char}(\F_2) = 2$,
+\[
+  \Tr_{\F_{2^f}/\F_2}(u_0^2 + u_0 + \alpha_0)
+  = \Tr_{\F_{2^f}/\F_2}(u_0^2) + \Tr_{\F_{2^f}/\F_2}(u_0) + \Tr_{\F_{2^f}/\F_2}(\alpha_0)
+  = 0 + 1 = 1.
+\]
+Hence $u_0^2 + u_0 + \alpha_0 \neq 0$ in $\F_{2^f}$, so $u^2 + u + \alpha \in \OK^\times$,
+$|u^2 + u + \alpha| = 1$, and $|Q(x,y)| = |y|^2 |u^2 + u + \alpha| = M^2$.
+
+For~(2), suppose an affine line $\ell(s) = (x_0 + s v,\, y_0 + s w,\, z_0 + s \zeta)$
+with $(v,w,\zeta) \in K^3 \setminus \{0\}$ lies in $S_Q$ for all $s \in K$. Expanding in
+characteristic~$2$ gives
+$z_0 + s\zeta = Q(x_0,y_0) + s(x_0 w + y_0 v) + s^2 Q(v,w)$ for all $s \in K$.
+Because $K$ is infinite, the $s^2$-coefficient vanishes: $Q(v,w) = 0$. By~(1),
+$\max(|v|,|w|)^2 = 0$, so $v = w = 0$, and then $\zeta = x_0 w + y_0 v = 0$,
+contradicting $(v,w,\zeta) \neq 0$.
+
+For~(3), in characteristic~$2$ we have $\partial_{xx} Q = 2 = 0$,
+$\partial_{yy} Q = 2\alpha = 0$, and $\partial_{xy} Q = \partial_{yx} Q = 1$, so
+$H_Q = \bigl(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\bigr)$ and
+$\det H_Q = 1 \neq 0$. For~(4), expanding squares in characteristic~$2$ gives
+$Q(x_1+x_2,y_1+y_2) - Q(x_1,y_1) - Q(x_2,y_2) = x_1 y_2 + x_2 y_1$, which equals
+$1 \neq 0$ at $(x_1,y_1) = (1,0)$ and $(x_2,y_2) = (0,1)$.
+\end{proof}
+
+Despite strict anisotropy, non-additivity, and non-degenerate Hessian, every
+characteristic-$2$ quadratic hypersurface over $\OK^n$ is $L^r$-isometric to a weighted
+split hyperbolic-plus-flat model. For any non-decreasing tuple
+$\mathbf{a} = (a_1,\dots,a_k) \in \Z_{\ge 0}^k$ with $0 \le 2k \le n$, write
+$H_{k,\mathbf{a}}(y) = \sum_{j=1}^{k} t^{a_j} y_{2j-1} y_{2j}$ on $\OK^n$ (with
+$H_k := H_{k,\mathbf{0}}$ in the unimodular case), and let
+$E_{k,\mathbf{a}} h(u,w) = \int_{\OK^n} h(y)\,\psi(u \cdot y + w H_{k,\mathbf{a}}(y))\,dy$.
+
+\begin{proposition}[Cartier shear, symplectic Smith Normal Form, and exact breakdown]\label{prop:symplectic-normal-form}
+Let $K = \F_{2^f}((t))$ with $q = 2^f$, and let
+$Q(x_1,\dots,x_n) = \sum_{i=1}^{n} c_i x_i^2 + \sum_{1 \le i < j \le n} b_{ij} x_i x_j \in \OK[x_1,\dots,x_n]$
+have alternating part $B_Q(x) = \sum_{1 \le i < j \le n} b_{ij} x_i x_j$ whose polar
+alternating bilinear form $\beta_Q(x,x') = B_Q(x+x') - B_Q(x) - B_Q(x')$ has rank $2k$
+($0 \le 2k \le n$) and symplectic Smith Normal Form invariant-factor valuations
+$0 \le a_1 \le \dots \le a_k$ over the PID $\OK$. Fix any scale $R = q^M \ge 1$
+($M \in \Z_{\ge 0}$). Then:
+\begin{enumerate}
+  \item \emph{(Cartier shear)} The map
+        $\Sigma_Q(u,w) = (u_1 + \Cart(c_1 w), \dots, u_n + \Cart(c_n w), w)$ is a
+        Haar-measure-preserving bijection $B_R^{n+1} \to B_R^{n+1}$ satisfying
+        $E_Q g(u,w) = E_{B_Q} g(\Sigma_Q(u,w))$ identically on $K^{n+1}$ for all
+        $g \in L^1(\OK^n)$. In particular, $\Sigma_Q$ annihilates all diagonal squares
+        $\sum_{i=1}^{n} c_i x_i^2$ and the Arf invariant.
+  \item \emph{(Symplectic Smith Normal Form and exact $L^r$ isometry)} There exist
+        $T \in \GL_n(\OK)$ transforming $\beta_Q$ into the weighted symplectic form of
+        $H_{k,\mathbf{a}}(y) = \sum_{j=1}^{k} t^{a_j} y_{2j-1} y_{2j}$ and a
+        Haar-measure-preserving bijection $\Phi : B_R^{n+1} \to B_R^{n+1}$ such that
+        for all $r \in (0,\infty]$, all $g \in L^1(\OK^n)$, and all measurable caps
+        $\theta \subseteq \OK^n$,
+        \[
+          \|E_Q g_\theta\|_{L^r(B_R^{n+1})}
+          = \|E_{k,\mathbf{a}}((g \circ T)_{T^{-1}(\theta)})\|_{L^r(B_R^{n+1})}.
+        \]
+  \item \emph{(Exact constant-$1$ breakdown)} Let $R = q^{2N}$ ($N \ge 1$),
+        $\beta \in [1/2,1]$ with $m := 2\beta N \in \Z$, and $m_j := \max(0, 2N - a_j)$
+        ($1 \le j \le k$). Permuting coordinates so that
+        $H_{k,\mathbf{a}}(y',y'') = \sum_{j=1}^{k} t^{a_j} y'_j y''_j$ on
+        $\OK^{n-k} \times \OK^k$, the flat-subspace test
+        $g = \mathbf{1}_{\OK^{n-k} \times \prod_{j=1}^k t^{m_j}\OK}$ has exactly
+        $A(N,\beta,\mathbf{a}) := R^{\beta(n-k)} \prod_{j=1}^k q^{(m - m_j)_+}$ active
+        caps $\tau$ of radius $R^{-\beta} = q^{-m}$ (where $x_+ := \max(0,x)$),
+        satisfies
+        \[
+          \|E_{k,\mathbf{a}} g\|_{L^r(B_R^{n+1})}
+          = q^{-\sum_{j=1}^k m_j}\,\bigl(R\,q^{\sum_{j=1}^k m_j}\bigr)^{1/r},
+        \]
+        \[
+          \|E_{k,\mathbf{a}} g_\tau\|_{L^r(B_R^{n+1})}
+          = A(N,\beta,\mathbf{a})^{-1 + 1/r}\,\|E_{k,\mathbf{a}} g\|_{L^r(B_R^{n+1})}
+        \]
+        for every active cap $\tau$ and every $r \in (0,\infty]$, and achieves exact
+        ratios
+        \[
+          \frac{\|E_{k,\mathbf{a}} g\|_{L^r(B_R^{n+1})}}
+               {\bigl(\sum_\tau \|E_{k,\mathbf{a}} g_\tau\|_{L^r(B_R^{n+1})}^2\bigr)^{1/2}}
+          = A(N,\beta,\mathbf{a})^{1/2 - 1/r},
+          \qquad
+          \frac{\|E_{k,\mathbf{a}} g\|_{L^r(B_R^{n+1})}}
+               {\bigl(\sum_\tau \|E_{k,\mathbf{a}} g_\tau\|_{L^r(B_R^{n+1})}^r\bigr)^{1/r}}
+          = A(N,\beta,\mathbf{a})^{1 - 2/r}.
+        \]
+        In particular, $A(N,\beta,\mathbf{a}) = R^{\beta(n-k)}$ whenever
+        $2(1-\beta)N \ge a_k$ (for all $N \ge 1$ in the unimodular case $a_k = 0$, and
+        all $N \ge a_k$ at $\beta = 1/2$), while $A(N,\beta,\mathbf{a}) \ge R^{\beta(n-k)}$
+        unconditionally for all $N \ge 1$. At $r = 2(n+2)/n > 2$ and $\beta = 1/2$, the
+        $\ell^2 L^r$ ratio is at least $R^{(n-k)/(2(n+2))} \ge R^{\lceil n/2 \rceil/(2(n+2))}$.
+        For the flagship unimodular case $n=2$, $k=1$, $a_1=0$, $r=4$, this gives exact
+        $\ell^2 L^4$ ratios $R^{1/8}$ ($\beta = 1/2$, matching
+        \cite[Theorem~2]{BourgainDemeter2017}) and $R^{1/4}$ ($\beta = 1$), and exact
+        $\ell^4 L^4$ ratio $R^{1/4}$ at $\beta = 1/2$ (matching
+        \cite[Theorem~1]{BourgainDemeter2017}).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1 (Cartier shear).}
+For each $1 \le i \le n$, $c_i \in \OK$, $w \in K$, and $x_i \in \OK$,
+Lemma~\ref{lem:cartier-val} gives $\psi(w c_i x_i^2) = \psi(\Cart(c_i w) x_i)$. Thus
+$\psi(u \cdot x + w Q(x)) = \psi(\sum_{i=1}^{n} (u_i + \Cart(c_i w)) x_i + w B_Q(x))$,
+so $E_Q g(u,w) = E_{B_Q} g(\Sigma_Q(u,w))$ identically on $K^{n+1}$.
+For $w \in B_R$ ($R = q^M$, $M \ge 0$), we have $|c_i w| \le R$, hence
+$|\Cart(c_i w)| \le R$ by Lemma~\ref{lem:cartier-val}. Since $B_R$ is an additive
+subgroup of $K$, Lemma~\ref{lem:triangular-bijection} shows that $\Sigma_Q$ restricts
+to a Haar-measure-preserving bijection $B_R^{n+1} \to B_R^{n+1}$.
+
+\emph{Step 2 (Symplectic Smith Normal Form).}
+Over the discrete valuation ring (PID) $\OK$, every alternating bilinear form $\beta_Q$
+on $\OK^n$ of rank~$2k$ admits a symplectic basis $T \in \GL_n(\OK)$ (by standard
+skew-symmetric Smith Normal Form over a PID) with unique invariant-factor valuations
+$0 \le a_1 \le \dots \le a_k$ such that
+$\beta_Q(Ty, Ty') = \sum_{j=1}^{k} t^{a_j}(y_{2j-1} y'_{2j} + y_{2j} y'_{2j-1})$.
+Hence $B_Q(Ty) - H_{k,\mathbf{a}}(y)$ has zero polar form and is purely diagonal:
+$B_Q(Ty) = \sum_{i=1}^{n} d_i y_i^2 + H_{k,\mathbf{a}}(y)$ with
+$d_i = B_Q(T e_i) \in \OK$. Changing variables $x = Ty$ in $E_{B_Q}$ (preserving
+$\OK^n$ and Haar measure) gives
+$E_{B_Q} g(u',w) = E_{B_Q \circ T}(g \circ T)(T^{\mathsf{T}} u', w)$. Applying Step~1 to
+$B_Q \circ T$ yields a Cartier shear $\Sigma_d : B_R^{n+1} \to B_R^{n+1}$ such that
+$E_Q g(u,w) = E_{k,\mathbf{a}}(g \circ T)(\Phi(u,w))$, where
+$\Phi(u,w) := \Sigma_d(T^{\mathsf{T}} u', w)$ with $(u',w) = \Sigma_Q(u,w)$.
+Because $T^{\mathsf{T}} \in \GL_n(\OK)$ is an ultrametric isometry of $K^n$ preserving
+$B_R^n$ and Haar measure, $\Phi : B_R^{n+1} \to B_R^{n+1}$ is a Haar-measure-preserving
+bijection. Since $(g_\theta) \circ T = (g \circ T)_{T^{-1}(\theta)}$ for every
+measurable $\theta \subseteq \OK^n$, the $L^r(B_R^{n+1})$ isometry follows for all
+$r \in (0,\infty]$.
+
+\emph{Step 3 (Exact flat-subspace test).}
+Let $R = q^{2N}$, $m = 2\beta N \in \{N,\dots,2N\}$ (so $R^{-\beta} = q^{-m}$), and
+$m_j = \max(0, 2N - a_j) \in \{0,\dots,2N\}$. Permuting coordinates in $\GL_n(\OK)$ writes
+$H_{k,\mathbf{a}}(y',y'') = \sum_{j=1}^{k} t^{a_j} y'_j y''_j$. On
+$\supp(g) = \OK^{n-k} \times \prod_{j=1}^k t^{m_j}\OK$, each term satisfies
+$|t^{a_j} y'_j y''_j| \le q^{-a_j - m_j} \le q^{-2N} = R^{-1}$, so
+$\psi(w H_{k,\mathbf{a}}(y)) = 1$ identically for all $w \in B_R$. Since $m_j \le 2N$
+implies $B_{q^{m_j}} \subseteq B_R$, integrating over $\OK^{n-k} \times \prod_{j=1}^k t^{m_j}\OK$
+gives, for all $(u',u'',w) \in B_R^{n-k} \times B_R^k \times B_R$,
+\[
+  E_{k,\mathbf{a}} g(u',u'',w)
+  = q^{-\sum_{j=1}^k m_j}\,
+    \mathbf{1}_{\OK^{n-k} \times \prod_{j=1}^k B_{q^{m_j}} \times B_R}(u',u'',w),
+\]
+whose support has Haar measure $R\,q^{\sum_{j=1}^k m_j}$, giving
+$\|E_{k,\mathbf{a}} g\|_{L^r(B_R^{n+1})} = q^{-\sum m_j}(R\,q^{\sum m_j})^{1/r}$.
+
+Partition $\OK^n$ into caps $\tau$ of radius $q^{-m}$. A cap intersects $\supp(g)$ if
+and only if its $y'$-projection is any of the $(q^m)^{n-k} = R^{\beta(n-k)}$ cosets
+$a' + (t^m\OK)^{n-k}$, while for each $1 \le j \le k$: if $m \le m_j$ then
+$t^{m_j}\OK \subseteq t^m\OK$ gives $1$ active choice with intersection $t^{m_j}\OK$;
+if $m > m_j$ then $t^{m_j}\OK$ splits into $q^{m - m_j}$ disjoint cosets
+$b_j + t^m\OK$. Setting $\tilde{m}_j := \max(m, m_j) = m_j + (m - m_j)_+ \le 2N$, there
+are exactly $A(N,\beta,\mathbf{a}) = R^{\beta(n-k)} \prod_{j=1}^k q^{(m - m_j)_+}$ active
+caps, and on each active cap $\tau = (a' + (t^m\OK)^{n-k}) \times \prod_{j=1}^k (b_j + t^m\OK)$,
+the phase $\psi(w H_{k,\mathbf{a}}(y)) = 1$ still collapses on $B_R$ and
+\[
+  |E_{k,\mathbf{a}} g_\tau(u',u'',w)|
+  = R^{-\beta(n-k)} q^{-\sum_{j=1}^k \tilde{m}_j}\,
+    \mathbf{1}_{B_{q^m}^{n-k} \times \prod_{j=1}^k B_{q^{\tilde{m}_j}} \times B_R}(u',u'',w).
+\]
+Since $R^{\beta(n-k)} q^{\sum \tilde{m}_j} = A(N,\beta,\mathbf{a})\,q^{\sum m_j}$ and
+$\tilde{m}_j \le 2N$ keeps every factor inside $B_R$, each active cap satisfies
+$\|E_{k,\mathbf{a}} g_\tau\|_{L^r(B_R^{n+1})} = A(N,\beta,\mathbf{a})^{-1 + 1/r} \|E_{k,\mathbf{a}} g\|_{L^r(B_R^{n+1})}$.
+Summing the $2$-nd (resp.\ $r$-th) powers over all $A(N,\beta,\mathbf{a})$ active caps
+and dividing into $\|E_{k,\mathbf{a}} g\|_{L^r(B_R^{n+1})}$ cancels
+$\|E_{k,\mathbf{a}} g\|_{L^r(B_R^{n+1})}$ identically, yielding
+$A(N,\beta,\mathbf{a})^{1/2 - 1/r}$ and $A(N,\beta,\mathbf{a})^{1 - 2/r}$. Whenever
+$2(1-\beta)N \ge a_k$, every $m_j = 2N - a_j \ge 2\beta N = m$, so $(m - m_j)_+ = 0$
+and $A(N,\beta,\mathbf{a}) = R^{\beta(n-k)}$ identically. Substituting $r = 2(n+2)/n > 2$
+and $\beta = 1/2$ gives at least $R^{(n-k)/(2(n+2))} \ge R^{\lceil n/2 \rceil/(2(n+2))}$.
+Specializing to $n=2$, $k=1$, $a_1=0$, $r=4$ yields the exact exponents $R^{1/8}$
+($\ell^2 L^4$, $\beta=1/2$), $R^{1/4}$ ($\ell^2 L^4$, $\beta=1$), and $R^{1/4}$
+($\ell^4 L^4$, $\beta=1/2$).
+\end{proof}
+
+Table~\ref{tab:paraboloid-regimes} contrasts the four quadratic paraboloid regimes in
+$K^3$ at $r = 4$ and $\beta = 1/2$. Propositions~\ref{prop:artin-schreier-aniso}
+and~\ref{prop:symplectic-normal-form} reveal a strictly anisotropic characteristic-$2$
+Cartier-saddle regime with zero affine lines yet the full hyperbolic loss $R^{1/8}$.
+
+\begin{table}[ht]
+\centering
+\caption{Four quadratic paraboloid regimes in $K^3$ at $r = 4$ and $\beta = 1/2$.}
+\label{tab:paraboloid-regimes}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Field $K$ & Model $Q(x,y)$ & Affine lines & Regime & $\ell^2 L^4$ at $\beta = 1/2$ \\
+\midrule
+$\F_3((t))$ & $x^2 + y^2$ & $0$ (elliptic anisotropic) & Elliptic paraboloid & $O_\varepsilon(R^\varepsilon)$ \\
+$\F_2((t))$ & $x^2 + xy + \alpha y^2$ & $0$ (strictly anisotropic) & Cartier-saddle ($2k=2$) & $R^{1/8}$ (exact) \\
+$\F_2((t))$ & $x^2 + y^2$ & $\infty$ (additive, $H_Q = 0$) & Cartier-plane ($2k=0$) & $R^{1/4}$ (exact) \\
+$\F_5((t))$, $\Q_5$ & $x^2 + y^2$ & $\infty$ (isotropic) & Linear-saddle \cite{Johnsrude2025} & $R^{1/8}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Moment-Curve Collapse and Hasse--Schmidt Jet Classification}\label{sec:curves}
+
+In this section we prove Theorem~\ref{thm:curve-classification}. The
+proof splits into four propositions: the all-$p \le d$ constant-$1$
+moment-curve collapse (Proposition~\ref{prop:moment-collapse}), the
+universal $p = 2, d = 2$ and full-rank $p \le d$ analytic-curve collapse
+(Proposition~\ref{prop:char2-universal-collapse}), the exact $p > d$
+Hasse--Schmidt Wronskian dichotomy
+(Proposition~\ref{prop:wronskian-iff}), and the $\F_p$-additive-independent
+collapse family $\gamma_{d,p}$
+(Proposition~\ref{prop:gamma-dp-collapse}).
+
+\subsection{All-$p \le d$ Moment-Curve Collapse with Exact Constant $1$}
+
+Fix a prime $p \le d$ ($d \ge 2$), $q = p^f$, integers $N \ge 0$ and
+$M \ge dN$, $\delta = q^{-N} \le 1$, and $R = q^M \ge \delta^{-d}$. Partition
+$\{1, \dots, d\} = J_{\mathrm{red}} \sqcup J_{\mathrm{kill}}$ where
+\[
+  J_{\mathrm{red}} := \{1 \le m \le d : p \nmid m\}, \qquad
+  J_{\mathrm{kill}} := \{1 \le j \le d : p \mid j\}.
+\]
+Writing $k := \lfloor d/p \rfloor \ge 1$, the killed and reduced degree
+sums are
+\[
+  S_{\mathrm{kill}}(d,p) := \sum_{j \in J_{\mathrm{kill}}} j
+    = \frac{p k(k+1)}{2} \ge p,
+  \qquad
+  D_{\mathrm{red}} := \sum_{m \in J_{\mathrm{red}}} m
+    = \frac{d(d+1)}{2} - S_{\mathrm{kill}}(d,p).
+\]
+Let $\gamma(s) = (s, s^2, \dots, s^d)$ and
+$\gamma^{\mathrm{red}}(s) = (s^m)_{m \in J_{\mathrm{red}}}$, and write
+$E_\gamma g(x) = \int_{\OK} g(s)\,\psi(x \cdot \gamma(s))\,ds$ and
+$E_{\gamma,\theta} g = E_\gamma(g \mathbf{1}_\theta)$ for each
+$\delta$-cap $\theta = s_0 + t^N \OK \in \mathcal{P}_\delta(\OK)$.
+
+\begin{proposition}\label{prop:moment-collapse}
+For every prime $p \le d$, every $q = p^f$, every $N \ge 0$ and
+$M \ge dN$ ($\delta = q^{-N} \le 1$, $R = q^M \ge \delta^{-d}$), and
+every real exponent $r \in [1, \infty)$, the flat test function
+$g \equiv 1$ on $\OK$ satisfies the exact constant-$1$ inequality
+\begin{equation}\label{eq:moment-collapse-const1}
+  \frac{\|E_\gamma 1\|_{L^r(B_R^d)}}%
+       {\bigl(\sum_{\theta \in \mathcal{P}_\delta(\OK)}
+         \|E_{\gamma,\theta} 1\|_{L^r(B_R^d)}^2\bigr)^{1/2}}
+  \;\ge\; \delta^{-\left(\frac{1}{2} - \frac{D_{\mathrm{red}}}{r}\right)}.
+\end{equation}
+In particular, at the critical moment-curve exponent $r = d(d+1)$,
+\[
+  \frac{\|E_\gamma 1\|_{L^{d(d+1)}(B_R^d)}}%
+       {\bigl(\sum_{\theta}
+         \|E_{\gamma,\theta} 1\|_{L^{d(d+1)}(B_R^d)}^2\bigr)^{1/2}}
+  \;\ge\; \delta^{-\frac{S_{\mathrm{kill}}(d,p)}{d(d+1)}}
+  \;\ge\; \delta^{-\frac{p}{d(d+1)}},
+\]
+and $\ell^2 L^r$-decoupling fails with polynomial blow-up for every
+$r > 2 D_{\mathrm{red}} = d(d+1) - 2 S_{\mathrm{kill}}(d,p)$.
+\end{proposition}
+
+\begin{proof}
+Every $j \in J_{\mathrm{kill}}$ factors uniquely as $j = m p^\ell$ with
+$m \in J_{\mathrm{red}}$ and $\ell \ge 1$. Define the global triangular
+Cartier shear $\Phi : B_R^d \to B_R^d$ by
+\[
+  y_m := x_m + \sum_{\substack{\ell \ge 1 \\ m p^\ell \le d}}
+    \Cart^\ell(x_{m p^\ell}) \quad (m \in J_{\mathrm{red}}),
+  \qquad
+  y_j := x_j \quad (j \in J_{\mathrm{kill}}).
+\]
+By Lemma~\ref{lem:cartier-val}, $\Cart^\ell(B_R) \subseteq B_R$, so by
+Lemma~\ref{lem:triangular-bijection}, $\Phi$ is a Haar-measure-preserving
+bijection $B_R^d \xrightarrow{\sim} B_R^d$. Since
+$\psi(x_{m p^\ell} s^{m p^\ell}) = \psi(\Cart^\ell(x_{m p^\ell}) s^m)$
+for all $s \in \OK$, we have $E_\gamma 1(x) = E^{\mathrm{red}} 1(y_{\mathrm{red}})$
+and $E_{\gamma,\theta} 1(x) = E^{\mathrm{red}}_\theta 1(y_{\mathrm{red}})$
+independently of all $|J_{\mathrm{kill}}|$ variables $y_j$ ($j \in J_{\mathrm{kill}}$).
+Fubini's theorem on $B_R^d = B_R^{|J_{\mathrm{red}}|} \times B_R^{|J_{\mathrm{kill}}|}$
+therefore pulls out the common factor $R^{|J_{\mathrm{kill}}|/r} > 0$:
+\begin{equation}\label{eq:moment-red-factor}
+  \|E_\gamma 1\|_{L^r(B_R^d)}
+    = R^{|J_{\mathrm{kill}}|/r}\|E^{\mathrm{red}} 1\|_{L^r(B_R^{|J_{\mathrm{red}}|})},
+  \qquad
+  \|E_{\gamma,\theta} 1\|_{L^r(B_R^d)}
+    = R^{|J_{\mathrm{kill}}|/r}\|E^{\mathrm{red}}_\theta 1\|_{L^r(B_R^{|J_{\mathrm{red}}|})}.
+\end{equation}
+
+Now fix any cap $\theta = s_0 + t^N \OK$ ($s_0 \in \OK$) and substitute
+$s = s_0 + t^N u$ ($u \in \OK$, $ds = \delta\,du$). Expanding by the
+binomial theorem gives
+\[
+  \sum_{m \in J_{\mathrm{red}}} y_m\bigl((s_0 + t^N u)^m - s_0^m\bigr)
+  = \sum_{n=1}^d \left(\sum_{\substack{m \in J_{\mathrm{red}} \\ m \ge n}}
+      \binom{m}{n} s_0^{m-n} y_m\right) t^{nN} u^n.
+\]
+Every $n \in \{1, \dots, d\}$ factors uniquely as $n = m p^\ell$ with
+$m \in J_{\mathrm{red}}$ and $\ell \ge 0$ (since $p \nmid m$ and
+$m \le n \le d$). Applying Lemma~\ref{lem:cartier-val} to every term with
+$\ell \ge 1$ collapses the phase onto $J_{\mathrm{red}}$:
+\[
+  |E^{\mathrm{red}}_\theta 1(y_{\mathrm{red}})|
+  = \delta\,\bigl|E^{\mathrm{red}} 1\bigl(Z(y_{\mathrm{red}})\bigr)\bigr|,
+  \qquad
+  Z_m(y_{\mathrm{red}}) := t^{mN}\bigl(y_m + H_m((y_{m'})_{m' > m})\bigr),
+\]
+where for each $m \in J_{\mathrm{red}}$,
+\[
+  H_m((y_{m'})_{m' > m})
+  := \sum_{\substack{m' \in J_{\mathrm{red}} \\ m' > m}}
+       \binom{m'}{m} s_0^{m'-m} y_{m'}
+   + t^{-mN} \sum_{\substack{\ell \ge 1 \\ m p^\ell \le d}}
+       \Cart^\ell\!\left(\sum_{\substack{m' \in J_{\mathrm{red}} \\ m' \ge m p^\ell}}
+         \binom{m'}{m p^\ell} s_0^{m'-m p^\ell} t^{m p^\ell N} y_{m'}\right).
+\]
+Crucially, $H_m$ depends strictly on coordinates $m' > m$ (since
+$m' \ge m p^\ell > m$ whenever $\ell \ge 1$). We verify that
+$H_m((y_{m'})_{m' > m}) \in B_R$ whenever $y_{\mathrm{red}} \in B_R^{|J_{\mathrm{red}}|}$:
+each linear term $\binom{m'}{m} s_0^{m'-m} y_{m'}$ lies in $B_R$, while
+each inner sum $W$ in the second sum satisfies
+$v_t(W) \ge m p^\ell N - M$. By Lemma~\ref{lem:cartier-val},
+\[
+  v_t\bigl(\Cart^\ell(W)\bigr)
+  \ge \left\lfloor \frac{m p^\ell N - M}{p^\ell} \right\rfloor
+  = mN - \left\lceil \frac{M}{p^\ell} \right\rceil,
+\]
+and hence $v_t(t^{-mN} \Cart^\ell(W)) \ge -\lceil M/p^\ell \rceil \ge -M$,
+so $t^{-mN} \Cart^\ell(W) \in B_R$. By
+Lemma~\ref{lem:triangular-bijection}, $y_{\mathrm{red}} \mapsto (y_m + H_m)_{m \in J_{\mathrm{red}}}$
+is a Haar-measure-preserving bijection of $B_R^{|J_{\mathrm{red}}|}$ onto
+itself. Scaling coordinate $m$ by $t^{mN}$ multiplies Haar measure by
+$\prod_{m \in J_{\mathrm{red}}} |t^{mN}| = \delta^{D_{\mathrm{red}}}$
+and maps $B_R^{|J_{\mathrm{red}}|}$ onto $\prod_{m \in J_{\mathrm{red}}} B_{R\delta^m}$.
+Hence, independently of $s_0$,
+\[
+  \|E^{\mathrm{red}}_\theta 1\|_{L^r(B_R^{|J_{\mathrm{red}}|})}^r
+  = \delta^{r - D_{\mathrm{red}}}
+    \int_{\prod_{m \in J_{\mathrm{red}}} B_{R\delta^m}}
+      |E^{\mathrm{red}} 1(z)|^r\,dz.
+\]
+Since $R\delta^m = q^{M - mN} \le q^M = R$ for every $m \in J_{\mathrm{red}}$
+(as $N \ge 0$),
+we have $\prod_{m \in J_{\mathrm{red}}} B_{R\delta^m} \subseteq B_R^{|J_{\mathrm{red}}|}$,
+and positivity of the integrand gives the zero-loss upper bound
+\[
+  \|E^{\mathrm{red}}_\theta 1\|_{L^r(B_R^{|J_{\mathrm{red}}|})}
+  \le \delta^{1 - D_{\mathrm{red}}/r}
+      \|E^{\mathrm{red}} 1\|_{L^r(B_R^{|J_{\mathrm{red}}|})}.
+\]
+Summing squares over all $\delta^{-1}$ caps $\theta \in \mathcal{P}_\delta(\OK)$
+and dividing into $\|E^{\mathrm{red}} 1\|_{L^r(B_R^{|J_{\mathrm{red}}|})} \ge 1 > 0$
+(noting $E^{\mathrm{red}} 1 \equiv 1$ on $\OK^{|J_{\mathrm{red}}|}$), and
+cancelling $R^{|J_{\mathrm{kill}}|/r}$ via~\eqref{eq:moment-red-factor},
+yields~\eqref{eq:moment-collapse-const1}. At $r = d(d+1)$,
+$\frac{1}{2} - \frac{D_{\mathrm{red}}}{d(d+1)} = \frac{S_{\mathrm{kill}}(d,p)}{d(d+1)}$.
+\end{proof}
+
+\begin{remark}
+At the even integer exponent $r = d(d+1)$, qualitative failure of
+$\ell^2 L^{d(d+1)}$-decoupling for $p \le d$ also follows from the
+Freshman's Dream $(a+b)^p = a^p + b^p$ in the function-field Vinogradov
+congruence system (cf.~\cite{LiuWooley2010}), where every $p$-divisible
+equation is redundant. Proposition~\ref{prop:moment-collapse} upgrades
+this to an exact constant-$1$ inequality across all real exponents
+$r \in [1, \infty)$ simultaneously, without exponential-sum bounds or
+even-integer expansion, and sharpens the blow-up exponent from
+$\delta^{-p/(d(d+1))}$ to $\delta^{-S_{\mathrm{kill}}(d,p)/(d(d+1))}$
+whenever $2p \le d$ (e.g., $\delta^{-3/10}$ vs.\ $\delta^{-1/10}$ for
+$(p,d) = (2,4)$).
+\end{remark}
+
+\subsection{Universal $p = 2, d = 2$ and Full-Rank $p \le d$ Analytic-Curve Collapse}
+
+\begin{proposition}\label{prop:char2-universal-collapse}
+Let $\gamma : \OK \to \OK^d$ be a convergent analytic curve.
+\begin{enumerate}
+  \item[\textup{(i)}] Suppose $p = 2$, $d = 2$, and $\gamma$ is non-constant.
+    Then $\gamma$ fails canonical $\ell^2 L^r$-decoupling at scale
+    $\delta = q^{-N}$ on $B_{\delta^{-2}}^2$ for every $r > 2$:
+    \begin{itemize}
+      \item If $\HS{1}\gamma \not\equiv 0$, pick any $s_0 \in \OK$ with
+        $v_t(\HS{1}\gamma(s_0)) = c_0 < \infty$; then for all $M$ with
+        $L = 2M \ge 2c_0 + 2$ (i.e.\ $M \ge c_0 + 1$), $N = 3M$, $R = q^{6M}$, and
+        $I = s_0 + t^L \OK$,
+        \[
+          \frac{\|E_{\gamma,I} 1\|_{L^r(B_R^2)}}%
+               {\bigl(\sum_{\theta \subset I}
+                 \|E_{\gamma,\theta} 1\|_{L^r(B_R^2)}^2\bigr)^{1/2}}
+          \;\ge\; \delta^{-\frac{1}{3}\left(\frac{1}{2} - \frac{1}{r}\right)}
+        \]
+        with exact constant $1$ (at $r = 6$: $\delta^{-1/9}$).
+      \item If $\HS{1}\gamma \equiv 0$, factor out the unique maximal
+        power $2^k$ ($k \ge 1$) so that $\gamma(s) = \tilde{\gamma}(s^{2^k})$
+        with $\HS{1}\tilde{\gamma} \not\equiv 0$. Then the $\ell^2 L^r$
+        ratio is at least $\gtrsim_{s_0} \delta^{-\frac{1}{2}(\frac{1}{2}-\frac{1}{r})}$
+        along even scales $N = 2M \ge 2(c_0 + 1)$ when $k = 1$ (exact
+        constant $1$, giving $\delta^{-1/6}$ at $r = 6$, when
+        $v_t(\HS{1}\tilde{\gamma}(s_0^2)) = 0$), and at least
+        $q^{-1/2}\delta^{-\frac{1}{2}(1 - 2^{1-k})}$ for all $N \ge 1$
+        when $k \ge 2$ (exact constant $1$, $\ge \delta^{-1/4}$, whenever
+        $2^{k-1} \mid N$).
+    \end{itemize}
+  \item[\textup{(ii)}] Suppose $p \le d$ and at some $s_0 \in \OK$ the
+    non-Frobenius jet matrix $M_{\mathrm{red}}(s_0) = [\HS{m}\gamma(s_0)]_{m \in J_{\mathrm{red}}}$
+    has full column rank $|J_{\mathrm{red}}|$ with maximal Smith Normal
+    Form invariant-factor valuation $c_0 \ge 0$. Then for every $M$ with
+    $L = dM \ge 2c_0 + 2$ (automatic for $M \ge c_0 + 1$), $N = (d+1)M$,
+    $R = q^{dN}$, and $I = s_0 + t^L \OK$,
+    \[
+      \frac{\|E_{\gamma,I} 1\|_{L^{d(d+1)}(B_R^d)}}%
+           {\bigl(\sum_{\theta \subset I}
+             \|E_{\gamma,\theta} 1\|_{L^{d(d+1)}(B_R^d)}^2\bigr)^{1/2}}
+      \;\ge\; \delta^{-\frac{S_{\mathrm{kill}}(d,p)}{d(d+1)^2}}
+    \]
+    with exact constant $1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We first prove (ii) and Case 1 of (i) together. Suppose $p \le d$ and
+$M_{\mathrm{red}}(s_0)$ has full rank $|J_{\mathrm{red}}|$ with Smith
+Normal Form defect $c_0 \ge 0$ (when $p = d = 2$, $J_{\mathrm{red}} = \{1\}$
+and $c_0 = v_t(\HS{1}\gamma(s_0))$). By Smith Normal Form over the PID
+$\OK$, there exists $U \in \GL_d(\OK)$ such that
+$U M_{\mathrm{red}}(s_0) = \mathrm{diag}(t^{a_m})_{m \in J_{\mathrm{red}}}$
+stacked above zero rows, with $0 \le a_m \le c_0$. Passing to the
+unimodular coordinates $y = (U^\top)^{-1} x \in B_R^d$, we have
+$x \cdot \HS{m}\gamma(s_0) = t^{a_m} y_m$ for $m \in J_{\mathrm{red}}$,
+while for each $j = m p^\ell \in J_{\mathrm{kill}}$,
+$x \cdot \HS{j}\gamma(s_0) = \lambda_j(y)$ is a $K$-linear functional
+with $\|\lambda_j\| \le 1$ on $B_R^d$.
+
+Set $L = dM \ge 2c_0 + 2$, $N = (d+1)M$, $R = q^{dN} = q^{d(d+1)M}$, and
+$I = s_0 + t^L \OK$. For any $s = s_0 + t^L u \in I$ ($u \in \OK$) and
+$x \in B_R^d$, every Hasse--Schmidt term of order $n \ge d+1$ satisfies
+$|x \cdot \HS{n}\gamma(s_0) t^{nL}| \le q^{d(d+1)M - (d+1)dM} = 1$, so it
+vanishes identically inside $\psi(\cdot)$. Applying
+Lemma~\ref{lem:cartier-val} to every $n = m p^\ell \in J_{\mathrm{kill}}$
+yields, for all $u \in \OK$,
+\[
+  \psi\bigl(x \cdot (\gamma(s_0 + t^L u) - \gamma(s_0))\bigr)
+  = \psi\!\left(\sum_{m \in J_{\mathrm{red}}}
+      t^{mL + a_m}\bigl(y_m + T_m(y_{\mathrm{red}}, y_{\mathrm{kill}})\bigr)\, u^m\right),
+\]
+where
+\[
+  T_m(y_{\mathrm{red}}, y_{\mathrm{kill}})
+  := t^{-mL - a_m} \sum_{\substack{\ell \ge 1 \\ m p^\ell \le d}}
+       \Cart^\ell\bigl(\lambda_{m p^\ell}(y)\, t^{m p^\ell L}\bigr).
+\]
+For each fixed $y_{\mathrm{kill}} \in B_R^{|J_{\mathrm{kill}}|}$, write
+$T_m(y_{\mathrm{red}}, y_{\mathrm{kill}}) = T_m(y_{\mathrm{red}}, 0) + b_m(y_{\mathrm{kill}})$.
+Since $|t^{-a_m}| \le q^{c_0}$ and $\|\lambda_{m p^\ell}\| \le 1$, the
+homogeneous part $y_{\mathrm{red}} \mapsto T(y_{\mathrm{red}}, 0)$ satisfies
+the exact hypotheses of Lemma~\ref{lem:nilpotent-quotient} with outer
+multipliers $b_{m,\ell} = t^{-a_m}$ and floor $e = 2c_0 + 2$:
+$T(\cdot, 0)$ preserves $B_{q^e}^{|J_{\mathrm{red}}|}$ and induces a
+strictly nilpotent endomorphism $\overline{T}$ on the finite $\F_p$-vector
+space $V = (B_R / B_{q^e})^{|J_{\mathrm{red}}|}$, so
+$\mathrm{Id}_V + \overline{T}$ is an exact bijection of $V$. Moreover,
+$b_m(y_{\mathrm{kill}}) \in B_R$ because
+$v_t(\lambda_{m p^\ell}(0, y_{\mathrm{kill}}) t^{m p^\ell L}) \ge m p^\ell L - dN$
+implies $v_t(b_m) \ge -a_m - \lceil dN/p^\ell \rceil \ge -c_0 - \lceil dN/2 \rceil \ge -dN$
+(since $2c_0 + 2 \le dM$ and $dN = d(d+1)M$). Since $L \ge e = 2c_0 + 2$, we have
+$t^{mL + a_m} B_{q^e} \subseteq \OK$ for every $m \in J_{\mathrm{red}}$,
+so the integrand depends only on the coset of $y_{\mathrm{red}}$ in $V$.
+Therefore $y_{\mathrm{red}} \mapsto y_{\mathrm{red}} + T(y_{\mathrm{red}}, y_{\mathrm{kill}})$
+preserves the $L^r(B_R^{|J_{\mathrm{red}}|})$ norm of BOTH $E_{\gamma,I} 1$
+and every sub-cap $E_{\gamma,\theta} 1$ ($\theta = s_0 + t^L(u_1 + t^M \OK) \subset I$)
+with constant $1$. Changing variables to $z_m := t^{mL + a_m} y_m$
+($m \in J_{\mathrm{red}}$) maps $B_R^{|J_{\mathrm{red}}|}$ bijectively onto
+the anisotropic box $\Omega_{\mathrm{aniso}} := \prod_{m \in J_{\mathrm{red}}} B_{R_m}$,
+where $R_m := R q^{-mL - a_m} = q^{dN - mL - a_m}$, pulling out the identical
+Jacobian factor $q^{\sum_{m \in J_{\mathrm{red}}}(mL + a_m)/r}$ (and
+$R^{|J_{\mathrm{kill}}|/r}$) from BOTH $\|E_{\gamma,I} 1\|_{L^r(B_R^d)}$
+and every $\|E_{\gamma,\theta} 1\|_{L^r(B_R^d)}$. On each sub-cap
+$\theta = s_0 + t^L(u_1 + t^M \OK)$, writing $u = u_1 + t^M v$ produces the
+strictly upper-triangular Cartier shear $z_m \mapsto z_m + H_m^{\mathrm{aniso}}(z)$
+of Proposition~\ref{prop:moment-collapse} (at scale $q^{-M}$). We verify
+that $H_m^{\mathrm{aniso}}(\Omega_{\mathrm{aniso}}) \subseteq B_{R_m}$ for
+every $m \in J_{\mathrm{red}}$: for each linear term $m' > m$, since
+$L = dM \ge 2c_0 + 2 > c_0 \ge a_m - a_{m'}$, we have
+$m'L + a_{m'} \ge mL + a_m$ and hence $B_{R_{m'}} \subseteq B_{R_m}$; for
+each Cartier term $m' \ge m p^\ell$ ($\ell \ge 1$, $m p^\ell \le d$, so
+$m \le d/2$), every $z_{m'} \in B_{R_{m'}}$ satisfies
+$v_t(t^{-mM}\Cart^\ell(c z_{m'} t^{m p^\ell M})) \ge -\lceil dN / p^\ell \rceil$,
+and because $L = dM \ge 2c_0 + 2$ implies
+\[
+  dN - mL - a_m - \left\lceil \frac{dN}{p^\ell} \right\rceil
+  \ge d(d+1)M - \frac{d^2 M}{2} - c_0 - \frac{d(d+1)M + 1}{2}
+  = \frac{dM - 1}{2} - c_0
+  \ge \frac{1}{2} > 0,
+\]
+each Cartier term also lies in $B_{R_m}$. By
+Lemma~\ref{lem:triangular-bijection}, $z \mapsto (z_m + H_m^{\mathrm{aniso}}(z))$
+preserves Haar measure on $\Omega_{\mathrm{aniso}}$, and scaling
+$z_m \mapsto t^{mM} z_m$ maps $\Omega_{\mathrm{aniso}}$ into
+$\prod_{m \in J_{\mathrm{red}}} B_{R_m q^{-mM}} \subseteq \Omega_{\mathrm{aniso}}$
+with Jacobian $q^{-D_{\mathrm{red}} M}$. Cancelling the common Jacobian
+factors and $\|E^{\mathrm{red}} 1\|_{L^r(\Omega_{\mathrm{aniso}})} > 0$
+yields the exact constant-$1$ inequality
+\[
+  \frac{\|E_{\gamma,I} 1\|_{L^r(B_R^d)}}%
+       {\bigl(\sum_{\theta \subset I}
+         \|E_{\gamma,\theta} 1\|_{L^r(B_R^d)}^2\bigr)^{1/2}}
+  \;\ge\; q^{M\left(\frac{1}{2} - \frac{D_{\mathrm{red}}}{r}\right)}
+  \;=\; \delta^{-\frac{1}{d+1}\left(\frac{1}{2} - \frac{D_{\mathrm{red}}}{r}\right)}.
+\]
+Specializing to $d = 2, p = 2$ ($D_{\mathrm{red}} = 1$) yields Case 1 of
+(i), and setting $r = d(d+1)$ yields (ii).
+
+It remains to prove Case 2 of (i): $p = 2, d = 2$, and $\HS{1}\gamma \equiv 0$.
+In characteristic $2$, $\HS{1} f \equiv 0$ holds if and only if every odd
+power-series coefficient of $f$ vanishes, i.e., $f(s) = f_1(s^2)$. Since
+$\gamma$ is non-constant, some coefficient $c_n \neq 0$ ($n \ge 1$), so
+there is a unique maximal integer $k \ge 1$ such that
+$\gamma(s) = \tilde{\gamma}(s^{2^k})$ with $\tilde{\gamma} : \OK \to \OK^2$
+convergent analytic and $\HS{1}\tilde{\gamma} \not\equiv 0$.
+\begin{itemize}
+  \item If $k \ge 2$, choose $L := \lceil 2N / 2^k \rceil \le N$ and
+    $I := s_0 + t^L \OK$. For every $s = s_0 + t^L u \in I$,
+    $s^{2^k} - s_0^{2^k} = t^{2^k L} u^{2^k} \in t^{2N}\OK$, so
+    $\gamma(s) - \gamma(s_0) \in t^{2N}\OK^2$ and hence
+    $\psi(x \cdot (\gamma(s) - \gamma(s_0))) \equiv 1$ on all of $B_R^2$
+    ($R = q^{2N}$). Thus $|E_{\gamma,I} 1| = q^{-L}\mathbf{1}_{B_R^2}$ and
+    $|E_{\gamma,\theta} 1| = q^{-N}\mathbf{1}_{B_R^2}$ for each of the
+    $q^{N-L}$ caps $\theta \subset I$, giving exact ratio
+    $q^{(N-L)/2} \ge q^{-1/2}\,\delta^{-\frac{1}{2}(1 - 2^{1-k})}$
+    (since $L = \lceil N \cdot 2^{1-k} \rceil < N \cdot 2^{1-k} + 1$,
+    with exact constant $1$ and $\ge \delta^{-1/4}$ whenever $2^{k-1} \mid N$).
+  \item If $k = 1$, because $\HS{1}\tilde{\gamma} \not\equiv 0$ is a
+    non-zero convergent power series on $\OK$, it has only finitely many
+    zeros in $\OK$ by Weierstrass preparation whereas $\mathcal{O}_{K^2} = \{s^2 : s \in \OK\}$
+    is infinite; hence we may pick $s_0 \in \OK$ with
+    $v_t(\HS{1}\tilde{\gamma}(s_0^2)) = c_0 < \infty$,
+    and set $N = 2M$, $L = M$ ($M \ge c_0 + 1$), $R = q^{4M}$, and
+    $I = s_0 + t^M \OK$. For $s = s_0 + t^M u \in I$,
+    $s^2 - s_0^2 = t^{2M} u^2$, so all $n \ge 2$ terms of $\tilde{\gamma}$
+    have factor $t^{4M}$ and vanish in $\psi(x \cdot \cdot)$ on $B_R^2$.
+    By Lemma~\ref{lem:cartier-val},
+    $|E_{\gamma,I} 1(x)| = q^{-M} \mathbf{1}_{|\Cart(x \cdot \HS{1}\tilde{\gamma}(s_0^2) t^{2M})| \le 1}$.
+    Assuming $c_0 = 0$ (general $c_0$ changes the measure by at most $q^{O(c_0)}$),
+    let $y_1 = x \cdot \HS{1}\tilde{\gamma}(s_0^2) \in B_R = t^{-4M}\OK$; then
+    $y_1 t^{2M} \in t^{-2M}\OK$, and $\Cart(y_1 t^{2M}) \in \OK$ holds if and
+    only if all $M$ odd-indexed coefficients $(y_1 t^{2M})_{-1 - 2j}$ ($0 \le j < M$)
+    vanish, while all $M$ even-indexed coefficients $(y_1 t^{2M})_{-2 - 2j}$
+    and all $2M$ nonnegative-index coefficients are free! Hence the support
+    of $E_{\gamma,I} 1$ in $B_R^2$ has exact measure $q^{4M} \cdot q^{3M} = q^{7M}$,
+    giving $\|E_{\gamma,I} 1\|_{L^r(B_R^2)} = q^{M(-1 + 7/r)}$.
+    Meanwhile, on each of the $q^M$ caps $\theta = s_1 + t^{2M}\OK \subset I$,
+    $t^{4M} v^2$ vanishes on $B_R^2$, so $|E_{\gamma,\theta} 1| = q^{-2M}\mathbf{1}_{B_R^2}$
+    and $\|E_{\gamma,\theta} 1\|_{L^r(B_R^2)} = q^{M(-2 + 8/r)}$.
+    Summing in $\ell^2$ over $q^M$ caps gives exact ratio
+    $q^{M(1/2 - 1/r)} = \delta^{-\frac{1}{2}(\frac{1}{2} - \frac{1}{r})}$
+    (at $r = 6$: $\delta^{-1/6}$). \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Exact $p > d$ Hasse--Schmidt Wronskian Dichotomy}
+
+\begin{proposition}\label{prop:wronskian-iff}
+Let $p > d \ge 2$ and let $\gamma : \OK \to \OK^d$ be a convergent
+analytic curve.
+\begin{enumerate}
+  \item[\textup{(i)}] \textbf{Cartier-shear invariance:} Adding any
+    convergent $\F_p$-additive perturbation
+    $A(\gamma_i(s)) = \sum_{k \ge 1} c_k \gamma_i(s)^{p^k}$ ($c_k \in \OK$, $|c_k| \to 0$)
+    to a distinct coordinate $\gamma_j$ ($j \neq i$) induces an exact
+    $L^r(B_R^d)$-isometry on $E_\gamma$ and leaves
+    $\WHS(\gamma)(s) = \det(\HS{1}\gamma(s), \dots, \HS{d}\gamma(s))$
+    identically unchanged.
+  \item[\textup{(ii)}] \textbf{Sufficiency:} If
+    $\inf_{s \in \OK} |\WHS(\gamma)(s)| \ge q^{-c_0} > 0$, then $\gamma$
+    satisfies uniform canonical $\ell^2 L^{d(d+1)}$-decoupling on $\OK$:
+    $\Dec_{\ell^2 L^{d(d+1)}}(\delta, \gamma) \le C_{\gamma,\varepsilon}\delta^{-\varepsilon}$
+    for every $\varepsilon > 0$ and $\delta = q^{-N}$.
+  \item[\textup{(iii)}] \textbf{Necessity:} Suppose the $(d-1)$-osculating
+    frame $(\HS{1}\gamma(s), \dots, \HS{d-1}\gamma(s))$ has rank $d-1$
+    everywhere on $\OK$ (in particular, any immersed curve when $d = 2$).
+    If $\WHS(\gamma)(s_0) = 0$ for some $s_0 \in \OK$, then canonical
+    $\ell^2 L^{d(d+1)}$-decoupling fails for $\gamma$ with polynomial
+    blow-up at least $\gtrsim_{\varepsilon, s_0} \delta^{-\frac{1}{(d+1)^2} + \varepsilon}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (i), by Lemma~\ref{lem:cartier-val} and Lemma~\ref{lem:triangular-bijection},
+the triangular shear shifting $x_i$ by $\sum_{k \ge 1} \Cart^k(c_k x_j)$
+preserves $B_R^d$ and induces an exact $L^r(B_R^d)$-isometry. For the
+Wronskian, the power-series coefficient of $s^m$ in $\HS{n}(f^{p^k})$ is
+$\binom{m+n}{n} [s^{m+n}](f^{p^k})$. Since $[s^{m+n}](f^{p^k}) = 0$ unless
+$p^k \mid (m+n)$, in which case $p \mid (m+n)$ and $1 \le n \le d < p$
+force $p \mid \binom{m+n}{n}$ by Lucas's theorem (formalized in
+\texttt{HasseWronskian.lean}), we have $\HS{n}(f^{p^k}) \equiv 0$ for all
+$1 \le n \le d < p$, so the entire Wronskian matrix is unchanged.
+
+For (ii), set $M_\gamma(s) := [\HS{1}\gamma(s), \dots, \HS{d}\gamma(s)] \in M_{d \times d}(\OK)$.
+Since $|\det M_\gamma(s)| \ge q^{-c_0}$ and $M_\gamma$ is Lipschitz on
+$\OK$, there exists $N_0 = c_0 + 1$ such that partitioning $\OK$ into
+$q^{N_0}$ balls $B_0 = s_{B_0} + t^{N_0}\OK$ ensures
+$M_\gamma(s_{B_0})^{-1} M_\gamma(s) \in \GL_d(\OK)$ for all $s \in B_0$.
+Paying the top-scale triangle-inequality factor $q^{N_0/2}$ once (so
+$c_0$ never compounds across scales), it suffices to bound the decoupling
+constant $\mathcal{D}(\delta)$ uniformly over all curves $\tilde{\gamma}$
+with $M_{\tilde{\gamma}}(s) \in \GL_d(\OK)$ and $\|\HS{d+1}\tilde{\gamma}\|_\infty \le 1$.
+For any $\delta = q^{-N}$, set $\rho := q^{-\lceil \frac{d}{d+1} N \rceil}$
+(so $\rho^{d+1} \le \delta^d$). On every $\rho$-ball $J = s_J + \rho \OK$,
+substitute $s = s_J + \rho u$ ($u \in \OK$) in $E_{\tilde{\gamma}, J} g(x)$
+for $x \in B_{\delta^{-d}}^d$. By the $(d+1)$-st order Hasse--Schmidt
+Taylor expansion,
+\[
+  x \cdot \bigl(\tilde{\gamma}(s_J + \rho u) - \tilde{\gamma}(s_J)\bigr)
+  = \sum_{j=1}^d \xi_j u^j + x \cdot R_J(u),
+\]
+where $\xi := \mathrm{diag}(\rho, \dots, \rho^d) M_{\tilde{\gamma}}(s_J)^\top x$
+and $|x \cdot R_J(u)| \le \|x\|_\infty\,\rho^{d+1} \le \delta^{-d}\rho^{d+1} \le 1$.
+Because $\psi$ has conductor $\OK$, $\psi(x \cdot R_J(u)) = 1$ identically
+for all $u \in \OK$ and $x \in B_{\delta^{-d}}^d$. Setting
+$\tilde{g}(u) := g(s_J + \rho u)$, we obtain the exact pointwise identities
+$|E_{\tilde{\gamma}, J} g(x)| = \rho\,|E_{\gamma_{\mathrm{mom}}} \tilde{g}(\xi)|$
+and $|E_{\tilde{\gamma}, \theta} g(x)| = \rho\,|E_{\gamma_{\mathrm{mom}}, \tilde{\theta}} \tilde{g}(\xi)|$
+for every sub-cap $\theta = s_J + \rho\tilde{\theta} \subset J$ ($\tilde{\theta}$
+of radius $\delta/\rho$). As $x$ ranges over $B_{\delta^{-d}}^d$, $\xi$
+ranges bijectively (with constant Jacobian $\rho^{d(d+1)/2}$) over the
+anisotropic ultrametric box $\Omega_J := \prod_{j=1}^d B_{\rho^j \delta^{-d}}$.
+Since $\rho \le 1$ gives $\rho^j \delta^{-d} \ge \rho^d \delta^{-d} = (\delta/\rho)^{-d}$
+for every $1 \le j \le d$, $\Omega_J$ partitions exactly into disjoint
+translates $\Omega_J = \bigsqcup_\alpha B_\alpha$ of $B_{(\delta/\rho)^{-d}}^d$
+($B_\alpha = c_\alpha + B_{(\delta/\rho)^{-d}}^d$). On each translate
+$B_\alpha$, absorbing the modulation $e_{c_\alpha}(u) := \psi(c_\alpha \cdot \gamma_{\mathrm{mom}}(u))$
+into $\tilde{g}$ and applying Proposition~\ref{prop:moment-decoupling-tamely}
+at scale $\delta/\rho$ yields
+\[
+  \|E_{\gamma_{\mathrm{mom}}} \tilde{g}\|_{L^r(B_\alpha)}^r
+  \le \bigl(C_{d,q,\varepsilon}(\delta/\rho)^{-\varepsilon}\bigr)^r
+      \left(\sum_{\tilde{\theta}} \|E_{\gamma_{\mathrm{mom}}, \tilde{\theta}} \tilde{g}\|_{L^r(B_\alpha)}^2\right)^{r/2}
+\]
+($r = d(d+1) \ge 2$). Summing over $\alpha$, applying Minkowski's
+inequality in $\ell^{r/2}$ ($r/2 \ge 1$), and changing variables back
+from $\xi \in \Omega_J$ to $x \in B_{\delta^{-d}}^d$ cancels both $\rho$
+and the Jacobian identically, giving
+$\|E_{\tilde{\gamma}, J} g\|_{L^r(B_{\delta^{-d}}^d)} \le C_{d,q,\varepsilon}(\delta/\rho)^{-\varepsilon}(\sum_{\theta \subset J} \|E_{\tilde{\gamma}, \theta} g\|_{L^r(B_{\delta^{-d}}^d)}^2)^{1/2}$.
+Decoupling $\OK$ into $\rho$-balls costs $\mathcal{D}(\rho)$, so
+$\mathcal{D}(\delta) \le C_{d,q,\varepsilon} (\delta/\rho)^{-\varepsilon} \mathcal{D}(\rho)$.
+Iterating $\delta \mapsto \delta^{d/(d+1)}$ for $O(\log\log \delta^{-1})$
+steps yields $\mathcal{D}(\delta) \le C_{\gamma,\varepsilon}\delta^{-\varepsilon}$
+(cf.~\cite{PramanikSeeger2007}).
+
+For (iii), suppose $\WHS(\gamma)(s_0) = 0$. Pick a primitive unit vector
+$w_0 \in \OK^d$ ($|w_0| = 1$) satisfying $w_0 \cdot \HS{n}\gamma(s_0) = 0$
+for all $1 \le n \le d$, and complete $w_0$ to a unimodular basis
+$(w_0, e_2, \dots, e_d) \in \GL_d(\OK)$. Write
+$x = y_0 w_0 + \sum_{j=2}^d y_j e_j$ ($y_0 \in B_R$, $\tilde{y} \in B_R^{d-1}$),
+and let $\tilde{v}_k \in \OK^{d-1}$ be the projection of $\HS{k}\gamma(s_0)$
+onto $\Span(e_2, \dots, e_d)$. Take $L = dM$, $N = (d+1)M$,
+$R = q^{dN} = q^{d(d+1)M}$, and $I = s_0 + t^L \OK$.
+
+\emph{Step 1 (Smith Normal Form lower bound on $\|E_{\gamma,I} 1\|_{L^r(B_R^d)}$).}
+Consider the $\OK$-submodule
+$\Lambda_I := \sum_{k=1}^d \OK (\tilde{v}_k t^{kL}) \subseteq \OK^{d-1}$,
+and let $a_1 \le a_2 \le \dots \le a_{d-1}$ ($a_j \in \Z_{\ge 0} \cup \{\infty\}$)
+be its Smith Normal Form invariant-factor valuations. For every
+$1 \le j \le d-1$, the image of $\Lambda_I$ in $\OK^{d-1} / t^{jL}\OK^{d-1}$
+is generated by the first $j - 1$ elements $\tilde{v}_1 t^L, \dots, \tilde{v}_{j-1} t^{(j-1)L}$,
+so it cannot require $j$ generators; hence $a_j \ge jL$ for every
+$1 \le j \le d-1$. Since $jL \le (d-1)dM < d(d+1)M = dN$, we have
+$\min(a_j, dN) \ge jL$ for all $1 \le j \le d-1$. On the dual lattice box
+$\Omega_I := \{x \in B_R^d : |y_0| \le R,\; |\tilde{y} \cdot z| \le 1\;\forall z \in \Lambda_I\}$,
+every term $n \ge d+1$ already satisfies $|x \cdot \HS{n}\gamma(s_0) t^{nL}| \le 1$,
+so $E_{\gamma,I} 1(x) = q^{-L}$ identically on $\Omega_I$. By exact
+$\OK$-lattice duality,
+\[
+  \mu(\Omega_I) = R \prod_{j=1}^{d-1} q^{\min(a_j, dN)}
+  \ge R \cdot q^{\sum_{j=1}^{d-1} jL}
+  = R \cdot q^{\frac{d(d-1)}{2} L},
+\]
+and therefore for $r = d(d+1)$,
+\begin{equation}\label{eq:nec-lhs}
+  \|E_{\gamma,I} 1\|_{L^r(B_R^d)}
+  \ge R^{1/r}\, q^{-L + \frac{d(d-1)}{2r} L}.
+\end{equation}
+
+\emph{Step 2 (Cap upper bound on $\|E_{\gamma,\theta} 1\|_{L^r(B_R^d)}$).}
+Fix any $\delta$-cap $\theta = s_1 + t^N \OK \subset I$ ($s_1 \in I$).
+Because $(\HS{1}\gamma(s_0), \dots, \HS{d-1}\gamma(s_0))$ has rank $d-1$,
+there exists $c_1 \ge 0$ such that for all sufficiently large $M$ and all
+$s_1 \in I$, the $(d-1) \times (d-1)$ matrix
+$B(s_1) := [\tilde{v}_1(s_1), \dots, \tilde{v}_{d-1}(s_1)]$ has
+$|\det B(s_1)| = q^{-c_1}$ (independent of $s_1 \in I$ and $M$). For
+$s = s_1 + t^N v \in \theta$ ($v \in \OK$), every term of order $n \ge d$
+has factor $t^{nN}$, so $|x \cdot \HS{n}\gamma(s_1) t^{nN}| \le q^{dN - nN} \le 1$
+and vanishes identically in $\psi(\cdot)$ on $B_R^d$! Moreover,
+$|w_0 \cdot \HS{k}\gamma(s_1) t^{kN}| \le q^{-(d+1-k)L - kN} = q^{-(d+1)dM - kM} \le R^{-1}$
+for every $1 \le k \le d-1$ (since $w_0 \cdot \HS{n}\gamma(s_0) = 0$ for
+$n \le d$ implies $w_0 \cdot \HS{k}\gamma(s_1) = O(t^{(d+1-k)L})$!), so
+$E_{\gamma,\theta} 1$ is completely independent of $y_0 \in B_R$ and
+depends only on the $(d-1)$ linear forms
+$z_k = t^{kN} (\tilde{y} \cdot \tilde{v}_k(s_1))$ ($1 \le k \le d-1$).
+Changing variables $\tilde{y} \mapsto z$ (Jacobian
+$q^{-c_1} \delta^{d(d-1)/2}$) gives
+\[
+  \|E_{\gamma,\theta} 1\|_{L^r(B_R^d)}^r
+  \le q^{c_1}\, R\, q^{-rN + \frac{d(d-1)}{2} N}
+      \int_{B_R^{d-1}} |E_{\gamma_{d-1}} 1(z)|^r\,dz,
+\]
+where $\gamma_{d-1}(v) = (v, v^2, \dots, v^{d-1})$ is the $(d-1)$-dimensional
+moment curve. Since $|E_{\gamma_{d-1}} 1(z)| \le 1$ pointwise and
+$r = d(d+1) > r_{d-1} := (d-1)d$, we bound
+\[
+  \int_{B_R^{d-1}} |E_{\gamma_{d-1}} 1(z)|^r\,dz
+  \le \int_{B_R^{d-1}} |E_{\gamma_{d-1}} 1(z)|^{(d-1)d}\,dz.
+\]
+Since $p > d > d-1$, enlarge $B_R^{d-1}$ to $B_{\widetilde{R}}^{d-1}$
+with $\widetilde{R} := q^{(d-1)\lceil dN/(d-1) \rceil} \le q^{d-2} R$ and
+set $\eta := \widetilde{R}^{-1/(d-1)}$. Applying
+Proposition~\ref{prop:moment-decoupling-tamely} to $\gamma_{d-1}$ at
+scale $\eta$ decouples $\|E_{\gamma_{d-1}} 1\|_{L^{(d-1)d}(B_{\widetilde{R}}^{d-1})}$
+with loss $C_{d,q,\varepsilon}\eta^{-\varepsilon}$: on each of the
+$\eta^{-1}$ caps $\tau \in \mathcal{P}_\eta(\OK)$, $|E_{\gamma_{d-1},\tau} 1|$
+equals $\eta$ on a dual box of Haar measure $\prod_{k=1}^{d-1} \eta^{-k} = \eta^{-d(d-1)/2}$,
+so $\|E_{\gamma_{d-1},\tau} 1\|_{L^{(d-1)d}(B_{\widetilde{R}}^{d-1})} = \eta \cdot \eta^{-1/2} = \eta^{1/2}$
+and the $\ell^2$ sum over $\eta^{-1}$ caps equals $1$. Thus
+$\|E_{\gamma_{d-1}} 1\|_{L^{(d-1)d}(B_R^{d-1})} \lesssim_\varepsilon R^\varepsilon$,
+and hence for every $\theta \subset I$,
+\begin{equation}\label{eq:nec-rhs}
+  \|E_{\gamma,\theta} 1\|_{L^r(B_R^d)}
+  \lesssim_{\varepsilon, s_0} \delta^{-\varepsilon}\,
+    R^{1/r}\, q^{-N + \frac{d(d-1)}{2r} N}.
+\end{equation}
+Summing squares of~\eqref{eq:nec-rhs} over all $q^{N-L} = q^M$ caps
+$\theta \subset I$ and dividing into~\eqref{eq:nec-lhs} gives
+\[
+  \frac{\|E_{\gamma,I} 1\|_{L^r(B_R^d)}}%
+       {\bigl(\sum_{\theta \subset I}
+         \|E_{\gamma,\theta} 1\|_{L^r(B_R^d)}^2\bigr)^{1/2}}
+  \gtrsim_{\varepsilon, s_0}
+    \delta^{\varepsilon}\, q^{M\left(\frac{1}{2} - \frac{d(d-1)}{2r}\right)}
+  = \delta^{\varepsilon}\, q^{\frac{M}{d+1}}
+  = \delta^{-\frac{1}{(d+1)^2} + \varepsilon},
+\]
+contradicting $\delta^{-\varepsilon}$ decoupling for small $\varepsilon$.
+\end{proof}
+
+\subsection{The Non-Additive Collapse Family $\gamma_{d,p}(s) = (s, \dots, s^{d-1}, s^{p+1})$}
+
+\begin{proposition}\label{prop:gamma-dp-collapse}
+Let $p > d \ge 2$ and $\gamma_{d,p}(s) := (s, s^2, \dots, s^{d-1}, s^{p+1})$
+over $K = \F_q((t))$ ($q = p^f$).
+\begin{enumerate}
+  \item[\textup{(i)}] When $d = 2$ and $p \ge 3$, a convergent analytic
+    function $\phi(s) = \sum_{n \ge 0} c_n s^n$ satisfies
+    $\HS{2}\phi \equiv 0$ if and only if $\phi(s) = F(s^p) + s G(s^p)$
+    for convergent analytic $F, G$. In general ($p > d$),
+    $\WHS(\gamma) \equiv 0$ if and only if $1, \gamma_1, \dots, \gamma_d$
+    are linearly dependent over $K((s^p))$~\cite{BostanDumas2010}.
+  \item[\textup{(ii)}] $\gamma_{d,p}$ is linearly non-degenerate over $K$
+    and $\F_p$-additive-polynomial independent: no nontrivial
+    $\F_p$-additive polynomials $A_1, \dots, A_d$ satisfy
+    $\sum_{j=1}^d A_j(\gamma_{d,p,j}(s)) = c_0$ on $\OK$.
+  \item[\textup{(iii)}] Nevertheless, $\WHS(\gamma_{d,p}) \equiv 0$, and
+    for every $M_0 \ge 1$, setting $L = d M_0$, $N = (p+1) M_0$,
+    $\delta = q^{-N}$, and $R = q^{dN}$, at \emph{every} basepoint
+    $s_0 \in \OK$ the ball $I = s_0 + t^L \OK$ satisfies the exact
+    constant-$1$ collapse
+    \begin{equation}\label{eq:gamma-dp-blowup}
+      \frac{\|E_{\gamma_{d,p},I} 1\|_{L^r(B_R^d)}}%
+           {\bigl(\sum_{\theta \subset I}
+             \|E_{\gamma_{d,p},\theta} 1\|_{L^r(B_R^d)}^2\bigr)^{1/2}}
+      \;\ge\; \delta^{-\frac{p+1-d}{p+1}\left(\frac{1}{2} - \frac{d(d-1)}{2r}\right)}
+      \xrightarrow{\;r = d(d+1)\;}
+      \delta^{-\frac{p+1-d}{(p+1)(d+1)}}.
+    \end{equation}
+    In particular, for $d = 2, p = 3$, $\gamma_{2,3}(s) = (s, s^4)$
+    violates $\ell^2 L^6$-decoupling at every $s_0 \in \OK$ by the exact
+    factor $\delta^{-1/6} = R^{1/12}$; and for $d = 2, p \ge 3$, every
+    graph $(s, F(s^p) + s G(s^p))$ violates $\ell^2 L^6$-decoupling by
+    exact constant-$1$ factor $\delta^{-\frac{p-1}{3(p+1)}}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (i), $[s^m]\HS{2}\phi = \binom{m+2}{2} c_{m+2}$. For odd prime $p$,
+$2\binom{m+2}{2} = (m+2)(m+1)$ vanishes modulo $p$ if and only if
+$m + 2 \equiv 0$ or $1 \pmod p$, leaving precisely the indices $pk$ and
+$pk + 1$, i.e., $\phi(s) = F(s^p) + s G(s^p)$.
+
+For (ii), suppose $\sum_{j=1}^d \sum_{k=0}^{K-1} c_{j,k} (\gamma_{d,p,j}(s))^{p^k} = c_0$
+identically in $\OK[[s]]$. The exponents occurring are $e_j p^k$ where
+$(e_1, \dots, e_d) = (1, 2, \dots, d-1, p+1)$. Since $p > d$, none of
+$e_1, \dots, e_d$ is divisible by $p$, and they are pairwise distinct
+($1 < 2 < \dots < d-1 < p+1$). By uniqueness of factorization into
+$p$-free part and $p$-power, all exponents $e_j p^k \ge 1$ are pairwise
+distinct, forcing $c_{j,k} = 0$ for all $j, k$ (formalized in
+\texttt{HasseWronskian.lean}).
+
+For (iii), in characteristic $p$,
+$(s_0 + h)^{p+1} = (s_0 + h)^p (s_0 + h) = (s_0^p + h^p)(s_0 + h) = s_0^{p+1} + s_0^p h + s_0 h^p + h^{p+1}$,
+so $\HS{k}(s^{p+1}) \equiv 0$ for all $2 \le k \le p - 1$ (in particular
+for $k = d$, making the $d$-th column of the Wronskian matrix identically
+zero, hence $\WHS(\gamma_{d,p}) \equiv 0$). Fix any $s_0 \in \OK$ and set
+$L = d M_0$, $N = (p+1) M_0$, $R = q^{dN} = q^{d(p+1)M_0}$, and
+$I = s_0 + t^L \OK$. For $s = s_0 + t^L u \in I$ ($u \in \OK$) and
+$x \in B_R^d$:
+\[
+  (s_0 + t^L u)^{p+1} - s_0^{p+1}
+  = s_0^p t^L u + s_0 t^{pL} u^p + t^{(p+1)L} u^{p+1}.
+\]
+Because $(p+1)L = d(p+1)M_0 = dN$, the term $x_d t^{(p+1)L} u^{p+1}$ lies
+in $\OK$ and vanishes identically inside $\psi(\cdot)$ on $B_R^d$.
+Applying the Cartier shear $\psi(x_d s_0 t^{pL} u^p) = \psi(\Cart(x_d s_0 t^{pL}) u)$
+(Lemma~\ref{lem:cartier-val}) gives
+\[
+  |E_{\gamma_{d,p},I} 1(x)|
+  = q^{-L} \left|\int_{\OK} \psi\!\left(
+      \bigl(x_1 t^L + x_d s_0^p t^L + \Cart(x_d s_0 t^{pL})\bigr) u
+      + \sum_{j=2}^{d-1} x_j \bigl((s_0 + t^L u)^j - s_0^j\bigr)
+    \right) du\right|.
+\]
+Checking the shift on $x_1$: $v_t(x_d s_0 t^{pL}) \ge pL - dN = -L$, so
+$v_t(\Cart(x_d s_0 t^{pL})) \ge \lfloor -L/p \rfloor = -\lceil L/p \rceil$,
+and hence $v_t(t^{-L} \Cart(x_d s_0 t^{pL})) \ge -L - \lceil L/p \rceil \ge -dN$
+(since $L + \lceil L/p \rceil \le 2L = 2dM_0 \le (p+1)dM_0 = dN$). Thus
+$x_1 \mapsto x_1 + x_d s_0^p + t^{-L}\Cart(x_d s_0 t^{pL})$ is an exact
+Haar-measure-preserving bijection of $B_R$ for every fixed
+$(x_2, \dots, x_d) \in B_R^{d-1}$ (Lemma~\ref{lem:triangular-bijection})!
+Both $E_{\gamma_{d,p},I} 1$ and every cap $E_{\gamma_{d,p},\theta} 1$
+($\theta \subset I$) therefore become independent of $x_d \in B_R$ and
+reduce identically to the $(d-1)$-dimensional moment curve
+$(u, \dots, u^{d-1})$ at scale $q^{-(N-L)} = q^{-(p+1-d)M_0}$ on
+$\prod_{j=1}^{d-1} B_{R q^{-jL}}$. By exact upper-triangular cap
+invariance and subset comparison (as in Proposition~\ref{prop:moment-collapse}),
+we obtain~\eqref{eq:gamma-dp-blowup} with exact constant $1$. The exact
+same calculation for any $d = 2$ curve $\phi(s) = F(s^p) + s G(s^p)$
+uses $\phi(s_0 + t^L u) - \phi(s_0) \equiv G(s_0^p) t^L u + (F'(s_0^p) + s_0 G'(s_0^p)) t^{pL} u^p \pmod{t^{(p+1)L}}$
+to give exact constant-$1$ ratio $\delta^{-\frac{p-1}{3(p+1)}}$ at $r = 6$.
+\end{proof}
+
+\section{Tame Decoupling, Curved-Cone Decoupling, and Restricted Projections}\label{sec:decoupling-projections}
+
+We now turn to the tame regime $p > d$ (and $p \ge 3$ for cones in
+$K^3$) and prove Theorem~\ref{thm:restricted-projections}, establishing
+the positive-characteristic counterpart of the F\"assler--Orponen
+restricted-projection program~\cite{FasslerOrponen2014} and the
+higher-dimensional Euclidean theory~\cite{GanGuoWang2024}. We first give
+a self-contained positive-characteristic proof of $p > d$ moment-curve
+decoupling (Proposition~\ref{prop:moment-decoupling-tamely}) and deduce
+$p \ge 3$ curved-cone $\ell^2 L^6$ decoupling without $\mathrm{SO}(3)$
+symmetry (Proposition~\ref{prop:curved-cone-wave-env}(i)), together with
+the conditional bridge from $3$D curved-cone wave envelopes
+(Hypothesis~\textup{(WE)}) to fractal small-cap $L^4$ estimates
+(Proposition~\ref{prop:curved-cone-wave-env}(ii)). Combining these with
+isotropy-free dual-frame high-low analysis establishes sharp
+unconditional plane-projection bounds and unconditional/conditional
+line-projection bounds (Proposition~\ref{prop:ultrametric-high-low}),
+while the Frobenius-power subrings $\mathcal{O}_{K^2}, \mathcal{O}_{K^p}$
+and the subfield cube $\mathcal{O}_F^3$ complete the dichotomy
+(Proposition~\ref{prop:proj-obstructions}).
+
+\subsection{Tame $p > d$ Moment-Curve Decoupling}
+
+\begin{proposition}\label{prop:moment-decoupling-tamely}
+Let $K = \F_q((t))$ ($q = p^f$) with prime characteristic $p > d \ge 1$.
+For every $\varepsilon > 0$ and every $\delta = q^{-N}$ ($N \ge 1$), the
+moment curve $\gamma(s) = (s, s^2, \dots, s^d)$ satisfies the sharp
+$\ell^2 L^{d(d+1)}$-decoupling inequality
+\[
+  \|E_\gamma g\|_{L^{d(d+1)}(B_{\delta^{-d}}^d)}
+  \;\le\; C_{d,q,\varepsilon}\,\delta^{-\varepsilon}
+    \left(\sum_{\theta \in \mathcal{P}_\delta(\OK)}
+      \|E_{\gamma,\theta} g\|_{L^{d(d+1)}(B_{\delta^{-d}}^d)}^2\right)^{1/2}
+\]
+for all $g \in L^1(\OK)$.
+\end{proposition}
+
+\begin{proof}
+We argue by induction on $d \ge 1$, adapting the short proof of
+Guo--Li--Yung--Zorin-Kranich~\cite{GuoLiYungZorinKranich2021} to
+$\F_q((t))^d$ ($p > d$, cf.~\cite[Appendix~B]{JohnsrudeLin2024} over
+$\Q_p^d$) with exact ultrametric indicator cutoffs and isotropy-free
+matrix slicing. Set $q_k := k(k+1)$ ($q_0 := 0$). Because $p > d$,
+$1!, \dots, d! \in \F_p^\times \subseteq \OK^\times$, so the normalized
+moment curve $\tilde{\gamma}(s) := (s, s^2/2!, \dots, s^d/d!)$ differs
+from $\gamma$ by a diagonal unimodular matrix in $\GL_d(\OK)$. For any
+ball $I = s_I + \rho\OK \subseteq \OK$ ($\rho \in q^{-\Z_{\ge 0}}$),
+define the anisotropic cap
+\[
+  \mathcal{U}_I
+  := \Bigl\{\tilde{\gamma}(s_I) + \sum_{j=1}^d \lambda_j \tilde{\gamma}^{(j)}(s_I)
+      : |\lambda_j| \le \rho^j\Bigr\},
+\]
+which is independent of $s_I \in I$ by Taylor expansion and $p > d$,
+where $\tilde{\gamma}^{(j)}(s) = j!\,\HS{j}\tilde{\gamma}(s)$. Let
+$\mathcal{D}_d(\delta)$ be the optimal $\ell^2 L^{q_d}(K^d)$-decoupling
+constant over all Schwartz--Bruhat tuples $\{f_I\}_{I \in \mathcal{P}_\delta(\OK)}$
+with $\supp \widehat{f_I} \subseteq \mathcal{U}_I$. Since
+$\mathbf{1}_{B_{\delta^{-d}}^d}$ has Fourier support $B_{\delta^d}^d$
+and $\tilde{\gamma}(I) + B_{\delta^d}^d \subseteq \mathcal{U}_I$,
+$\Dec_\gamma(q_d, \delta, \delta^{-d}) \le \mathcal{D}_d(\delta)$ holds
+identically. The base case $d = 1$ ($q_1 = 2$) gives
+$\mathcal{D}_1(\delta) = 1$ by Plancherel's theorem on $K$.
+
+Assume now that $d \ge 2$ and that $\mathcal{D}_k(\delta) \le C_{k,q,\varepsilon}\delta^{-\varepsilon}$
+holds for all $1 \le k \le d - 1$ and all $\varepsilon > 0$. Note that
+for every $1 \le k \le d - 1$, the dual-side Pramanik--Seeger argument of
+Proposition~\ref{prop:wronskian-iff}(ii) (invoked strictly in lower
+dimension $k < d$, so there is no circularity) upgrades $\mathcal{D}_k$
+to any convergent analytic curve $\zeta : \OK \to \OK^k$ with unimodular
+Hasse--Schmidt Wronskian, yielding
+$\mathcal{D}_k^\zeta(\delta) \le C_{k,q,\varepsilon}\delta^{-\varepsilon}$.
+Note also the trivial stability bound
+$\mathcal{D}_d(\delta) \le (\delta'/\delta)^{1/2}\mathcal{D}_d(\delta')$
+for $\delta < \delta'$ (by triangle inequality and Cauchy--Schwarz).
+
+\emph{Step 1 (Bilinear-to-linear reduction).}
+Let $\mathcal{B}_d(\delta)$ be the optimal symmetric bilinear constant
+such that
+\[
+  \int_{K^d} |f_{I_0}|^{q_d/2}|f_{I_1}|^{q_d/2}
+  \le \mathcal{B}_d(\delta)^{q_d}
+      \left(\sum_{I \subset I_0} \|f_I\|_{q_d}^2\right)^{q_d/4}
+      \left(\sum_{I' \subset I_1} \|f_{I'}\|_{q_d}^2\right)^{q_d/4}
+\]
+for every pair of distinct cosets $I_0, I_1 \in \mathcal{P}_{q^{-1}}(\OK)$.
+Partition $\OK^2 \setminus \Delta = \bigsqcup_{j \ge 1} \mathcal{W}_j$,
+where $\mathcal{W}_j = \{B_{q^{-j}}(x) \times B_{q^{-j}}(y) : |x - y| = q^{-j+1}\}$.
+Expanding $\|\sum_I f_I\|_{q_d} = \|\sum_{I,I'} f_I \overline{f_{I'}}\|_{q_d/2}^{1/2}$
+via the triangle inequality, applying affine parabolic rescaling on each
+$J_0 \times J_1 \in \mathcal{W}_j$ (reducing scale $\delta$ to
+$q^{j-1}\delta$ with separation $q^{-1}$), and bounding the cross-terms
+by AM--GM yields
+\begin{equation}\label{eq:glyzk-whitney}
+  \mathcal{D}_d(\delta)
+  \le q^{1/2}\left(1 + \sum_{j=1}^N \mathcal{B}_d(q^{j-1}\delta)^2\right)^{1/2}.
+\end{equation}
+
+\emph{Step 2 (Asymmetric bilinear decoupling and lower-dimensional slicing).}
+For $0 \le k \le d - 1$ and $s, t \in [0, 1]$ with $\delta^s, \delta^t \in q^{-\Z_{\ge 0}}$,
+let $\mathcal{B}_{d,k,s,t}(\delta)$ be the optimal constant such that
+\[
+  \int_{K^d} |f_{J_1}|^{q_k} |f_{J_2}|^{q_d - q_k}
+  \le \mathcal{B}_{d,k,s,t}(\delta)^{q_d}
+      \left(\sum_{I \subset J_1} \|f_I\|_{q_d}^2\right)^{q_k/2}
+      \left(\sum_{I' \subset J_2} \|f_{I'}\|_{q_d}^2\right)^{(q_d - q_k)/2}
+\]
+for all $J_1 \in \mathcal{P}_{\delta^s}(\OK)$, $J_2 \in \mathcal{P}_{\delta^t}(\OK)$
+lying in distinct $q^{-1}$-cosets. Directly from H\"older's inequality
+and parabolic rescaling (as in~\cite[Lemmas~3.4, 4.1]{GuoLiYungZorinKranich2021}),
+we have:
+\begin{enumerate}
+  \item[\textup{(a)}] $\mathcal{B}_{d,0,s,t}(\delta) = \mathcal{D}_d(\delta^{1-t})$,
+    $\mathcal{B}_{d,k,s,t}(\delta) \le \mathcal{D}_d(\delta^{1-s})^{q_k/q_d}\mathcal{D}_d(\delta^{1-t})^{(q_d-q_k)/q_d}$, and
+    $\mathcal{B}_d(\delta) \le \delta^{-s q_k/q_d - t(q_d - q_k)/q_d}\,\mathcal{B}_{d,k,s,t}(\delta)$.
+  \item[\textup{(b)}] For $1 \le k \le d - 1$, using the exact identity
+    $\frac{1}{d-k+1}(q_d - q_{d-k}) + \frac{d-k}{d-k+1} q_{k-1} = q_k$,
+    \[
+      \mathcal{B}_{d,k,s,t}(\delta)
+      \le \mathcal{B}_{d,d-k,t,s}(\delta)^{\frac{1}{d-k+1}}\,
+          \mathcal{B}_{d,k-1,s,t}(\delta)^{\frac{d-k}{d-k+1}}.
+    \]
+\end{enumerate}
+To advance the finer scale $s$ to $t' := \frac{d-k+1}{k} t$ when
+$1 \le k \le d - 1$ and $0 \le s \le t' \le 1$, pick $\omega \in J_2$,
+let $A_\omega := [\tilde{\gamma}^{(1)}(\omega), \dots, \tilde{\gamma}^{(d)}(\omega)] \in \GL_d(\OK)$
+(note $A_\omega^{-1} = A_{-\omega}$), and define the isotropy-free linear
+isomorphism $B := A_{-\omega}^\top \binom{0}{I_k} : K^k \xrightarrow{\sim} H := \Span(\tilde{\gamma}^{(1)}(\omega), \dots, \tilde{\gamma}^{(d-k)}(\omega))^\perp$.
+Since $\supp \widehat{f_{J_2}} \subseteq \mathcal{U}_{J_2}$, $f_{J_2}$ is
+locally constant on translates of the dual ultrametric box
+$\mathcal{U}_{J_2}^* = A_\omega^{-\top}\mathrm{diag}(\delta^{-t}, \dots, \delta^{-dt})\OK^d$,
+which contains $B(B_{\delta^{-(d-k+1)t}}^k)$ because
+$\tilde{\gamma}^{(r)}(\omega) \cdot B(y) = 0$ for $1 \le r \le d - k$
+and $|\delta^{rt}\tilde{\gamma}^{(r)}(\omega) \cdot B(y)| \le \delta^{rt - (d-k+1)t} \le 1$
+for $r \ge d - k + 1$. By matrix Fourier slicing, for every $z \in K^d$
+and $J \in \mathcal{P}_{\delta^{t'}}(J_1)$, the function
+$y \mapsto f_J(z + B(y))$ has Fourier support in
+$B^\top \mathcal{U}_J = \mathcal{U}_J^{B^\top \tilde{\gamma}}$.
+Moreover, expanding $\tilde{\gamma}^{(i)}(\omega)$ around $\theta \in J_1$
+gives the positive-characteristic confluent Vandermonde determinant
+\[
+  \det\bigl[\tilde{\gamma}^{(1)}(\theta), \dots, \tilde{\gamma}^{(k)}(\theta),
+            \tilde{\gamma}^{(1)}(\omega), \dots, \tilde{\gamma}^{(d-k)}(\omega)\bigr]
+  = \left(\frac{\prod_{j=1}^k j!\,\prod_{j=1}^{d-k} j!}{\prod_{j=1}^d j!}\right)
+    (\omega - \theta)^{k(d-k)},
+\]
+which has exact absolute value $|\omega - \theta|^{k(d-k)} = 1$ because
+$p > d$ makes every factorial a unit in $\OK^\times$ and $J_1, J_2$ lie
+in distinct $q^{-1}$-cosets. Thus $B^\top \tilde{\gamma}$ has unimodular
+$k \times k$ Wronskian on $J_1$. Averaging over $B(B_{\delta^{-kt'}}^k)$
+via Fubini's theorem, pulling $|f_{J_2}(z)|^{q_d - q_k}$ out by exact
+local constancy, applying the $k$-dimensional convex-curve decoupling
+induction hypothesis at scale $\delta^{t' - s}$, and applying Minkowski's
+inequality in $\ell^{q_k/2}$ ($q_k/2 \ge 1$) yields
+\begin{equation}\label{eq:glyzk-lowerdim}
+  \mathcal{B}_{d,k,s,t}(\delta)
+  \le C_{k,q,\varepsilon}\,\delta^{-\frac{q_k}{q_d}(t' - s)\varepsilon}\,
+      \mathcal{B}_{d,k,\frac{d-k+1}{k} t, t}(\delta).
+\end{equation}
+
+\emph{Step 3 (Tropicalized exponent closure).}
+Set $\eta := \limsup_{\delta \to 0} \frac{\log \mathcal{D}_d(\delta)}{\log \delta^{-1}} \in [0, 1/2]$.
+By the stability bound $\mathcal{D}_d(\delta) \le (\delta'/\delta)^{1/2}\mathcal{D}_d(\delta')$,
+for any fixed integer $b \ge 1$ the limit superior along the subsequence
+$\delta = q^{-bm}$ ($m \to \infty$) equals $\eta$. For each
+$0 \le k \le d - 1$ and each rational $t = a/b \in \Q \cap (0, \frac{k}{d-k+1}]$,
+define $A_k(t) := \limsup_{m \to \infty} \frac{\log \mathcal{B}_{d,k,\frac{d-k+1}{k}t, t}(q^{-kbm})}{kbm \log q}$
+(with $A_0(t) := (1 - t)\eta$ by~(a)) and $a_k(t) := (\eta - A_k(t))/t$.
+From~\eqref{eq:glyzk-whitney} and~(a) we obtain
+$\eta \le \limsup_{\rho \to 0} \frac{\log \mathcal{B}_d(\rho)}{\log \rho^{-1}} \le \bigl(\frac{q_k}{q_d}\frac{d-k+1}{k} + \frac{q_d - q_k}{q_d}\bigr) t + A_k(t)$,
+so $a_k(t) \le 2$, while the second bound in~(a) gives $A_k(t) \le \eta$,
+so $a_k(t) \ge 0$. Hence
+$b_k := \liminf_{t \in \Q_{>0},\, t \downarrow 0} a_k(t) \in [0, 2]$ is
+finite for every $0 \le k \le d - 1$, with $b_0 = \eta$.
+Combining~(b) with~\eqref{eq:glyzk-lowerdim} (and sending $\varepsilon \downarrow 0$)
+gives, for every $1 \le k \le d - 1$ and sufficiently small $t \in \Q_{>0}$,
+\[
+  A_k(t)
+  \le \frac{1}{d-k+1} A_{d-k}\!\left(\frac{d-k+1}{k} t\right)
+    + \frac{d-k}{d-k+1} A_{k-1}(t).
+\]
+Subtracting from $\eta$, dividing by $t$, and taking $\liminf_{t \in \Q_{>0},\, t \downarrow 0}$
+yields
+\[
+  b_k \ge \frac{1}{k}\,b_{d-k} + \frac{d-k}{d-k+1}\,b_{k-1}
+  \qquad (1 \le k \le d - 1).
+\]
+Summing over $k = 1, \dots, d - 1$ and re-indexing $j = d - k$ in the
+first sum and $j = k - 1$ in the second sum gives
+\[
+  \sum_{k=1}^{d-1} b_k
+  \ge \sum_{j=1}^{d-1} \frac{1}{d-j}\,b_j
+    + \frac{d-1}{d}\,b_0
+    + \sum_{j=1}^{d-2} \frac{d-j-1}{d-j}\,b_j
+  = \sum_{j=1}^{d-1} b_j + \frac{d-1}{d}\,\eta.
+\]
+Since every $b_j \in [0, 2]$ is finite, cancelling $\sum_{j=1}^{d-1} b_j$
+forces $\eta = 0$, closing the induction on $d$.
+\end{proof}
+
+\subsection{Curved-Cone $\ell^2 L^6$ Decoupling and Conditional Wave-Envelope Bridge}
+
+Let $p \ge 3$ and let $\Gamma : \OK \to \mathbb{S}_K^2 := \{v \in \OK^3 : |v| = 1\}$
+be a convergent analytic curve satisfying the uniform non-degeneracy
+condition
+\begin{equation}\label{eq:cone-nondeg}
+  \inf_{\theta \in \OK}
+    \bigl|\det\bigl(\Gamma(\theta), \HS{1}\Gamma(\theta), \HS{2}\Gamma(\theta)\bigr)\bigr|
+  \;\ge\; q^{-c_0} \;>\; 0.
+\end{equation}
+Define the truncated curved cone
+$\mathcal{C}_\Gamma := \{r \Gamma(\theta) : r \in \OK^\times,\; \theta \in \OK\}$.
+For $\delta = q^{-N}$ and any intermediate scale $s \in q^{-\Z}$ with
+$\delta^{1/2} \le s \le 1$, partition $\mathcal{N}_{s^2}(\mathcal{C}_\Gamma)$
+into ultrametric $s^2 \times s \times 1$ planks $\tau_s \in \mathcal{T}_s$
+(angular width $s$, normal thickness $s^2$, radial length $1$), and let
+$\Sigma := \mathcal{T}_{\delta^{1/2}}$ be the canonical
+$\delta \times \delta^{1/2} \times 1$ planks $\sigma$. For each
+$\tau_s \in \mathcal{T}_s$, let $U_{\tau_s}$ denote the dual ultrametric
+box centered at $0$ of dimensions $\delta^{-1} s^2$ (radial) $\times$
+$\delta^{-1} s$ (angular) $\times$ $\delta^{-1}$ (normal), so its
+frequency dual $U_{\tau_s}^*$ has dimensions $\delta s^{-2} \times \delta s^{-1} \times \delta$;
+for any translate $U \parallel U_{\tau_s}$, define the wave envelope
+\[
+  S_U f := \left(\sum_{\sigma \subset \tau_s} |f_\sigma|^2\right)^{1/2} \mathbf{1}_U.
+\]
+
+\medskip
+\noindent\textbf{Hypothesis~\textup{(WE)} ($3$D non-Archimedean curved-cone wave-envelope estimate).}
+\emph{For $K = \F_q((t))$ ($p \ge 3$) and a convergent analytic curve
+$\Gamma : \OK \to \mathbb{S}_K^2$ satisfying~\eqref{eq:cone-nondeg}, for
+every $\varepsilon > 0$, $\delta = q^{-N}$, and Schwartz--Bruhat function
+$f : K^3 \to \C$ with $\supp \widehat{f} \subseteq \mathcal{N}_\delta(\mathcal{C}_\Gamma)$,}
+\begin{equation}\label{eq:curved-gwz}
+  \|f\|_{L^4(K^3)}^4
+  \;\le\; C_{\Gamma,\varepsilon}\,\delta^{-\varepsilon}
+    \sum_{\delta^{1/2} \le s \le 1}
+    \sum_{\tau_s \in \mathcal{T}_s}
+    \sum_{U \parallel U_{\tau_s}}
+      |U|^{-1}\,\|S_U f\|_{L^2(K^3)}^4.
+\end{equation}
+
+Over $\R^3$, \eqref{eq:curved-gwz} is the Guth--Wang--Zhang wave-envelope
+estimate~\cite{GuthWangZhang2020} (extended to curved cones and fractal
+small-cap decoupling in~\cite{DemeterGuthWang2020,GanGuthMaldague2024});
+over non-Archimedean local fields $\F_q((t))$ ($p \ge 3$),
+Johnsrude~\cite{Johnsrude2024} proved the analogous $2$D parabola
+wave-envelope and small-cap decoupling estimates, while the $3$D
+curved-cone extension requires $3$D multi-scale radial pruning and is
+isolated here as an explicit conditional hypothesis (see Open Problem~1(b)). By
+contrast, canonical $\ell^2 L^6$ curved-cone decoupling holds
+unconditionally without $\mathrm{SO}(3)$ symmetry:
+
+\begin{proposition}\label{prop:curved-cone-wave-env}
+Let $K = \F_q((t))$ with odd prime $p \ge 3$, and let
+$\Gamma : \OK \to \mathbb{S}_K^2$ be a convergent analytic curve
+satisfying~\eqref{eq:cone-nondeg}.
+\begin{enumerate}
+  \item[\textup{(i)}] \textbf{Unconditional curved-cone $\ell^2 L^6$ decoupling:}
+    For every $\varepsilon > 0$, $\delta = q^{-N}$, and Schwartz--Bruhat
+    $f : K^3 \to \C$ with $\supp \widehat{f} \subseteq \mathcal{N}_\delta(\mathcal{C}_\Gamma)$,
+    \[
+      \|f\|_{L^6(K^3)}
+      \;\le\; C_{\Gamma,\varepsilon}\,\delta^{-\varepsilon}
+        \left(\sum_{\sigma \in \Sigma} \|f_\sigma\|_{L^6(K^3)}^2\right)^{1/2}.
+    \]
+  \item[\textup{(ii)}] \textbf{Conditional fractal small-cap $L^4$ cone estimate:}
+    Assume Hypothesis~\textup{(WE)}~\eqref{eq:curved-gwz} for $\mathcal{C}_\Gamma$.
+    Let $\mathcal{N}_\delta(\mathcal{C}_\Gamma) = \bigsqcup \gamma$ be
+    the partition into $\delta \times \delta \times 1$ small caps. If
+    $\supp \widehat{g} \subseteq \bigcup_{\gamma \in \Gamma_g} \gamma$
+    is $\tau$-spaced, meaning
+    $\#\{\gamma \in \Gamma_g : \gamma \subset \tau_s\} \le C_1 (s/\delta)^\tau$
+    for all $\delta \le s \le 1$ and all $\tau_s \in \mathcal{T}_s$, then
+    \begin{equation}\label{eq:fractal-smallcap}
+      \|g\|_{L^4(K^3)}^4
+      \;\le\; C_{\Gamma,\varepsilon}\,C_1^2\,\delta^{-\varepsilon - \tau}
+        \left(\max_{\gamma \in \Gamma_g} \|g_\gamma\|_{L^\infty(K^3)}^2\right)
+        \sum_{\gamma \in \Gamma_g} \|g_\gamma\|_{L^2(K^3)}^2.
+    \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (i), we proceed in two steps.
+
+\emph{Step 1 (Quadratic model cone from $2$D parabola decoupling).}
+Consider first the model cone
+$\mathcal{C}_{\mathrm{model}} = \{r(1, u, u^2) : r \in \OK^\times,\; u \in \OK\}$.
+Fix $\varepsilon > 0$, choose $\eta \in (0, \varepsilon)$ with
+$\delta^\eta \in q^{-\Z_{>0}}$ (absorbing bounded $\delta$ into
+$C_{q,\varepsilon}$), and partition $r \in \OK^\times$ into at most
+$\delta^{-\eta}$ balls $R_0 = r_0 + \delta^\eta\OK$. By the triangle
+inequality and Cauchy--Schwarz (paid once at the top scale), it suffices
+to decouple $f$ supported on $\mathcal{N}_\delta(\mathcal{C}_{\mathrm{model}}) \cap \{\xi_1 \in R_0\}$
+with loss $C_{q,\varepsilon}\delta^{-\varepsilon/2}$. For any
+$\mu \in [0, 1/2)$ with $\delta^\mu \in q^{-\Z_{\ge 0}}$ and any
+angular ball $J = u_0 + \delta^\mu\OK$, apply the unimodular shear
+$(\xi_1, \xi_2, \xi_3) \mapsto (\xi_1,\, \xi_2 - u_0 \xi_1,\, \xi_3 - 2 u_0 \xi_2 + u_0^2 \xi_1)$,
+which preserves $\mathcal{C}_{\mathrm{model}}$ and maps $J$ to
+$\delta^\mu\OK$. For every point $(r, r u, r u^2)$ with $r \in r_0 + \delta^\eta\OK$
+and $|u| \le \delta^\mu$, we have the exact identity
+\[
+  \bigl|r u^2 - r_0^{-1}(r u)^2\bigr|
+  = |r u^2 (1 - r/r_0)|
+  = |u|^2 |r - r_0|
+  \le \delta^{2\mu + \eta}.
+\]
+Hence the $\delta$-neighborhood of the cone arc over $J$ lies inside the
+$\max(\delta, \delta^{2\mu + \eta})$-neighborhood of the parabolic
+cylinder $\{(\xi_1, \xi_2, r_0^{-1}\xi_2^2)\}$. Applying $2$D parabola
+$\ell^2 L^6$-decoupling (Proposition~\ref{prop:moment-decoupling-tamely}
+with $d = 2$, valid since $p \ge 3$) in the $(\xi_2, \xi_3)$ variables
+for each fixed $x_1 \in K$, integrating in $x_1$ via Fubini's theorem,
+and applying Minkowski's inequality in $L^3(K)$ ($6/2 = 3 \ge 1$)
+decouples the $\delta^\mu$-arc into $\delta^{\min(1/2,\, \mu + \eta/2)}$-arcs
+with factor $C_{q,\varepsilon'}\,\delta^{-\varepsilon'\eta/2}$
+(cf.~\cite{BourgainDemeter2015}). Iterating $\mu = 0 \to \eta/2 \to \dots \to 1/2$
+in at most $\lceil 1/\eta \rceil$ steps and multiplying by the top-scale
+factor $\delta^{-\eta/2}$ yields $\ell^2 L^6$-decoupling for
+$\mathcal{C}_{\mathrm{model}}$ with constant
+$C_{q,\varepsilon,\eta}\,\delta^{-\eta/2 - \varepsilon'/2}$; choosing
+$\eta = \varepsilon' = \varepsilon$ completes Step~1.
+
+\emph{Step 2 (General curved cone via Pramanik--Seeger).}
+Set $M_\Gamma(\theta) := [\Gamma(\theta), \HS{1}\Gamma(\theta), \HS{2}\Gamma(\theta)] \in M_{3 \times 3}(\OK)$.
+Partition $\OK$ into $q^{N_0}$ balls $B_0$ ($N_0 = O(c_0)$) on each of
+which $M_\Gamma(\theta_0)^{-1} M_\Gamma(\theta) \in \GL_3(\OK)$ and
+$\|\HS{3}\Gamma\|_\infty \le 1$ after applying $M_\Gamma(\theta_0)^{-1}$.
+Paying $q^{N_0/2}$ once, let $\mathcal{D}_{\mathrm{cone}}(\delta)$ be the
+supremum of the canonical $\ell^2 L^6$-decoupling constant over all
+normalized analytic cones $\mathcal{C}_\Gamma$ with
+$M_\Gamma(\theta) \in \GL_3(\OK)$ and $\|\HS{3}\Gamma\|_\infty \le 1$.
+For $\delta = q^{-N}$, set $\rho := q^{-\lceil N/3 \rceil}$ (so
+$\rho^3 \le \delta$, equivalently $\rho \le \delta/\rho^2$). On every
+$\rho$-ball $J = \theta_J + \rho \OK$, apply the exact linear
+transformation
+$L_J := \mathrm{diag}(1, \rho^{-1}, \rho^{-2})\,M_\Gamma(\theta_J)^{-1} \in \GL_3(K)$.
+For any $\xi = r\Gamma(\theta_J + \rho u) + \zeta \in \mathcal{N}_\delta(\mathcal{C}_J)$
+($|\zeta| \le \delta$), the third-order Hasse--Schmidt Taylor expansion
+yields
+\[
+  L_J(\xi)
+  = r(1, u, u^2) + r\bigl(\rho^3 O(1), \rho^2 O(1), \rho O(1)\bigr)
+    + \bigl(\zeta'_1, \rho^{-1}\zeta'_2, \rho^{-2}\zeta'_3\bigr),
+\]
+where $|\zeta'_j| \le \delta$. Every error coordinate has norm at most
+$\max(\rho, \delta/\rho^2) = \delta/\rho^2$, giving the exact inclusion
+$L_J(\mathcal{N}_\delta(\mathcal{C}_J)) \subseteq \mathcal{N}_{\delta/\rho^2}(\mathcal{C}_{\mathrm{model}})$
+mapping distinct canonical $\delta$-planks $\sigma \subset J$ into
+distinct canonical $(\delta/\rho^2)$-planks $\tilde{\sigma}$ of
+$\mathcal{C}_{\mathrm{model}}$. Since linear changes of variables
+preserve global $L^6(K^3)$-decoupling constants identically, Step~1
+decouples each $f_J$ into $\{f_\sigma\}_{\sigma \subset J}$ with factor
+$C_{q,\varepsilon}(\delta/\rho^2)^{-\varepsilon}$, while decoupling into
+$\rho$-arcs costs $\mathcal{D}_{\mathrm{cone}}(\rho^2)$:
+$\mathcal{D}_{\mathrm{cone}}(\delta) \le C_{q,\varepsilon}(\delta/\rho^2)^{-\varepsilon}\mathcal{D}_{\mathrm{cone}}(\rho^2)$.
+Iterating $\delta \mapsto \delta^{2/3}$ for $O(\log\log \delta^{-1})$
+steps proves (i).
+
+For (ii), apply~\eqref{eq:curved-gwz} directly to $g$ and write
+$|U|^{-1}\|S_U g\|_{L^2}^4 = \bigl(|U|^{-1}\|S_U g\|_{L^2}^2\bigr)\,\|S_U g\|_{L^2}^2$.
+For each $s \in [\delta^{1/2}, 1]$, $\tau_s \in \mathcal{T}_s$, and
+$U \parallel U_{\tau_s}$, the dual box $U^*$ has dimensions
+$\delta s^{-2} \times \delta s^{-1} \times \delta$, so its angular width
+matches planks $\beta \in \mathcal{T}_{\delta s^{-1}}$ (noting
+$\delta \le \delta s^{-1} \le \delta^{1/2}$, so $\beta \subset \sigma$).
+In the ultrametric setting, multiplying by the exact indicator
+$\mathbf{1}_U$ convolves in frequency with $\widehat{\mathbf{1}_U} = |U|\mathbf{1}_{U^*}$,
+so the sets $\{U^* + \beta\}_{\beta \subset \sigma}$ are literally
+disjoint. Hence exact $L^2$ orthogonality on $U$ and Cauchy--Schwarz over
+$\gamma \subset \beta$ yield
+\begin{align*}
+  |U|^{-1}\|S_U g\|_{L^2}^2
+  &= |U|^{-1}\sum_{\sigma \subset \tau_s} \sum_{\beta \subset \sigma}
+      \int_U |g_\beta|^2
+  \;\le\; |U|^{-1}\sum_{\beta \subset \tau_s}
+      \#\{\gamma \subset \beta\} \sum_{\gamma \subset \beta} \int_U |g_\gamma|^2 \\
+  &\le C_1 s^{-\tau}\cdot \#\{\gamma \subset \tau_s\}\cdot
+       \max_{\gamma \in \Gamma_g} \|g_\gamma\|_{L^\infty(K^3)}^2
+  \;\le\; C_1^2 \delta^{-\tau}\max_{\gamma \in \Gamma_g} \|g_\gamma\|_{L^\infty(K^3)}^2,
+\end{align*}
+since $\#\{\gamma \subset \beta\} \le C_1 ((\delta s^{-1})/\delta)^\tau = C_1 s^{-\tau}$
+and $\#\{\gamma \subset \tau_s\} \le C_1 (s/\delta)^\tau$. Summing the
+second factor over the partition $\{U \parallel U_{\tau_s}\}$ of $K^3$
+and over $\tau_s \in \mathcal{T}_s$ uses global $L^2$ orthogonality of
+disjoint small caps $\gamma$:
+\[
+  \sum_{\tau_s \in \mathcal{T}_s} \sum_{U \parallel U_{\tau_s}} \|S_U g\|_{L^2}^2
+  = \sum_{\sigma \in \Sigma} \|g_\sigma\|_{L^2(K^3)}^2
+  = \sum_{\gamma \in \Gamma_g} \|g_\gamma\|_{L^2(K^3)}^2.
+\]
+Summing over the $O(\log \delta^{-1})$ scales $s \in [\delta^{1/2}, 1]$
+yields~\eqref{eq:fractal-smallcap}.
+\end{proof}
+
+\subsection{Quotient-Plane and Line Restricted Projections and Elementary Baselines}
+
+Over $K = \F_q((t))$, a vector $\Gamma(\theta) \in \mathbb{S}_K^2$ can be
+isotropic ($\Gamma(\theta) \cdot \Gamma(\theta) = 0$), in which case the
+orthogonal complement $\Gamma(\theta)^\perp$ contains $\Gamma(\theta)$ and
+no orthogonal projection onto $\Gamma(\theta)^\perp$ exists. We therefore
+define the plane projection canonically as the linear quotient map
+\[
+  \pi_\theta : K^3 \longrightarrow K^3 / K\Gamma(\theta) \cong K^2,
+\]
+explicitly realized on any ball where $|\gamma_1(\theta)| = 1$ by
+$\pi_\theta(x_1, x_2, x_3) = (x_2 - (\gamma_2(\theta)/\gamma_1(\theta)) x_1,\;
+x_3 - (\gamma_3(\theta)/\gamma_1(\theta)) x_1)$ with kernel $K\Gamma(\theta)$,
+and define the $1$-dimensional projection $\rho_\theta : K^3 \to K$ by
+$\rho_\theta(x) := x \cdot \Gamma(\theta)$.
+
+\begin{proposition}\label{prop:ultrametric-high-low}
+Let $p \ge 3$, let $\Gamma : \OK \to \mathbb{S}_K^2$ satisfy~\eqref{eq:cone-nondeg},
+and let $A \subseteq \OK^3$ be a Borel set of Hausdorff dimension
+$\alpha := \dimH(A) \in (0, 3)$.
+\begin{enumerate}
+  \item[\textup{(i)}] \textbf{Quotient planes (unconditional):} For every
+    $0 < u < \min(\alpha, 2)$,
+    $\dimH(E_u^{\mathrm{plane}}(A)) \le \max(0, 1 + u - \alpha)$;
+    in particular, $\dimH(\pi_\theta(A)) = \min(2, \alpha)$ for
+    Haar-a.e.\ $\theta \in \OK$.
+  \item[\textup{(ii)}] \textbf{Lines (unconditional $\ell^2 L^6$ bound):}
+    For every $0 < u \le \min(\alpha, 1)$,
+    $\dimH(E_u^{\mathrm{line}}(A)) \le \max(0, \frac{2}{3}(2 + u - \alpha))$;
+    in particular, $\dimH(\rho_\theta(A)) = 1$ for Haar-a.e.\ $\theta \in \OK$
+    whenever $\alpha > 3/2$.
+  \item[\textup{(iii)}] \textbf{Lines (conditional on Hypothesis~\textup{(WE)}):}
+    Assuming~\eqref{eq:curved-gwz} for $\mathcal{C}_\Gamma$, for every
+    $0 < u \le \min(\alpha, 1)$,
+    $\dimH(E_u^{\mathrm{line}}(A)) \le \max(0, 1 + \frac{u-\alpha}{2})$;
+    in particular, $\dimH(\rho_\theta(A)) = \min(1, \alpha)$ for
+    Haar-a.e.\ $\theta \in \OK$ across all $\alpha \in (0, 3)$.
+  \item[\textup{(iv)}] \textbf{Elementary baselines:} The classical
+    ultrametric Kaufman~\cite{Kaufman1968} and Falconer--Mattila
+    Parseval~\cite{Falconer1982,Mattila1975} bounds yield
+    \[
+      \dimH(E_u^{\mathrm{plane}}(A)) \le \min\bigl(u,\; 1,\; \max(0, 2(1 + u - \alpha))\bigr),
+      \qquad
+      \dimH(E_u^{\mathrm{line}}(A)) \le \min\bigl(1,\; 2u,\; \max(0, 2 + u - \alpha)\bigr).
+    \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (i)--(iii), first note that in (ii) and (iii) the endpoint $u = 1$
+(when $\alpha \ge 1$) follows immediately from the strict range
+$u < \min(\alpha, 1)$ by countable stability of Hausdorff dimension,
+since $E_1^{\mathrm{line}}(A) = \bigcup_{n=1}^\infty E_{1 - 1/n}^{\mathrm{line}}(A)$
+and the right-hand side is continuous in $u$. Thus we assume throughout
+that $0 < u < \min(\alpha, 2)$ for planes and $0 < u < \min(\alpha, 1)$
+for lines.
+
+Standard Frostman-lemma discretization and dyadic pigeonholing (as
+in~\cite{GanGuoGuthHarrisMaldagueWang2025,GanGuthMaldague2024}) reduce
+the dimension bounds to discrete incidence inequalities at scale
+$\delta = q^{-N}$ (rescaled to $B_{\delta^{-1}}^3$): given a
+$(\delta, \tau)$-set $\Theta \subset B_0$ of directions (after
+localizing to a ball $B_0$ where $M_\Gamma(\theta) \in \GL_3(\OK)$),
+a union $H \subset B_{\delta^{-1}}^3$ of $\delta^{-\alpha}$ disjoint unit
+balls, and for each $\theta \in \Theta$ a $u$-Frostman family of
+$1 \times 1 \times \delta^{-1}$ tubes $\mathcal{T}_\theta$ parallel to
+$\Gamma(\theta)$ (for planes) or $1 \times \delta^{-1} \times \delta^{-1}$
+slabs $\mathcal{S}_\theta$ normal to $\Gamma(\theta)$ (for lines) such
+that every unit ball in $H$ meets $\gtrsim (\log \delta^{-1})^{-2} \#\Theta$
+elements, form $f_\theta := \sum_{T \in \mathcal{T}_\theta} \mathbf{1}_T$
+(resp.\ $\sum_{S \in \mathcal{S}_\theta} \mathbf{1}_S$) and
+$f = \sum_{\theta \in \Theta} f_\theta$. In the ultrametric field $K^3$,
+each tube/slab indicator is literally supported in frequency on the exact
+dual box centered at $0$ with zero Schwartz tails.
+
+\emph{Proof of (i) (Quotient planes, unconditional).}
+Replace the Euclidean Frenet frame of~\cite[Section~2]{GanGuoGuthHarrisMaldagueWang2025}
+(which fails on isotropic vectors in $K^3$) by the unimodular dual frame
+$[e_1^*(\theta), e_2^*(\theta), e_3^*(\theta)] := (M_\Gamma(\theta)^{-1})^\top \in \GL_3(\OK)$.
+Then $e_3^*(\theta) = (\det M_\Gamma(\theta))^{-1}(\Gamma(\theta) \times \HS{1}\Gamma(\theta))$
+generates the dual curved cone $\mathcal{C}_{\Gamma^*} := \{r e_3^*(\theta) : r \in \OK^\times, \theta \in B_0\}$.
+Applying the Hasse--Schmidt Leibniz rules
+$\HS{1}(\Gamma \times \HS{1}\Gamma) = 2(\Gamma \times \HS{2}\Gamma)$ and
+$\HS{2}(\Gamma \times \HS{1}\Gamma) = \HS{1}\Gamma \times \HS{2}\Gamma + 3(\Gamma \times \HS{3}\Gamma)$
+(the last term lying in $\Span(\Gamma \times \HS{1}\Gamma, \Gamma \times \HS{2}\Gamma)$)
+gives the exact determinant identity
+\[
+  \det\bigl(e_3^*, \HS{1} e_3^*, \HS{2} e_3^*\bigr)
+  = (\det M_\Gamma)^{-3} \cdot 2(\det M_\Gamma)^2
+  = 2(\det M_\Gamma)^{-1} \in \OK^\times,
+\]
+since $p \ge 3$ implies $|2| = 1$. Hence $\mathcal{C}_{\Gamma^*}$ obeys~\eqref{eq:cone-nondeg}
+and Proposition~\ref{prop:curved-cone-wave-env}(i) applies to $\mathcal{C}_{\Gamma^*}$
+at every scale. Each tube indicator $f_\theta = \sum_{T \in \mathcal{T}_\theta} \mathbf{1}_T$
+has frequency support in the exact dual plate
+$P_\theta = \{\sum_{i=1}^3 \xi_i e_i^*(\theta) : |\xi_1| \le \delta,\; |\xi_2|, |\xi_3| \le 1\}$.
+Partition $P_\theta = P_{\theta,\mathrm{low}} \sqcup P_{\theta,\mathrm{high}} \sqcup_{\delta^{1/2} \le \lambda \le K_1^{-1}} P_{\theta,\lambda}$
+using exact indicator cutoffs:
+$P_{\theta,\mathrm{low}} = \{|\xi_2|, |\xi_3| < K_1^{-1}\}$,
+$P_{\theta,\mathrm{high}} = \{K_1^{-1} \le |\xi_2| \le 1\}$,
+$P_{\theta,\lambda} = \{|\xi_2| = \lambda,\; K_1^{-1} \le |\xi_3| \le 1\}$
+(for $\lambda \in (\delta^{1/2}, K_1^{-1}] \cap q^{-\Z}$), and
+$P_{\theta,\delta^{1/2}} = \{|\xi_2| \le \delta^{1/2},\; K_1^{-1} \le |\xi_3| \le 1\}$.
+Since $u < 2$, choose $K_1 = q^m \sim (\log \delta^{-1})^{2/(2-u)}$ so that
+$|f_{\mathrm{low}}| \lesssim K_1^{u-2}\#\Theta \ll (\log \delta^{-1})^{-2}\#\Theta$
+by the $u$-Frostman condition on $\mathcal{T}_\theta$. Hence
+$(\#\Theta)^6 |H| \lessapprox \int_H |f_{\mathrm{high}}|^6 + (\log \delta^{-1})^{O(1)}\sum_\lambda \int_H |f_\lambda|^6$:
+\begin{itemize}
+  \item \emph{High case:} Split $B_0$ into $O(K_1)$ subballs of radius
+    $q^{-1} K_1^{-1}$ (costing $K_1^{O(1)} \ll \delta^{-\varepsilon}$).
+    On each subball, for $\xi = \xi_2 e_2^*(\theta) + \xi_3 e_3^*(\theta) \in P_{\theta,\mathrm{high}}$
+    and $\theta' = \theta + \Delta$ with $K_1 \delta < |\Delta| < K_1^{-1}$,
+    we have $|\Delta \xi_2| \ge K_1^{-1}|\Delta| > |\Delta|^2 \ge |\Delta^2 \xi_3 + O(\Delta^3)|$,
+    so $|\Gamma(\theta') \cdot \xi| = |\Delta||\xi_2| > \delta$ and
+    $\{P_{\theta,\mathrm{high}}\}$ are $O(K_1)$-overlapping. Thus
+    $\int |f_{\mathrm{high}}|^6 \le (\#\Theta)^4 \int |f_{\mathrm{high}}|^2 \lesssim K_1^{O(1)} (\#\Theta)^5 \delta^{-u-1}$,
+    giving $\#\Theta \cdot |H| \lesssim_\varepsilon \delta^{-1-u-\varepsilon}$,
+    i.e.\ $\tau \le 1 + u - \alpha$.
+  \item \emph{Middle case ($\delta^{1/2} \le \lambda \le K_1^{-1}$):}
+    Group directions $\theta \in \Theta$ into $\lambda^{-1}\delta$-balls
+    $\tau$ (slabs $S_\tau$) and $\lambda$-balls $\sigma$ (planks
+    $R_\sigma$ of $\mathcal{N}_{\lambda^2}(\mathcal{C}_{\Gamma^*})$).
+    Passing to a subset of $\Theta$ of cardinality
+    $\gtrsim (\log \delta^{-1})^{-2} \#\Theta$ by two dyadic pigeonholing
+    steps on $\#\{\theta \prec \tau\}$ and $\#\{\tau \prec \sigma\}$, we
+    may assume uniform branching: $\#\{\theta \prec \tau\} \sim N_1$ for
+    all active $\tau$, $\#\{\tau \prec \sigma\} \sim N_2$ for all active
+    $\sigma$, and $\#\{\sigma\} N_2 N_1 \sim \#\Theta$, with
+    $N_1 N_2 \lesssim (\lambda/\delta)^\tau$ and $N_1 \lesssim \lambda^{-\tau}$
+    by the $(\delta,\tau)$-spacing of $\Theta$. Further partition each
+    $\lambda$-ball $\sigma$ into $O(K_1)$ subballs $\sigma'$ of radius
+    $q^{-1} K_1^{-1}\lambda$ (paying $K_1^{O(1)}$ via triangle inequality).
+    Inside any fixed subball $\sigma'$, for distinct $\tau, \tau'$ at
+    distance $|\Delta| \in (K_1 \lambda^{-1}\delta,\, q^{-1} K_1^{-1}\lambda]$
+    and $\xi \in P_{\theta,\lambda}$, we have
+    $|\Delta \xi_2| = |\Delta|\lambda > K_1|\Delta|^2 \ge |\Delta^2 \xi_3 + O(\Delta^3)|$,
+    so $|\Gamma(\theta') \cdot \xi| = |\Delta|\lambda > \delta$; hence the
+    slabs $\{S_\tau\}_{\tau \prec \sigma'}$ are $O(K_1)$-overlapping (no
+    cancellation between $\Delta \xi_2$ and $\Delta^2 \xi_3$). Applying
+    canonical $\ell^2 L^6$ curved-cone decoupling
+    (Proposition~\ref{prop:curved-cone-wave-env}(i)) to
+    $\mathcal{N}_{\lambda^2}(\mathcal{C}_{\Gamma^*}) = \bigsqcup_\sigma R_\sigma$,
+    Riesz--Thorin $L^2$--$L^\infty$ interpolation to the $O(K_1)$-overlapping
+    slabs $S_\tau \subset R_{\sigma'}$ (factor $K_1^{O(1)} N_2^4$), and
+    H\"older's inequality over $\theta \prec \tau$ (factor $N_1^5$) yields
+    \[
+      \int |f_\lambda|^6
+      \lesssim_\varepsilon \delta^{-\varepsilon}\,
+        \#\{\sigma\}^2\,N_2^4\,N_1^5
+        \sum_{\theta \in \Theta} \|f_{\theta,\lambda}\|_{L^6}^6
+      \lesssim_\varepsilon \delta^{-\varepsilon}\,
+        (\#\Theta)^2 (N_1 N_2)^2 N_1\,(\#\Theta)\,\delta^{-u-1}
+      \lesssim \delta^{-\varepsilon}\,(\#\Theta)^3\,\lambda^\tau\,\delta^{-u-1-2\tau}
+    \]
+    (and for $\lambda = \delta^{1/2}$, where $N_2 = 1$ and
+    $N_1 \lesssim \delta^{-\tau/2}$, even sharper
+    $\delta^{-\varepsilon}(\#\Theta)^3\delta^{-u-1-3\tau/2}$). Comparing
+    with $(\#\Theta)^6 |H|$ yields $3\tau + \alpha \le 2\tau + u + 1$,
+    i.e.\ $\tau \le 1 + u - \alpha$.
+\end{itemize}
+(Remark: for $\alpha > 5/2$, the elementary Falconer--Mattila energy
+integral gives $\pi_{\theta\#}\mu \in L^2$ and hence
+$\mathcal{H}^2(\pi_\theta(A)) > 0$ for a.e.\ $\theta$; extending positive
+measure down to $\alpha > 2$ requires $3$D refined cone decoupling as
+in~\cite[Section~3]{GanGuoGuthHarrisMaldagueWang2025}.)
+
+\emph{Proof of (ii) and (iii) (Lines, unconditional and conditional).}
+For lines ($0 < u < \min(\alpha, 1)$), split each dual tube indicator
+$\mathbf{1}_{\tau_\theta} = \mathbf{1}_{\tau_{\theta,\mathrm{high}}} + \mathbf{1}_{\tau_{\theta,\mathrm{low}}}$
+at $|\xi| \ge K_1^{-1}$ vs.\ $|\xi| < K_1^{-1}$ with
+$K_1 = q^m \sim (\log \delta^{-1})^{2/(1-u)}$. Then $f_{\mathrm{low}}$ is
+an exact average over $K_1$-balls, so by the $u$-Frostman condition on
+$\mathcal{S}_\theta$, $|f_{\mathrm{low}}| \lesssim K_1^{u-1}\#\Theta \ll (\log \delta^{-1})^{-2}\#\Theta$,
+and hence $|f_{\mathrm{high}}| \gtrsim (\log \delta^{-1})^{-2}\#\Theta$
+on $H$. Decompose $\supp \widehat{f_{\mathrm{high}}}$ into $O(\log K_1)$
+ultrametric radial shells $|\xi| = q^{-j}$ ($0 \le j < m$); each shell
+projection $g_{\theta,j}$ is a difference of two exact ultrametric ball
+averages of the disjoint-slab sum $f_\theta$, hence satisfies
+$\|g_{\theta,j}\|_{L^\infty(K^3)} \le 2$ and
+$\|g_{\theta,j}\|_{L^r(K^3)}^r \lesssim \|f_\theta\|_{L^r}^r \le \delta^{-u-2}$
+for every $r \ge 2$ (as each slab has volume $\delta^{-2}$ and
+$\#\mathcal{S}_\theta \le \delta^{-u}$). Rescaling each shell by
+$q^j \le K_1 \ll \delta^{-\varepsilon}$ places $\supp \widehat{g_j}$ into
+a $\tau$-spaced union of $(q^j \delta) \times (q^j \delta) \times 1$ small
+caps in $\mathcal{N}_{q^j \delta}(\mathcal{C}_\Gamma)$.
+\begin{itemize}
+  \item \emph{Unconditional $\ell^2 L^6$ bound (ii):} Group directions
+    $\theta \in \Theta$ into canonical $\delta^{1/2}$-planks
+    $\sigma \in \Sigma$ of $\mathcal{N}_{q^j\delta}(\mathcal{C}_\Gamma)$.
+    By dyadic pigeonholing on $\#\{\theta \prec \sigma\}$, pass to a
+    subset with uniform branching $\#\{\theta \prec \sigma\} \sim M_\sigma \lesssim \delta^{-\tau/2}$
+    and $\#\Sigma \cdot M_\sigma \sim \#\Theta$. Applying unconditional
+    $\ell^2 L^6$ curved-cone decoupling
+    (Proposition~\ref{prop:curved-cone-wave-env}(i)) and H\"older's
+    inequality inside each $\sigma$ yields
+    \[
+      (\#\Theta)^6 |H|
+      \lessapprox \int_H |g_j|^6
+      \lesssim_\varepsilon \delta^{-\varepsilon} (\#\Sigma)^2 M_\sigma^5
+        \sum_{\theta \in \Theta} \|g_{\theta,j}\|_{L^6}^6
+      \lesssim \delta^{-\varepsilon} (\#\Theta)^3 M_\sigma^3\,\delta^{-u-2}
+      \lesssim \delta^{-\varepsilon} (\#\Theta)^3 \delta^{-3\tau/2 - u - 2}.
+    \]
+    Comparing exponents gives $3\tau + \alpha \le \frac{3}{2}\tau + u + 2$,
+    i.e.\ $\tau \le \frac{2}{3}(2 + u - \alpha)$.
+  \item \emph{Conditional sharp bound (iii):} Assuming Hypothesis~\textup{(WE)},
+    applying Proposition~\ref{prop:curved-cone-wave-env}(ii)
+    (\eqref{eq:fractal-smallcap}) directly to $g_j$ yields
+    \[
+      (\#\Theta)^4 |H|
+      \lessapprox \int_H |g_j|^4
+      \lesssim_\varepsilon \delta^{-\varepsilon - \tau}
+        \sum_{\theta \in \Theta} \|g_{\theta,j}\|_{L^2}^2
+      \lesssim \delta^{-\varepsilon - 2\tau - u - 2},
+    \]
+    giving $4\tau + \alpha \le 2\tau + u + 2$, i.e.\
+    $\tau \le 1 + \frac{u - \alpha}{2}$.
+\end{itemize}
+
+For (iv), let $\mu$ be an $\alpha$-Frostman measure on $A$ and $\nu$ a
+$\tau$-Frostman measure on the exceptional set.
+\begin{itemize}
+  \item \emph{Kaufman:} For planes, $|\pi_\theta(x - y)| \le \delta$ forces
+    $\Gamma(\theta)$ within $\delta/|x-y|$ of $K(x-y)$, trapping $\theta$
+    in $O(1)$ balls of radius $\delta/|x-y|$ ($\nu$-measure $\lesssim (\delta/|x-y|)^\tau$);
+    layer-cake integration of $|\pi_\theta(x-y)|^{-u}$ converges for $u < \min(\tau, \alpha)$,
+    giving $\tau \le \min(u, 1)$. For lines, $|(x-y) \cdot \Gamma(\theta)| \le \delta$
+    is quadratic in $\theta$ near the dual cone, where double roots trap
+    $\theta$ in a ball of radius $(\delta/|x-y|)^{1/2}$ ($\nu$-measure
+    $\lesssim (\delta/|x-y|)^{\tau/2}$), converging for $u < \tau/2$ and
+    giving $\tau \le \min(1, 2u)$.
+  \item \emph{Falconer--Mattila Parseval:} At frequency shell $|\xi| \sim R$,
+    $\int_{|\xi| \sim R} |\widehat{\mu}(\xi)|^2\,d\xi \lesssim R^{3 - \alpha}$.
+    For planes, $\widehat{\pi_\theta \mu}$ samples $\widehat{\mu}$ on
+    $\Gamma(\theta)^\perp$; at double roots on the dual cone,
+    $\nu(\{\theta : |\xi \cdot \Gamma(\theta)| \le 1\}) \lesssim R^{-\tau/2}$,
+    so $R^{u-2} \cdot R^{3-\alpha} \cdot R^{-\tau/2} = R^{1+u-\alpha-\tau/2}$
+    converges for $\tau > 2(1+u-\alpha)$. For lines, $\widehat{\rho_\theta \mu}$
+    samples $\widehat{\mu}$ on $K\Gamma(\theta)$, where
+    $\nu(\{\theta : \mathrm{dist}(\xi, K\Gamma(\theta)) \le 1\}) \lesssim R^{-\tau}$,
+    so $R^{u-1} \cdot R^{3-\alpha} \cdot R^{-\tau} = R^{2+u-\alpha-\tau}$
+    converges for $\tau > 2+u-\alpha$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact algebraic comparison of Theorem~\ref{thm:restricted-projections}(b) against classical ultrametric Kaufman and Falconer--Mattila Parseval baselines across all $\alpha = \dimH(A) \in (0,3)$.}
+\label{tab:baselines}
+\renewcommand{\arraystretch}{1.22}
+\footnotesize
+\begin{tabular}{@{}p{2.5cm}p{2.0cm}p{2.3cm}p{2.4cm}p{4.1cm}@{}}
+\toprule
+Family & Kaufman & Falconer--Mattila & Theorem~\ref{thm:restricted-projections}(b) & Exact Strict-Beat Region \\
+\midrule
+Quotient planes $\pi_\theta$ (uncond.) & $\min(u, 1)$ & $\min(1, 2(1+u-\alpha))$ & $\max(0, 1+u-\alpha)$ & $\alpha \in (1, 3)$,\; $\max(0, \alpha-1) < u < \min(\alpha, 2)$ \\
+Lines $\rho_\theta$ (uncond.\ $\ell^2 L^6$) & $\min(1, 2u)$ & $\min(1, 2+u-\alpha)$ & $\max(0, \frac{2}{3}(2+u-\alpha))$ & $\alpha \in (1, 3)$,\; $\max(0, 1-\frac{\alpha}{2}, \alpha-2) < u < \min(\alpha-\frac{1}{2}, 1)$ \\
+Lines $\rho_\theta$ (cond.\ on~\textup{(WE)}) & $\min(1, 2u)$ & $\min(1, 2+u-\alpha)$ & $\max(0, 1+\frac{u-\alpha}{2})$ & $\alpha \in (\frac{1}{2}, 3)$,\; $\max(0,\frac{2-\alpha}{3},\alpha-2) < u < \min(\alpha,1)$ \\
+Sub-half $\alpha \in (0, \frac{1}{2}]$ & $u$ (planes),\; $2u$ (lines) & Trivial ($= 1$) & Does not beat Kaufman & Honest boundary (see Remark~\ref{rem:subhalf-bourgain} and Open Problem~1(a)) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{100\%-Direction Projection Collapse and Limiting Subfield Sharpness}
+
+Write $\mathcal{O}_{K^2} := \F_q[[t^2]] = \{z^2 : z \in \OK\}$ (when
+$p = 2$, $\dimH(\mathcal{O}_{K^2}) = 1/2$),
+$\mathcal{O}_{K^p} := \F_q[[t^p]] = \{z^p : z \in \OK\}$ (for any prime
+$p$, $\dimH(\mathcal{O}_{K^p}) = 1/p$), and $\mathcal{O}_F := \F_q[[t^d]]$
+for the proper closed subfield $F = \F_q((t^d))$ ($d \ge 2$,
+$\dimH(\mathcal{O}_F) = 1/d$).
+
+\begin{proposition}\label{prop:proj-obstructions}
+Let $K = \F_q((t))$ ($q = p^f$).
+\begin{enumerate}
+  \item[\textup{(i)}] \textbf{Characteristic $p = 2$, standard curve $\Gamma(\theta) = (1, \theta, \theta^2)$:}
+    Let $A_1 := \mathcal{O}_{K^2} \times \{0\} \times \mathcal{O}_{K^2}$
+    ($\dimH(A_1) = 1$) and $A_2 := \mathcal{O}_{K^2} \times \OK \times \mathcal{O}_{K^2}$
+    ($\dimH(A_2) = 2$). Then for \emph{every} $\theta \in \OK$,
+    $\rho_\theta(A_1) \subseteq \mathcal{O}_{K^2}$ ($\dimH \le 1/2 < 1$)
+    and $\pi_\theta(A_2) \subseteq \OK \times \mathcal{O}_{K^2}$ ($\dimH \le 3/2 < 2$).
+  \item[\textup{(ii)}] \textbf{Characteristic $p \ge 3$, degenerate curves with $\HS{2}\phi \equiv 0$:}
+    \begin{itemize}
+      \item For $\Gamma(\theta) = (1, \theta, \theta^p)$,
+        $A = \mathcal{O}_{K^p} \times \{0\} \times \mathcal{O}_{K^p}$
+        ($\dimH = 2/p$) satisfies $\rho_\theta(A) \subseteq \mathcal{O}_{K^p}$
+        ($\dimH \le 1/p$) for every $\theta \in \OK$.
+      \item For the $\F_p$-additive-independent curve
+        $\Gamma_{p+1}(\theta) = (1, \theta, \theta^{p+1})$ (including
+        $(1, \theta, \theta^4)$ in $p = 3$),
+        $A_{\mathrm{line}} := \{0\} \times \mathcal{O}_{K^p} \times \mathcal{O}_{K^p}$
+        ($\dimH = 2/p$) satisfies $\rho_\theta(A_{\mathrm{line}}) \subseteq \theta\mathcal{O}_{K^p}$
+        ($\dimH \le 1/p$), and
+        $A_{\mathrm{plane}} := \OK \times \mathcal{O}_{K^p} \times \mathcal{O}_{K^p}$
+        ($\dimH = 1 + 2/p < 2$) satisfies
+        $\dimH(\pi_\theta(A_{\mathrm{plane}})) \le 1 + 1/p < 1 + 2/p$
+        for \emph{every} $\theta \in \OK$.
+      \item For every analytic $\phi(\theta) = F(\theta^p) + \theta G(\theta^p)$
+        with $\HS{2}\phi \equiv 0$, $A := \mathcal{O}_{K^p}^3$ ($\dimH = 3/p$)
+        satisfies $\rho_\theta(A) \subseteq \mathcal{O}_{K^p} + \theta\mathcal{O}_{K^p}$
+        ($\dimH \le 2/p < 3/p$) for every $\theta \in \OK$.
+    \end{itemize}
+  \item[\textup{(iii)}] \textbf{Limiting pointwise sharpness for all $p \ge 3$:}
+    Let $F = \F_q((t^2))$ and $A := \mathcal{O}_F^3 \subset \OK^3$
+    ($\alpha = \dimH(A) = 3/2$). Then for every $\theta \in \mathcal{O}_F$
+    ($\dimH(\mathcal{O}_F) = 1/2$), we have $\pi_\theta(A) = \mathcal{O}_F^2$
+    ($\dimH = 1$) and $\rho_\theta(A) = \mathcal{O}_F$ ($\dimH = 1/2$).
+    Consequently, for every $\varepsilon > 0$,
+    \[
+      \mathcal{O}_F \subseteq E_{1+\varepsilon}^{\mathrm{plane}}(A),
+      \qquad
+      \mathcal{O}_F \subseteq E_{1/2+\varepsilon}^{\mathrm{line}}(A),
+    \]
+    so $\dimH(E_{1+\varepsilon}^{\mathrm{plane}}(A)) \ge 1/2$ and
+    $\dimH(E_{1/2+\varepsilon}^{\mathrm{line}}(A)) \ge 1/2$, attaining
+    the limiting bounds $1 + u - \alpha \to 1/2$ ($u \downarrow 1$) and
+    $1 + (u-\alpha)/2 \to 1/2$ ($u \downarrow 1/2$) of
+    Theorem~\ref{thm:restricted-projections}(b) simultaneously with zero
+    slack. More generally, for $F = \F_q((t^d))$ ($d \ge 2$),
+    $A = \mathcal{O}_F^3$ satisfies
+    $\dimH(E_{1/d+\varepsilon}^{\mathrm{line}}(A)) \ge 1/d$ and
+    $\dimH(E_{2/d+\varepsilon}^{\mathrm{plane}}(A)) \ge 1/d$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (i), in characteristic $2$, every $x_1 = u^2, x_3 = v^2 \in \mathcal{O}_{K^2}$
+and arbitrary $\theta \in \OK$ satisfy
+$\rho_\theta(u^2, 0, v^2) = u^2 + \theta^2 v^2 = (u + \theta v)^2 \in \mathcal{O}_{K^2}$,
+and $\pi_\theta(u^2, x_2, v^2) = (x_2 - \theta u^2, v^2 - \theta^2 u^2) = (x_2 - \theta u^2, (v - \theta u)^2) \in \OK \times \mathcal{O}_{K^2}$.
+
+For (ii), for $\Gamma(\theta) = (1, \theta, \theta^p)$ we have
+$u^p + \theta^p v^p = (u + \theta v)^p \in \mathcal{O}_{K^p}$. For
+$\Gamma_{p+1}(\theta) = (1, \theta, \theta^{p+1})$:
+on $A_{\mathrm{line}}$, $\rho_\theta(0, u^p, v^p) = \theta(u + \theta v)^p \in \theta\mathcal{O}_{K^p}$;
+on $A_{\mathrm{plane}}$, applying the unimodular bi-Lipschitz shear
+$\Psi_\theta(y_1, y_2) := (y_1, y_2 - \theta^p y_1)$ on $K^2$ yields
+\[
+  \Psi_\theta\bigl(\pi_\theta(x_1, u^p, v^p)\bigr)
+  = \bigl(u^p - \theta x_1,\; (v^p - \theta^{p+1} x_1) - \theta^p(u^p - \theta x_1)\bigr)
+  = \bigl(u^p - \theta x_1,\; (v - \theta u)^p\bigr)
+  \in \OK \times \mathcal{O}_{K^p},
+\]
+so $\dimH(\pi_\theta(A_{\mathrm{plane}})) = \dimH(\Psi_\theta(\pi_\theta(A_{\mathrm{plane}}))) \le 1 + 1/p$.
+For general $\phi(\theta) = F(\theta^p) + \theta G(\theta^p)$, since
+$F(\theta^p), G(\theta^p) \in \mathcal{O}_{K^p}$, we have
+$\rho_\theta(u^p, v^p, w^p) = (u^p + w^p F(\theta^p)) + \theta(v^p + w^p G(\theta^p)) \in \mathcal{O}_{K^p} + \theta\mathcal{O}_{K^p}$,
+which is the image of $\mathcal{O}_{K^p}^2$ under a Lipschitz map and
+hence has Hausdorff dimension at most $2/p < 3/p$.
+
+For (iii), since $\mathcal{O}_F$ is a closed subring of $\OK$, for every
+$\theta \in \mathcal{O}_F$ and $(x_1, x_2, x_3) \in \mathcal{O}_F^3$ we
+have $x_1 + \theta x_2 + \theta^2 x_3 \in \mathcal{O}_F$ and
+$(x_2 - \theta x_1, x_3 - \theta^2 x_1) \in \mathcal{O}_F^2$ (with
+equality by setting $x_1 = 0$ or $x_2 = x_3 = 0$). Because $E_u$ is
+defined with strict inequality $\dimH < u$, $\theta \in E_{1+\varepsilon}^{\mathrm{plane}}(A)$
+and $\theta \in E_{1/2+\varepsilon}^{\mathrm{line}}(A)$ hold for every
+$\varepsilon > 0$ (all finite-ring counterparts are machine-verified in
+\texttt{ProjectionObstructions.lean}).
+\end{proof}
+
+\section{Lean 4 Formalization, Finite-Ring Controls, and Open Problems}\label{sec:numerics-lean}
+
+\subsection{Lean 4.36.0 Formalization Architecture}
+
+The algebraic, differential, and finite-ring backbone of Theorems~\ref{thm:cartier-shear}, \ref{thm:char2-quadrics}, \ref{thm:curve-classification}, and~\ref{thm:restricted-projections} is formalized in Lean~4.36.0 inside the standalone package \texttt{CharpPontryaginDecoupling}. Rather than re-implementing truncated power-series rings or Hasse--Schmidt operators from scratch, the library builds directly on \texttt{CharpSumProduct.TruncPoly}, the canonical residue--trace character \texttt{truncPolyResidueChar}, and the formal Hasse derivative \texttt{hasseDeriv} introduced in~\cite{CharpSumProduct2026}. The development is organized into five thematic modules plus a root axiom-audit driver totaling 6{,}057 lines and 64 \texttt{\#print axioms}-verified theorems, aligned with the exact Tier~1 / Tier~2 boundary in Table~\ref{tab:verification}:
+\begin{itemize}
+\item \texttt{CartierShear.lean} (850 lines): formalizes the inverse-Frobenius trace duality over arbitrary finite fields $\F_q$, the Pontryagin--Cartier shear identity $\psi(w s^{p^k}) = \psi(\Cart^k(w) s)$ on $R_m = \F_q[t]/(t^m)$, the exact ideal containment and valuation bound, the abstract level-dropping finite-quotient nilpotency bijection \texttt{finiteQuotient\_nilpotent\_add\_bijective}, and weighted $1$-variable Cartier quotient bijections on $R_{m-e}$.
+\item \texttt{Char2Quadrics.lean} (1{,}286 lines): establishes strict anisotropy of $x^2 + xy + \alpha y^2$ over arbitrary characteristic-$2$ truncated polynomial rings $R_m$, absence of affine lines ($a = b = c = 0$) over finite residue fields with $|F| > 2$, symbolic Hessian determinant $\det H_Q = 1$ via \texttt{MvPolynomial.pderiv}, non-additivity, the general diagonal-square Cartier-shear $L^r$ isometry for arbitrary $B(x)$ and all $r \in \R$, exact constant-$1$ $\ell^2 L^r$ blow-up for unimodular $(n,k)$ quadrics $\sum c_i x_i^2 + H_k(x)$ ($2k \le n$, $r > 0$), and the flagship $R^{1/8}$ / $R^{1/4}$ specializations for the Artin--Schreier paraboloid and additive $x^2 + y^2$.
+\item \texttt{HasseWronskian.lean} (452 lines): encodes higher Hasse--Schmidt derivatives $\HS{n}$, the Hasse--Wronskian $\WHS$, vanishing $\HS{n}(f^{p^k}) = 0$ for $1 \le n < p$, finite-sum additive-perturbation invariance of $\WHS$, the $d = 2$ ($p > 2$) Frobenius-module characterization of $\HS{2}\phi = 0$, and both $\WHS(\gamma_{d,p}) = 0$ and $\F_p$-additive-polynomial independence of $\gamma_{d,p}$ for all $2 \le d < p$.
+\item \texttt{MomentAndCurveCollapse.lean} (2{,}634 lines): formalizes the all-$p \le d$ global Cartier reduction, exact cap inequality, constant-$1$ $\ell^2 L^r$ moment-curve collapse for every $r > 0$, and both critical $S_{\mathrm{kill}}(d,p)$ and $p$ bounds at $r = d(d+1)$; the $p = 2, d = 2$ regular-point collapse for both graphs $(s,\phi(s))$ and non-graph self-coupled curves $(\gamma_1(s), \gamma_2(s))$ directly instantiating \texttt{truncPoly\_cartier\_weighted\_quotient\_bijective} from \texttt{CartierShear.lean} ($\delta^{-1/9}$ at $r = 6$), plus the $\HS{1}\gamma \equiv 0$ model curve $(s^2, s^4)$ ($\delta^{-1/6}$ at $r = 6$); and the exact all-basepoint collapse for $\gamma_{2,p}(s) = (s, s^{p+1})$ ($p \ge 3$) and characteristic-$3$ $(s, s^4)$ ($\delta^{-1/6}$).
+\item \texttt{ProjectionObstructions.lean} (740 lines): formalizes the finite-ring $100\%$-direction cardinality collapses for $p = 2$ lines/planes, $(1,\theta,\theta^{p+1})$ lines/planes, and general $F(\theta^p)+\theta G(\theta^p)$ lines; exact image-cardinality equalities on finite-ring subfield cubes $\mathcal{O}_F^3$; auxiliary $3$D finite-ring Plancherel/Parseval frequency-partition identities; and the exact real-analytic strict-beat inequalities against Kaufman and Falconer--Mattila baselines (for quotient planes, unconditional $\ell^2 L^6$ lines, and conditional~\textup{(WE)} lines).
+\item \texttt{CharpPontryaginDecoupling.lean} (95 lines): imports all five modules and executes \texttt{\#print axioms} on all 64 flagship exported theorems.
+\end{itemize}
+
+All modules are compiled under strict kernel-hygiene settings (\texttt{autoImplicit = false} and \texttt{relaxedAutoImplicit = false}). The formalization contains zero occurrences of \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, or custom axioms; the live \texttt{\#print axioms} audit confirms that all 64 exported theorems depend solely on the standard Lean kernel axioms \texttt{\{propext, Classical.choice, Quot.sound\}}.
+
+\subsection{Deterministic Finite-Ring Dual-Litmus Verification}
+
+To cross-check the analytic constants, sharp exponents, and obstruction mechanisms alongside the Lean formalization, we run a deterministic dual-litmus verification script \texttt{scripts/verify\_charp\_pontryagin\_decoupling.py}. Every test combines exact finite-ring arithmetic with deterministic IEEE~754 discrete Fourier transforms (zero random sampling; runtime under \texttt{3s}). Table~\ref{tab:numerics} summarizes all ten controls \texttt{C1}--\texttt{C10}.
+
+Two scope boundaries must be stated explicitly. First, control \texttt{C9} is a finite-ring algebraic sanity check on $R_2^3$ verifying discrete Parseval, high--low orthogonality, reconstruction, and ball-constancy identities; it is \emph{not} a numerical proof or verification of continuous cone decoupling over $\F_q((t))^3$. Second, control \texttt{C10} is a dense rational-grid verification of the elementary-baseline dimension inequalities associated with Theorem~\ref{thm:restricted-projections}, not a numerical verification of continuous cone decoupling or Hausdorff dimension in $\F_q((t))^3$.
+
+\begin{table}[t]
+\centering
+\caption{Deterministic finite-ring dual-litmus controls (\texttt{C1}--\texttt{C10}) executed by \texttt{scripts/verify\_charp\_pontryagin\_decoupling.py}.}
+\label{tab:numerics}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lp{3.4cm}p{10.6cm}@{}}
+\toprule
+ID & Target / Regime & Deterministic Verification Output \\
+\midrule
+\texttt{C1} & Cartier shear (Thm.~\ref{thm:cartier-shear}) &
+  $\F_2$ ($k=1,2$), $\F_3$, $\F_5$, and non-prime $\F_4, \F_9$: \texttt{4096/4096} exact matches each; valuation bound sharp. \\
+\texttt{C2} & Moment curve $p \le d$ vs.\ $p > d$ &
+  Collapse: $(2,2)$, $N=1,2,3$: \texttt{1.259921}, \texttt{1.587401}, \texttt{2.000000}; $(2,3)$: \texttt{1.189497} $\ge$ \texttt{1.122462}; $(2,4)$: \texttt{1.231146} $\ge$ \texttt{1.231144} $= 2^{6/20}$; $(3,3)$: \texttt{1.316085} $\ge$ \texttt{1.316074} $= 3^{1/4}$; cap spread $\le 2.22 \times 10^{-16}$. Positive controls: $(3,2)$ (\texttt{1.044201}, \texttt{1.048575}) and $(5,3)$ (\texttt{1.030495}). \\
+\texttt{C3} & Char-$2$ quadrics (Thm.~\ref{thm:char2-quadrics}) &
+  Anisotropy on $\F_2[t]/(t^4)$ and $\F_4[t]/(t^2)$: \texttt{0} isotropic vectors. $L^2,L^4,L^6$ diff \texttt{0.00e+00}; canon $\ell^2 L^4$ \texttt{1.189207} ($R=4$) and \texttt{1.414214} ($R=16$) $= R^{1/8}$; $\ell^4 L^4$ and small-cap $\ell^2 L^4 = R^{1/4}$; additive $x^2+y^2$ gives \texttt{2.000000} $= R^{1/4}$; odd-char $\F_3((t))$ control \texttt{0.939104}. General $(n=3,k=1)$ $Q = x_1^2+x_1 x_2+x_2^2+x_3^2$ vs.\ $x_1 x_2$: diff \texttt{0.00e+00}, canon $\ell^2 L^4$ \texttt{1.414214} $= R^{(n-k)/8}$. Non-unimodular ($a_1=1$) $x^2+txy+y^2$ vs.\ $txy$: diff \texttt{0.00e+00}, canon \texttt{1.414214} $= R^{1/8}$, small-cap \texttt{2.378414} $= 32^{1/4}$. \\
+\texttt{C4} & Char-$2$ planar curves (Thm.~\ref{thm:curve-classification}) &
+  Universal collapse at $s_0 = 1+t$ on $(s,s^3)$, $(s,s^3+s^5)$, and $(s,s^3+ts^2+s^7)$: \texttt{1.259921} $= \delta^{-1/9}$ exact. Degenerate $\HS{1}\gamma \equiv 0$ case $(s^2, s^4)$: \texttt{1.259921} $= \delta^{-1/6}$ exact. \\
+\texttt{C5} & Char-$3$ planar curves &
+  $(s, s^4)$ at all $s_0 \in \{0,1,2\}$: \texttt{1.442250} $= \delta^{-1/6}$. Positive controls $(s,s^2)$ and sheared $(s, s^2+s^3)$: \texttt{1.044201}, $L^6$ diff \texttt{0.00e+00}. \\
+\texttt{C6} & Char-$5$ planar curves &
+  $(s, s^6)$ collapse \texttt{1.709976} $= 5^{1/3}$ vs.\ $(s,s^2)$ control \texttt{1.029705}; active $t^5 u^5$ shear exact on \texttt{250/250} evaluations. \\
+\texttt{C7} & Restricted-projection direction collapse &
+  $100\%$ collapse on $p=2$ lines (\texttt{16 -> 4}, \texttt{16/16}) and planes (\texttt{256 -> 64}, \texttt{16/16}); $p=3$ cubic (\texttt{9 -> 3}, \texttt{27/27}); $p=3$ non-additive $(1,\theta,\theta^4)$ lines (\texttt{9 -> 3}, \texttt{27/27}) and planes (\texttt{243 -> 81}, \texttt{27/27}). Positive control: $p=3$ non-degenerate $(1,\theta,\theta^2)$ achieves \texttt{22/27} ($81.5\%$) full image. \\
+\texttt{C8} & Subfield-cube $\mathcal{O}_F^3$ sharpness &
+  $p=3, M=4$: $|A|=729$, $|E_{\mathrm{line}}|=|E_{\mathrm{plane}}|=9=|\mathcal{O}_F|$; $p=5, M=2$: $|A|=125$, $|E_{\mathrm{line}}|=|E_{\mathrm{plane}}|=5=|\mathcal{O}_F|$. \\
+\texttt{C9} & 3D ultrametric high--low check &
+  Finite-ring algebraic sanity check on $R_2^3$ (not continuous cone decoupling): Parseval and high--low orthogonality diff \texttt{0.00e+00}, reconstruction \texttt{5.19e-15}, ball constancy \texttt{5.94e-18}. \\
+\texttt{C10} & Algebraic baseline-region audit &
+  Dense rational-grid inequality check (not continuous cone decoupling): \texttt{14751/14751} plane points, \texttt{11076/11076} unconditional $\ell^2 L^6$ line points, and \texttt{14801/14801} conditional~\textup{(WE)} line points pass; sub-half boundary verified. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Open Problems}
+
+Our results identify the structural obstructions generated by Cartier shears and Hasse--Wronskian degeneracy, leaving three concrete open problems over positive-characteristic local fields.
+
+\begin{enumerate}
+\item \textbf{Sub-half Pramanik--Yang--Zahl bound and $3$D non-Archimedean curved-cone wave envelopes.}
+\begin{enumerate}
+\item[(a)] \emph{Sub-half regime $\alpha \in (0, 1/2]$:} Let $p \ge 3$, $K = \F_q((t))$, and $A \subset K^3$ be Borel with $\dimH(A) = \alpha \in (0, 1/2]$. For $\rho_\theta(x) = x \cdot (1, \theta, \theta^2)$ ($\theta \in \OK$), prove $\dimH(E_u^{\mathrm{line}}(A)) \le u$ for all $0 < u < \alpha$ without Euclidean Jordan-curve lens cutting~\cite{PramanikYangZahl2022}.
+\item[(b)] \emph{$3$D curved-cone wave envelopes (Hypothesis~\textup{(WE)}):} Extend the $2$D non-Archimedean parabola wave-envelope estimate of~\cite{Johnsrude2024} and the $3$D Euclidean cone estimate of~\cite{GuthWangZhang2020} to prove~\eqref{eq:curved-gwz} for arbitrary non-degenerate analytic cones $\mathcal{C}_\Gamma \subset \F_q((t))^3$ ($p \ge 3$), thereby rendering the sharp line-projection bound $\dimH(E_u^{\mathrm{line}}(A)) \le \max(0, 1 + (u-\alpha)/2)$ in Theorem~\ref{thm:restricted-projections}(b) unconditional.
+\end{enumerate}
+
+\item \textbf{Sharp $\ell^2$-decoupling threshold for the reduced moment curve when $p \le d$.}
+For $p \le d$, let $\gamma^{\mathrm{red}}(s) = (s^m)_{1 \le m \le d,\, p \nmid m}$ be the reduced moment curve over $\F_q((t))$ obtained by deleting the Frobenius-redundant coordinates, and set $D_{\mathrm{red}} = \sum_{1 \le m \le d,\, p \nmid m} m$. Determine the critical $\ell^2$-decoupling exponent $r_c^{\mathrm{red}}$ of $\gamma^{\mathrm{red}}$, and decide whether $r_c^{\mathrm{red}} = 2 D_{\mathrm{red}}$ holds whenever $\gamma^{\mathrm{red}}$ has non-vanishing Hasse--Wronskian. The simplest open case is the planar curve $(s, s^3)$ in characteristic~$2$, where $D_{\mathrm{red}} = 4$ and the conjectural threshold is $r = 8$.
+
+\item \textbf{Cartier-shear $L^r$-isometry classification of higher-degree hypersurfaces and varieties.}
+Theorem~\ref{thm:char2-quadrics} classifies quadratic hypersurfaces over $\F_{2^f}((t))^{n+1}$ up to Cartier-shear $L^r$-isometry via the rank of the alternating bilinear part. Extend this classification to hypersurfaces and varieties of degree $k \ge 3$ over $\F_q((t))^d$ in small characteristic $p \le k$: determine all normal forms modulo Pontryagin--Cartier shears $\psi(w f^{p^\ell}) = \psi(\Cart^\ell(w) f)$ and characterize the resulting $\ell^2$-decoupling exponents in terms of residual Hasse--Schmidt invariants.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{BostanDumas2010}
+A.~Bostan and P.~Dumas,
+\emph{Wronskians and linear independence},
+Amer. Math. Monthly \textbf{117} (2010), no.~8, 722--727.
+
+\bibitem{BourgainDemeter2015}
+J.~Bourgain and C.~Demeter,
+\emph{The proof of the $\ell^2$ decoupling conjecture},
+Ann. of Math. (2) \textbf{182} (2015), no.~1, 351--389.
+
+\bibitem{BourgainDemeter2017}
+J.~Bourgain and C.~Demeter,
+\emph{Decouplings for curves and hypersurfaces with nonzero Gaussian curvature},
+J. Anal. Math. \textbf{133} (2017), 279--311, arXiv:1409.1634.
+
+\bibitem{BourgainDemeterGuth2016}
+J.~Bourgain, C.~Demeter, and L.~Guth,
+\emph{Proof of the main conjecture in Vinogradov's mean value theorem for degrees higher than three},
+Ann. of Math. (2) \textbf{184} (2016), no.~2, 633--682.
+
+\bibitem{Cartier1957}
+P.~Cartier,
+\emph{Une nouvelle op\'eration sur les formes diff\'erentielles},
+C. R. Acad. Sci. Paris \textbf{244} (1957), 426--428.
+
+\bibitem{CharpProjections2026}
+FWB1997,
+\emph{Discretized projections, obstruction geometry, and sub-half Furstenberg sets over positive-characteristic local fields},
+preprint (2026).
+
+\bibitem{CharpSumProduct2026}
+FWB1997,
+\emph{Discretized sum-product beyond the Parseval threshold, positive-characteristic $L^2$-flattening, and nonlinear Fourier decay over $\F_q((t))$},
+Hexagon preprint \texttt{hexagon:2612.07258v1}, Zenodo DOI \texttt{10.5281/zenodo.25606331} (2026).
+
+\bibitem{DemeterGuthWang2020}
+C.~Demeter, L.~Guth, and H.~Wang,
+\emph{Small cap decouplings},
+Geom. Funct. Anal. \textbf{30} (2020), no.~4, 989--1062, arXiv:1908.09166.
+
+\bibitem{Falconer1982}
+K.~J.~Falconer,
+\emph{Hausdorff dimension and the exceptional set of projections},
+Mathematika \textbf{29} (1982), no.~1, 109--115.
+
+\bibitem{FasslerOrponen2014}
+K.~F\"assler and T.~Orponen,
+\emph{On restricted families of projections in $\mathbb{R}^3$},
+Proc. Lond. Math. Soc. (3) \textbf{109} (2014), no.~2, 353--381.
+
+\bibitem{GanGuoGuthHarrisMaldagueWang2025}
+S.~Gan, S.~Guo, L.~Guth, T.~L.~J.~Harris, D.~Maldague, and H.~Wang,
+\emph{On restricted projections to planes in $\mathbb{R}^3$},
+arXiv:2207.13844.
+
+\bibitem{GanGuoWang2024}
+S.~Gan, S.~Guo, and H.~Wang,
+\emph{A restricted projection problem for fractal sets in $\mathbb{R}^n$},
+arXiv:2211.09508.
+
+\bibitem{GanGuthMaldague2024}
+S.~Gan, L.~Guth, and D.~Maldague,
+\emph{An exceptional set estimate for restricted projections to lines in $\mathbb{R}^3$},
+arXiv:2209.15152.
+
+\bibitem{GuoLiYungZorinKranich2021}
+S.~Guo, Z.~K.~Li, P.-L.~Yung, and P.~Zorin-Kranich,
+\emph{A short proof of $\ell^2$ decoupling for the moment curve},
+Amer. J. Math. \textbf{143} (2021), no.~6, 1983--1998, arXiv:1912.09798.
+
+\bibitem{GuthWangZhang2020}
+L.~Guth, H.~Wang, and R.~Zhang,
+\emph{A sharp square function estimate for the cone in $\mathbb{R}^3$},
+Ann. of Math. (2) \textbf{192} (2020), no.~2, 551--581, arXiv:1909.10693.
+
+\bibitem{HamHoangHungKohPham2025}
+L.~Q.~Ham, D.~T.~Hoang, L.~Q.~Hung, D.~Koh, and T.~Pham,
+\emph{Restricted projections in positive characteristic via Fourier extension and restriction estimates},
+arXiv:2510.05522.
+
+\bibitem{HickmanWright2022}
+J.~Hickman and J.~Wright,
+\emph{A non-archimedean variant of Littlewood--Paley theory for curves},
+arXiv:2203.13644.
+
+\bibitem{Johnsrude2024}
+B.~Johnsrude,
+\emph{High-low analysis and small cap decoupling over non-Archimedean local fields},
+arXiv:2409.09163.
+
+\bibitem{Johnsrude2025}
+B.~Johnsrude,
+\emph{Sparse mean value estimates, algebraic number solution counting, and non-Archimedean Fourier analysis},
+arXiv:2503.20015.
+
+\bibitem{JohnsrudeLin2024}
+B.~Johnsrude and Z.~Lin,
+\emph{Restricted projections and Fourier decoupling in $\mathbb{Q}_p^n$},
+arXiv:2406.19473.
+
+\bibitem{Kaufman1968}
+R.~Kaufman,
+\emph{On Hausdorff dimension of projections},
+Mathematika \textbf{15} (1968), 153--155.
+
+\bibitem{LiuWooley2010}
+Y.-R.~Liu and T.~D.~Wooley,
+\emph{Waring's problem in function fields},
+J. Reine Angew. Math. \textbf{638} (2010), 1--67.
+
+\bibitem{Mattila1975}
+P.~Mattila,
+\emph{Hausdorff dimension, orthogonal projections and intersections with planes},
+Ann. Acad. Sci. Fenn. Ser. A I Math. \textbf{1} (1975), 227--244.
+
+\bibitem{PramanikSeeger2007}
+M.~Pramanik and A.~Seeger,
+\emph{$L^p$ regularity of averages over curves and bounds for associated maximal operators},
+Amer. J. Math. \textbf{129} (2007), no.~1, 61--103.
+
+\bibitem{PramanikYangZahl2022}
+M.~Pramanik, T.~Yang, and J.~Zahl,
+\emph{A Furstenberg-type problem for circles, and a Kaufman-type restricted projection theorem in $\mathbb{R}^3$},
+arXiv:2207.02259.
+
+\bibitem{Tate1968}
+J.~Tate,
+\emph{Residues of differentials on curves},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{1} (1968), 149--159.
+
+\end{thebibliography}
+
+\end{document}

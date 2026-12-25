@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  python-audit-and-numerics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Python dependencies
+        run: pip install numpy
+      - name: Run deterministic dual-litmus numerical suite (C1-C10)
+        run: python scripts/verify_charp_pontryagin_decoupling.py
+      - name: Run static Lean, LaTeX, Markdown, and hygiene audit
+        run: python scripts/verify_lean_audit.py --static-only
+
+  lean4-build-and-axiom-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install elan and Lean 4 toolchain
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib prebuilt cache and build Lean 4 library
+        working-directory: lean
+        run: |
+          lake exe cache get
+          lake build
+      - name: Run full live Lean 4 + #print axioms + repository audit
+        run: python3 scripts/verify_lean_audit.py
+
+  latex-pdf-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile paper/main.tex with pdfLaTeX (TeX Live)
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: paper
+          args: -pdf -interaction=nonstopmode -halt-on-error
