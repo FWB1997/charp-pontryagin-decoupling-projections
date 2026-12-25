@@ -23,7 +23,7 @@ This repository contains the manuscript, Lean 4.36.0 formalization, deterministi
 
 ## Honest Verification Boundary (Tier 1 vs. Tier 2)
 
-All 6 Lean 4.36.0 files (**6,057 lines**, **64 `#print axioms`-audited theorems**) compile with `autoImplicit = false`, `relaxedAutoImplicit = false`, zero warnings, zero `sorry`/`admit`/`native_decide`/custom axioms, and depend exclusively on `{propext, Classical.choice, Quot.sound}`.
+All 6 Lean 4.36.0 files (**6,058 lines**, **64 `#print axioms`-audited theorems**) compile with `autoImplicit = false`, `relaxedAutoImplicit = false`, zero warnings, zero `sorry`/`admit`/`native_decide`/custom axioms, and depend exclusively on `{propext, Classical.choice, Quot.sound}`.
 
 | Result | Tier 1: Machine-Verified in Lean 4.36.0 | Tier 2: Continuous Analytic Proof |
 | :--- | :--- | :--- |
@@ -33,7 +33,7 @@ All 6 Lean 4.36.0 files (**6,057 lines**, **64 `#print axioms`-audited theorems*
 | **Thm. 1.3(a)** | `MomentAndCurveCollapse.lean` (2,634 lines): `two_mul_dRed_add_sKill_eq`, `p_le_sKill`, global Cartier reduction, cap inequality, exact constant-1 $`\ell^2 L^r`$ collapse for all $`p \le d`$, $`r > 0`$, and both critical $`S_{\mathrm{kill}}(d,p)`$ and $`p`$ bounds at $`r = d(d+1)`$ | Sec. 4: continuous $`L^r(B_R^d)`$ Haar formulation for all $`R = q^M \ge \delta^{-d}`$ and all real $`r \in [1,\infty)`$ |
 | **Thm. 1.3(b)** | `MomentAndCurveCollapse.lean`: exact constant-1 $`p = 2, d = 2`$ regular-point collapse for both graphs $`(s,\phi(s))`$ and non-graph self-coupled curves $`(\gamma_1,\gamma_2)`$ via `truncPoly_cartier_weighted_quotient_bijective` ($`\delta^{-1/9}`$ at $`r = 6`$), plus $`D^{(1)}\gamma \equiv 0`$ model curve $`(s^2, s^4)`$ ($`\delta^{-1/6}`$ at $`r = 6`$) | Sec. 4: arbitrary regular defect $`c_0 > 0`$, general $`D^{(1)}\gamma \equiv 0`$ maximal $`s^{2^k}`$ extraction ($`k \ge 1`$), and general $`p \le d`$ ($`d \ge 3`$) full-rank jet collapse with SNF defect $`c_0`$ |
 | **Thm. 1.3(c)** | `HasseWronskian.lean` (452 lines) + `MomentAndCurveCollapse.lean`: $`D^{(n)}(f^{p^k}) = 0`$ ($`n < p`$), finite-sum additive invariance of $`W_{\mathrm{HS}}`$, $`d = 2`$ ($`p > 2`$) $`D^{(2)}\phi = 0`$ Frobenius-module iff, $`W_{\mathrm{HS}}(\gamma_{d,p}) = 0`$ and $`\mathbb{F}_p`$-additive independence for all $`2 \le d < p`$, and exact all-basepoint collapse for $`\gamma_{2,p}`$ ($`p \ge 3`$) and characteristic-3 $`(s, s^4)`$ ($`\delta^{-1/6}`$) | Sec. 4-5: convergent infinite additive sums, general $`d \ge 3`$ Bostan--Dumas $`K((s^p))`$-dependence, general $`d \ge 3`$ $`\gamma_{d,p}`$ blow-up, and the $`p > d`$ uniform decoupling iff equivalence (necessity + dual-side Pramanik--Seeger sufficiency) |
-| **Thm. 1.4(a)-(b)** | `ProjectionObstructions.lean` (740 lines): auxiliary finite-ring 3D Plancherel/Parseval frequency-partition identities (not continuous cone decoupling); real-analytic strict-beat inequalities over Kaufman and Falconer--Mattila for planes, unconditional $`\ell^2 L^6`$ lines, and conditional `(WE)` lines | Sec. 5: self-contained $`p > d`$ moment-curve decoupling, $`p \ge 3`$ curved-cone $`\ell^2 L^6`$ decoupling, conditional `(WE)` small-cap $`L^4`$ bridge, and Hausdorff-dimension exceptional-set estimates for quotient planes and lines |
+| **Thm. 1.4(a)-(b)** | `ProjectionObstructions.lean` (741 lines): auxiliary finite-ring 3D Plancherel/Parseval frequency-partition identities (not continuous cone decoupling); real-analytic strict-beat inequalities over Kaufman and Falconer--Mattila for planes, unconditional $`\ell^2 L^6`$ lines, and conditional `(WE)` lines | Sec. 5: self-contained $`p > d`$ moment-curve decoupling, $`p \ge 3`$ curved-cone $`\ell^2 L^6`$ decoupling, conditional `(WE)` small-cap $`L^4`$ bridge, and Hausdorff-dimension exceptional-set estimates for quotient planes and lines |
 | **Thm. 1.4(c)** | `ProjectionObstructions.lean`: exact finite-ring 100%-direction cardinality collapses for $`p = 2`$, $`(1,\theta,\theta^{p+1})`$, $`F(\theta^p)+\theta G(\theta^p)`$, and exact image-cardinality equalities on subfield cubes $`\mathcal{O}_F^3`$ | Sec. 5: continuous Hausdorff-dimension evaluation of all collapse and subfield sets in $`\mathcal{O}_K^3`$ |
 
 Root driver `lean/CharpPontryaginDecoupling.lean` (95 lines) imports all five modules and executes `#print axioms` on all 64 flagship theorems.
@@ -57,7 +57,7 @@ Root driver `lean/CharpPontryaginDecoupling.lean` (95 lines) imports all five mo
 │       ├── Char2Quadrics.lean            # 1,286 lines (Theorem 1.2)
 │       ├── HasseWronskian.lean           # 452 lines (Theorem 1.3(c) differential core)
 │       ├── MomentAndCurveCollapse.lean   # 2,634 lines (Theorem 1.3(a),(b),(c)(iii))
-│       └── ProjectionObstructions.lean   # 740 lines (Theorem 1.4(c) & baselines)
+│       └── ProjectionObstructions.lean   # 741 lines (Theorem 1.4(c) & baselines)
 ├── scripts/
 │   ├── verify_charp_pontryagin_decoupling.py  # Deterministic C1-C10 dual-litmus suite (requires numpy)
 │   └── verify_lean_audit.py                   # Live lake build, #print axioms, LaTeX, Markdown, & privacy audit

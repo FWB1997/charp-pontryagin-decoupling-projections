@@ -686,8 +686,8 @@ end UltrametricDFT3D
 section ElementaryBaselineStrictBeat
 
 /-- **Elementary-Baseline Strict-Beat Inequality for Planes** (Theorem 1.4(b)):
-In the nontrivial plane regime `1 < s`, `s - 1 < u < min s 2`, the elementary baseline
-`max 0 (1 + u - s)` is strictly smaller than the restricted-projection exponent
+In the nontrivial plane regime `1 < s`, `s - 1 < u < min s 2`, the restricted-projection
+exponent `max 0 (1 + u - s)` is strictly smaller than the elementary baseline
 `min (min u 1) (min 1 (max 0 (2 * (1 + u - s))))`. -/
 theorem elementary_baseline_strict_beat_planes {s u : ℝ}
     (hs1 : 1 < s) (hu_lo : s - 1 < u) (hu_hi : u < min s 2) :
@@ -701,8 +701,9 @@ theorem elementary_baseline_strict_beat_planes {s u : ℝ}
 
 /-- **Elementary-Baseline Strict-Beat Inequality for Lines** (Theorem 1.4(b)):
 In the nontrivial line regime `max 0 (max ((2 - s) / 3) (s - 2)) < u < min s 1`,
-the elementary baseline `max 0 (1 + (u - s) / 2)` is strictly smaller than the
-restricted-projection exponent `min (min 1 (2 * u)) (min 1 (max 0 (2 + u - s)))`. -/
+the conditional `(WE)` restricted-projection exponent `max 0 (1 + (u - s) / 2)` is
+strictly smaller than the elementary baseline
+`min (min 1 (2 * u)) (min 1 (max 0 (2 + u - s)))`. -/
 theorem elementary_baseline_strict_beat_lines {s u : ℝ}
     (hu_lo : max 0 (max ((2 - s) / 3) (s - 2)) < u) (hu_hi : u < min s 1) :
     max 0 (1 + (u - s) / 2) < min (min 1 (2 * u)) (min 1 (max 0 (2 + u - s))) := by

@@ -1,0 +1,24 @@
+{
+  "title": "Pontryagin-Cartier Frobenius Shears, l^2-Decoupling Collapse, Characteristic-2 Quadratic Hypersurface Isometries, and Restricted Projections over F_q((t))^d",
+  "description": "AMS-art manuscript, deterministic finite-ring dual-litmus verification suite (C1-C10), and Lean 4.36.0 formalization (6,058 lines across 6 modules, 64 #print axioms-audited theorems, zero sorry, standard axioms only) establishing Pontryagin-Cartier dual Frobenius shears and finite-quotient nilpotency, an Arf-independent classification of all characteristic-2 quadratic hypersurfaces over F_{2^f}((t))^{n+1} (including the exact L^r-isometry between the strictly anisotropic Artin-Schreier elliptic paraboloid x^2 + xy + alpha y^2 and the hyperbolic saddle xy), exact constant-1 p <= d moment-curve and characteristic-2 analytic plane-curve decoupling collapses, the p > d Hasse-Schmidt Wronskian dichotomy (for curves of osculating rank d - 1) and the non-additive counterexample family (s, ..., s^{d-1}, s^{p+1}), self-contained p > d moment-curve and p >= 3 curved-cone l^2 L^6 decoupling, unconditional sharp quotient-plane and l^2 L^6 line restricted-projection bounds (with conditional sharp line bounds under Hypothesis (WE)), and 100%-direction projection collapses with subfield-cube sharpness. Companion repository: https://github.com/FWB1997/charp-pontryagin-decoupling-projections",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "FWB1997",
+      "orcid": "0009-0007-9713-4257"
+    }
+  ],
+  "keywords": [
+    "harmonic analysis",
+    "Fourier decoupling",
+    "positive-characteristic local fields",
+    "Cartier operator",
+    "Artin-Schreier paraboloid",
+    "Hasse-Schmidt Wronskian",
+    "restricted projections",
+    "Lean 4",
+    "formal verification"
+  ],
+  "notes": "Authorship & AI Transparency Notice: The mathematical proofs, Lean 4.36.0 formalization, deterministic finite-ring verification suite, and manuscript drafting were developed predominantly by Gemini 4 Neon under the problem formulation, methodological direction, adversarial review protocol, and release stewardship of FWB1997. Machine verification of the finite-ring core (Tier 1) is provided by the Lean 4.36.0 kernel (zero sorry, zero custom axioms, standard foundational axioms only) and automated GitHub Actions CI."
+}

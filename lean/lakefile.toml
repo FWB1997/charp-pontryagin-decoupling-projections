@@ -6,6 +6,8 @@ name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
+# Transitive dependency of charp_sumproduct_fourier (pinned here for reproducible Lake builds;
+# not imported directly by CharpPontryaginDecoupling modules).
 [[require]]
 name = "PFR"
 git = "https://github.com/teorth/pfr"
